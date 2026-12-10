@@ -1,0 +1,1260 @@
+{
+  "updatedAt": "2026-12-10T17:32:36.168Z",
+  "date": "2026-12-10",
+  "gameCount": 11,
+  "sourceStatus": {
+    "externalOdds": {
+      "ok": true
+    },
+    "nhlScores": {
+      "ok": true
+    },
+    "nhlSchedule": {
+      "ok": true
+    },
+    "espnScoreboard": {
+      "ok": true
+    },
+    "nhlStandings": {
+      "ok": true
+    },
+    "espnInjuries": {
+      "ok": true
+    }
+  },
+  "games": [
+    {
+      "id": 2026020499,
+      "season": 20262027,
+      "gameType": 2,
+      "startTimeUTC": "2026-12-11T00:00:00Z",
+      "gameState": "FUT",
+      "period": null,
+      "clock": null,
+      "venue": "KeyBank Center",
+      "tvBroadcasts": [
+        "SNW",
+        "MSG-B"
+      ],
+      "awayTeam": {
+        "id": 22,
+        "abbrev": "EDM",
+        "name": "EDM",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 48,
+          "gamesPlayed": 33,
+          "wins": 22,
+          "losses": 7,
+          "otLosses": 4,
+          "pointPctg": 0.727273,
+          "goalDifferential": 30,
+          "l10Record": "5-4-1",
+          "streak": "W5"
+        }
+      },
+      "homeTeam": {
+        "id": 7,
+        "abbrev": "BUF",
+        "name": "BUF",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 31,
+          "gamesPlayed": 30,
+          "wins": 13,
+          "losses": 12,
+          "otLosses": 5,
+          "pointPctg": 0.516667,
+          "goalDifferential": -6,
+          "l10Record": "5-4-1",
+          "streak": "L1"
+        }
+      },
+      "starters": {
+        "away": {
+          "id": "3042020",
+          "name": "Tristan Jarry",
+          "status": "Confirmed",
+          "record": null
+        },
+        "home": {
+          "id": "4736758",
+          "name": "Colten Ellis",
+          "status": "Confirmed",
+          "record": null
+        }
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "details": "EDM -125",
+        "overUnder": 6.5,
+        "homeMoneyline": null,
+        "awayMoneyline": null,
+        "homeSpread": null,
+        "awaySpread": null
+      },
+      "injuries": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "id": 2026020500,
+      "season": 20262027,
+      "gameType": 2,
+      "startTimeUTC": "2026-12-11T00:00:00Z",
+      "gameState": "FUT",
+      "period": null,
+      "clock": null,
+      "venue": "Centre Bell",
+      "tvBroadcasts": [
+        "TSN2",
+        "RDS",
+        "FOXLA+",
+        "Prime Video"
+      ],
+      "awayTeam": {
+        "id": 24,
+        "abbrev": "ANA",
+        "name": "ANA",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 30,
+          "gamesPlayed": 32,
+          "wins": 14,
+          "losses": 16,
+          "otLosses": 2,
+          "pointPctg": 0.46875,
+          "goalDifferential": -4,
+          "l10Record": "3-6-1",
+          "streak": "L1"
+        }
+      },
+      "homeTeam": {
+        "id": 8,
+        "abbrev": "MTL",
+        "name": "MTL",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 35,
+          "gamesPlayed": 32,
+          "wins": 15,
+          "losses": 12,
+          "otLosses": 5,
+          "pointPctg": 0.546875,
+          "goalDifferential": -8,
+          "l10Record": "2-7-1",
+          "streak": "L2"
+        }
+      },
+      "starters": {
+        "away": {
+          "id": "4588165",
+          "name": "Lukas Dostal",
+          "status": "Expected",
+          "record": null
+        },
+        "home": {
+          "id": "5188437",
+          "name": "Jacob Fowler",
+          "status": "Confirmed",
+          "record": null
+        }
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "details": "MTL -162",
+        "overUnder": 6.5,
+        "homeMoneyline": null,
+        "awayMoneyline": null,
+        "homeSpread": null,
+        "awaySpread": null
+      },
+      "injuries": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "id": 2026020501,
+      "season": 20262027,
+      "gameType": 2,
+      "startTimeUTC": "2026-12-11T00:00:00Z",
+      "gameState": "FUT",
+      "period": null,
+      "clock": null,
+      "venue": "Canadian Tire Centre",
+      "tvBroadcasts": [
+        "TSN5",
+        "RDS2",
+        "SCRIPPS"
+      ],
+      "awayTeam": {
+        "id": 54,
+        "abbrev": "VGK",
+        "name": "VGK",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 44,
+          "gamesPlayed": 32,
+          "wins": 19,
+          "losses": 7,
+          "otLosses": 6,
+          "pointPctg": 0.6875,
+          "goalDifferential": 20,
+          "l10Record": "6-1-3",
+          "streak": "W3"
+        }
+      },
+      "homeTeam": {
+        "id": 9,
+        "abbrev": "OTT",
+        "name": "OTT",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 45,
+          "gamesPlayed": 33,
+          "wins": 21,
+          "losses": 9,
+          "otLosses": 3,
+          "pointPctg": 0.681818,
+          "goalDifferential": 18,
+          "l10Record": "7-3-0",
+          "streak": "W3"
+        }
+      },
+      "starters": {
+        "away": {
+          "id": "4064582",
+          "name": "Carter Hart",
+          "status": "Expected",
+          "record": null
+        },
+        "home": {
+          "id": "3069285",
+          "name": "Linus Ullmark",
+          "status": "Confirmed",
+          "record": null
+        }
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "details": "OTT -130",
+        "overUnder": 5.5,
+        "homeMoneyline": null,
+        "awayMoneyline": null,
+        "homeSpread": null,
+        "awaySpread": null
+      },
+      "injuries": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "id": 2026020502,
+      "season": 20262027,
+      "gameType": 2,
+      "startTimeUTC": "2026-12-11T00:00:00Z",
+      "gameState": "FUT",
+      "period": null,
+      "clock": null,
+      "venue": "Benchmark International Arena",
+      "tvBroadcasts": [
+        "TVAS",
+        "The Spot",
+        "NESN"
+      ],
+      "awayTeam": {
+        "id": 6,
+        "abbrev": "BOS",
+        "name": "BOS",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 35,
+          "gamesPlayed": 29,
+          "wins": 17,
+          "losses": 11,
+          "otLosses": 1,
+          "pointPctg": 0.603448,
+          "goalDifferential": 15,
+          "l10Record": "4-6-0",
+          "streak": "L1"
+        }
+      },
+      "homeTeam": {
+        "id": 14,
+        "abbrev": "TBL",
+        "name": "TBL",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 37,
+          "gamesPlayed": 29,
+          "wins": 17,
+          "losses": 9,
+          "otLosses": 3,
+          "pointPctg": 0.637931,
+          "goalDifferential": 7,
+          "l10Record": "4-5-1",
+          "streak": "OT1"
+        }
+      },
+      "starters": {
+        "away": {
+          "id": "4392765",
+          "name": "Michael DiPietro",
+          "status": "Confirmed",
+          "record": null
+        },
+        "home": {
+          "id": "2976847",
+          "name": "Andrei Vasilevskiy",
+          "status": "Expected",
+          "record": null
+        }
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "details": "TB -166",
+        "overUnder": 5.5,
+        "homeMoneyline": null,
+        "awayMoneyline": null,
+        "homeSpread": null,
+        "awaySpread": null
+      },
+      "injuries": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "id": 2026020503,
+      "season": 20262027,
+      "gameType": 2,
+      "startTimeUTC": "2026-12-11T00:00:00Z",
+      "gameState": "FUT",
+      "period": null,
+      "clock": null,
+      "venue": "Amerant Bank Arena",
+      "tvBroadcasts": [
+        "ESPN",
+        "SN+"
+      ],
+      "awayTeam": {
+        "id": 5,
+        "abbrev": "PIT",
+        "name": "PIT",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 26,
+          "gamesPlayed": 31,
+          "wins": 12,
+          "losses": 17,
+          "otLosses": 2,
+          "pointPctg": 0.419355,
+          "goalDifferential": -14,
+          "l10Record": "5-5-0",
+          "streak": "W2"
+        }
+      },
+      "homeTeam": {
+        "id": 13,
+        "abbrev": "FLA",
+        "name": "FLA",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 39,
+          "gamesPlayed": 31,
+          "wins": 18,
+          "losses": 10,
+          "otLosses": 3,
+          "pointPctg": 0.629032,
+          "goalDifferential": 13,
+          "l10Record": "6-3-1",
+          "streak": "W1"
+        }
+      },
+      "starters": {
+        "away": {
+          "id": "4576894",
+          "name": "Arturs Silovs",
+          "status": "Expected",
+          "record": null
+        },
+        "home": {
+          "id": "5452",
+          "name": "Jacob Markstrom",
+          "status": "Confirmed",
+          "record": null
+        }
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "details": "FLA -198",
+        "overUnder": 6.5,
+        "homeMoneyline": null,
+        "awayMoneyline": null,
+        "homeSpread": null,
+        "awaySpread": null
+      },
+      "injuries": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "id": 2026020504,
+      "season": 20262027,
+      "gameType": 2,
+      "startTimeUTC": "2026-12-11T00:00:00Z",
+      "gameState": "FUT",
+      "period": null,
+      "clock": null,
+      "venue": "UBS Arena",
+      "tvBroadcasts": [
+        "SN1",
+        "MSGSN"
+      ],
+      "awayTeam": {
+        "id": 20,
+        "abbrev": "CGY",
+        "name": "CGY",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 28,
+          "gamesPlayed": 32,
+          "wins": 13,
+          "losses": 17,
+          "otLosses": 2,
+          "pointPctg": 0.4375,
+          "goalDifferential": -33,
+          "l10Record": "3-6-1",
+          "streak": "W1"
+        }
+      },
+      "homeTeam": {
+        "id": 2,
+        "abbrev": "NYI",
+        "name": "NYI",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 34,
+          "gamesPlayed": 30,
+          "wins": 14,
+          "losses": 10,
+          "otLosses": 6,
+          "pointPctg": 0.566667,
+          "goalDifferential": 2,
+          "l10Record": "4-4-2",
+          "streak": "OT1"
+        }
+      },
+      "starters": {
+        "away": {
+          "id": "4587952",
+          "name": "Dustin Wolf",
+          "status": "Confirmed",
+          "record": null
+        },
+        "home": {
+          "id": "3151981",
+          "name": "Ilya Sorokin",
+          "status": "Confirmed",
+          "record": null
+        }
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "details": "NYI -175",
+        "overUnder": 5.5,
+        "homeMoneyline": null,
+        "awayMoneyline": null,
+        "homeSpread": null,
+        "awaySpread": null
+      },
+      "injuries": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "id": 2026020505,
+      "season": 20262027,
+      "gameType": 2,
+      "startTimeUTC": "2026-12-11T00:00:00Z",
+      "gameState": "FUT",
+      "period": null,
+      "clock": null,
+      "venue": "Nationwide Arena",
+      "tvBroadcasts": [
+        "Wild+",
+        "CBJHN",
+        "CBJNHL",
+        "MINNHL"
+      ],
+      "awayTeam": {
+        "id": 30,
+        "abbrev": "MIN",
+        "name": "MIN",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 48,
+          "gamesPlayed": 33,
+          "wins": 21,
+          "losses": 6,
+          "otLosses": 6,
+          "pointPctg": 0.727273,
+          "goalDifferential": 34,
+          "l10Record": "5-3-2",
+          "streak": "L1"
+        }
+      },
+      "homeTeam": {
+        "id": 29,
+        "abbrev": "CBJ",
+        "name": "CBJ",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 27,
+          "gamesPlayed": 28,
+          "wins": 13,
+          "losses": 14,
+          "otLosses": 1,
+          "pointPctg": 0.482143,
+          "goalDifferential": -13,
+          "l10Record": "6-3-1",
+          "streak": "W4"
+        }
+      },
+      "starters": {
+        "away": {
+          "id": "4272674",
+          "name": "Filip Gustavsson",
+          "status": "Confirmed",
+          "record": null
+        },
+        "home": {
+          "id": "4894366",
+          "name": "Jet Greaves",
+          "status": "Confirmed",
+          "record": null
+        }
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "details": "MIN -142",
+        "overUnder": 5.5,
+        "homeMoneyline": null,
+        "awayMoneyline": null,
+        "homeSpread": null,
+        "awaySpread": null
+      },
+      "injuries": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "id": 2026020506,
+      "season": 20262027,
+      "gameType": 2,
+      "startTimeUTC": "2026-12-11T00:00:00Z",
+      "gameState": "FUT",
+      "period": null,
+      "clock": null,
+      "venue": "Canada Life Centre",
+      "tvBroadcasts": [
+        "TSN3",
+        "CHSN"
+      ],
+      "awayTeam": {
+        "id": 16,
+        "abbrev": "CHI",
+        "name": "CHI",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 26,
+          "gamesPlayed": 32,
+          "wins": 12,
+          "losses": 18,
+          "otLosses": 2,
+          "pointPctg": 0.40625,
+          "goalDifferential": -40,
+          "l10Record": "6-4-0",
+          "streak": "L4"
+        }
+      },
+      "homeTeam": {
+        "id": 52,
+        "abbrev": "WPG",
+        "name": "WPG",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 35,
+          "gamesPlayed": 33,
+          "wins": 15,
+          "losses": 13,
+          "otLosses": 5,
+          "pointPctg": 0.530303,
+          "goalDifferential": -5,
+          "l10Record": "4-4-2",
+          "streak": "W1"
+        }
+      },
+      "starters": {
+        "away": {
+          "id": "4565234",
+          "name": "Spencer Knight",
+          "status": "Expected",
+          "record": null
+        },
+        "home": {
+          "id": "4697683",
+          "name": "Nico Daws",
+          "status": "Confirmed",
+          "record": null
+        }
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "details": "WPG -225",
+        "overUnder": 6.5,
+        "homeMoneyline": null,
+        "awayMoneyline": null,
+        "homeSpread": null,
+        "awaySpread": null
+      },
+      "injuries": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "id": 2026020507,
+      "season": 20262027,
+      "gameType": 2,
+      "startTimeUTC": "2026-12-11T02:00:00Z",
+      "gameState": "FUT",
+      "period": null,
+      "clock": null,
+      "venue": "Delta Center",
+      "tvBroadcasts": [
+        "BN+",
+        "Mammoth+",
+        "Utah16",
+        "STLNHL"
+      ],
+      "awayTeam": {
+        "id": 19,
+        "abbrev": "STL",
+        "name": "STL",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 37,
+          "gamesPlayed": 31,
+          "wins": 17,
+          "losses": 11,
+          "otLosses": 3,
+          "pointPctg": 0.596774,
+          "goalDifferential": 9,
+          "l10Record": "7-2-1",
+          "streak": "W3"
+        }
+      },
+      "homeTeam": {
+        "id": 68,
+        "abbrev": "UTA",
+        "name": "UTA",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 35,
+          "gamesPlayed": 32,
+          "wins": 16,
+          "losses": 13,
+          "otLosses": 3,
+          "pointPctg": 0.546875,
+          "goalDifferential": -10,
+          "l10Record": "6-4-0",
+          "streak": "L2"
+        }
+      },
+      "starters": {
+        "away": {
+          "id": "4587909",
+          "name": "Joel Hofer",
+          "status": "Expected",
+          "record": null
+        },
+        "home": {
+          "id": "3942065",
+          "name": "Karel Vejmelka",
+          "status": "Expected",
+          "record": null
+        }
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "details": "UTAH -142",
+        "overUnder": 6.5,
+        "homeMoneyline": null,
+        "awayMoneyline": null,
+        "homeSpread": null,
+        "awaySpread": null
+      },
+      "injuries": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "id": 2026020508,
+      "season": 20262027,
+      "gameType": 2,
+      "startTimeUTC": "2026-12-11T02:00:00Z",
+      "gameState": "FUT",
+      "period": null,
+      "clock": null,
+      "venue": "Rogers Arena",
+      "tvBroadcasts": [
+        "SNP",
+        "SCRIPPS"
+      ],
+      "awayTeam": {
+        "id": 18,
+        "abbrev": "NSH",
+        "name": "NSH",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 37,
+          "gamesPlayed": 31,
+          "wins": 15,
+          "losses": 9,
+          "otLosses": 7,
+          "pointPctg": 0.596774,
+          "goalDifferential": 6,
+          "l10Record": "4-4-2",
+          "streak": "L1"
+        }
+      },
+      "homeTeam": {
+        "id": 23,
+        "abbrev": "VAN",
+        "name": "VAN",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 14,
+          "gamesPlayed": 33,
+          "wins": 6,
+          "losses": 25,
+          "otLosses": 2,
+          "pointPctg": 0.212121,
+          "goalDifferential": -58,
+          "l10Record": "1-8-1",
+          "streak": "L4"
+        }
+      },
+      "starters": {
+        "away": {
+          "id": "3042109",
+          "name": "Juuse Saros",
+          "status": "Expected",
+          "record": null
+        },
+        "home": {
+          "id": "4894703",
+          "name": "Leevi Merilainen",
+          "status": "Expected",
+          "record": null
+        }
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "details": "NSH -285",
+        "overUnder": 6.5,
+        "homeMoneyline": null,
+        "awayMoneyline": null,
+        "homeSpread": null,
+        "awaySpread": null
+      },
+      "injuries": {
+        "away": [],
+        "home": []
+      }
+    },
+    {
+      "id": 2026020509,
+      "season": 20262027,
+      "gameType": 2,
+      "startTimeUTC": "2026-12-11T02:30:00Z",
+      "gameState": "FUT",
+      "period": null,
+      "clock": null,
+      "venue": "Climate Pledge Arena",
+      "tvBroadcasts": [
+        "ESPN",
+        "SN+",
+        "TVAS"
+      ],
+      "awayTeam": {
+        "id": 15,
+        "abbrev": "WSH",
+        "name": "WSH",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 30,
+          "gamesPlayed": 28,
+          "wins": 15,
+          "losses": 13,
+          "otLosses": 0,
+          "pointPctg": 0.535714,
+          "goalDifferential": 5,
+          "l10Record": "5-5-0",
+          "streak": "W2"
+        }
+      },
+      "homeTeam": {
+        "id": 55,
+        "abbrev": "SEA",
+        "name": "SEA",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+        "score": 0,
+        "sog": null,
+        "standings": {
+          "points": 31,
+          "gamesPlayed": 29,
+          "wins": 14,
+          "losses": 12,
+          "otLosses": 3,
+          "pointPctg": 0.534483,
+          "goalDifferential": -7,
+          "l10Record": "4-4-2",
+          "streak": "OT1"
+        }
+      },
+      "starters": {
+        "away": {
+          "id": "4272888",
+          "name": "Logan Thompson",
+          "status": "Expected",
+          "record": null
+        },
+        "home": {
+          "id": "3942073",
+          "name": "Joey Daccord",
+          "status": "Expected",
+          "record": null
+        }
+      },
+      "odds": {
+        "provider": "Draft Kings",
+        "details": "WSH -192",
+        "overUnder": 6.5,
+        "homeMoneyline": null,
+        "awayMoneyline": null,
+        "homeSpread": null,
+        "awaySpread": null
+      },
+      "injuries": {
+        "away": [],
+        "home": []
+      }
+    }
+  ],
+  "standingsByTeam": {
+    "CAR": {
+      "points": 49,
+      "gamesPlayed": 30,
+      "wins": 23,
+      "losses": 4,
+      "otLosses": 3,
+      "pointPctg": 0.816667,
+      "goalDifferential": 59,
+      "l10Record": "8-1-1",
+      "streak": "W2"
+    },
+    "NJD": {
+      "points": 48,
+      "gamesPlayed": 32,
+      "wins": 24,
+      "losses": 8,
+      "otLosses": 0,
+      "pointPctg": 0.75,
+      "goalDifferential": 43,
+      "l10Record": "9-1-0",
+      "streak": "W9"
+    },
+    "MIN": {
+      "points": 48,
+      "gamesPlayed": 33,
+      "wins": 21,
+      "losses": 6,
+      "otLosses": 6,
+      "pointPctg": 0.727273,
+      "goalDifferential": 34,
+      "l10Record": "5-3-2",
+      "streak": "L1"
+    },
+    "EDM": {
+      "points": 48,
+      "gamesPlayed": 33,
+      "wins": 22,
+      "losses": 7,
+      "otLosses": 4,
+      "pointPctg": 0.727273,
+      "goalDifferential": 30,
+      "l10Record": "5-4-1",
+      "streak": "W5"
+    },
+    "OTT": {
+      "points": 45,
+      "gamesPlayed": 33,
+      "wins": 21,
+      "losses": 9,
+      "otLosses": 3,
+      "pointPctg": 0.681818,
+      "goalDifferential": 18,
+      "l10Record": "7-3-0",
+      "streak": "W3"
+    },
+    "VGK": {
+      "points": 44,
+      "gamesPlayed": 32,
+      "wins": 19,
+      "losses": 7,
+      "otLosses": 6,
+      "pointPctg": 0.6875,
+      "goalDifferential": 20,
+      "l10Record": "6-1-3",
+      "streak": "W3"
+    },
+    "COL": {
+      "points": 43,
+      "gamesPlayed": 31,
+      "wins": 20,
+      "losses": 8,
+      "otLosses": 3,
+      "pointPctg": 0.693548,
+      "goalDifferential": 38,
+      "l10Record": "8-2-0",
+      "streak": "L1"
+    },
+    "DAL": {
+      "points": 40,
+      "gamesPlayed": 30,
+      "wins": 19,
+      "losses": 9,
+      "otLosses": 2,
+      "pointPctg": 0.666667,
+      "goalDifferential": 15,
+      "l10Record": "7-3-0",
+      "streak": "W2"
+    },
+    "FLA": {
+      "points": 39,
+      "gamesPlayed": 31,
+      "wins": 18,
+      "losses": 10,
+      "otLosses": 3,
+      "pointPctg": 0.629032,
+      "goalDifferential": 13,
+      "l10Record": "6-3-1",
+      "streak": "W1"
+    },
+    "TBL": {
+      "points": 37,
+      "gamesPlayed": 29,
+      "wins": 17,
+      "losses": 9,
+      "otLosses": 3,
+      "pointPctg": 0.637931,
+      "goalDifferential": 7,
+      "l10Record": "4-5-1",
+      "streak": "OT1"
+    },
+    "STL": {
+      "points": 37,
+      "gamesPlayed": 31,
+      "wins": 17,
+      "losses": 11,
+      "otLosses": 3,
+      "pointPctg": 0.596774,
+      "goalDifferential": 9,
+      "l10Record": "7-2-1",
+      "streak": "W3"
+    },
+    "NSH": {
+      "points": 37,
+      "gamesPlayed": 31,
+      "wins": 15,
+      "losses": 9,
+      "otLosses": 7,
+      "pointPctg": 0.596774,
+      "goalDifferential": 6,
+      "l10Record": "4-4-2",
+      "streak": "L1"
+    },
+    "BOS": {
+      "points": 35,
+      "gamesPlayed": 29,
+      "wins": 17,
+      "losses": 11,
+      "otLosses": 1,
+      "pointPctg": 0.603448,
+      "goalDifferential": 15,
+      "l10Record": "4-6-0",
+      "streak": "L1"
+    },
+    "UTA": {
+      "points": 35,
+      "gamesPlayed": 32,
+      "wins": 16,
+      "losses": 13,
+      "otLosses": 3,
+      "pointPctg": 0.546875,
+      "goalDifferential": -10,
+      "l10Record": "6-4-0",
+      "streak": "L2"
+    },
+    "MTL": {
+      "points": 35,
+      "gamesPlayed": 32,
+      "wins": 15,
+      "losses": 12,
+      "otLosses": 5,
+      "pointPctg": 0.546875,
+      "goalDifferential": -8,
+      "l10Record": "2-7-1",
+      "streak": "L2"
+    },
+    "WPG": {
+      "points": 35,
+      "gamesPlayed": 33,
+      "wins": 15,
+      "losses": 13,
+      "otLosses": 5,
+      "pointPctg": 0.530303,
+      "goalDifferential": -5,
+      "l10Record": "4-4-2",
+      "streak": "W1"
+    },
+    "NYI": {
+      "points": 34,
+      "gamesPlayed": 30,
+      "wins": 14,
+      "losses": 10,
+      "otLosses": 6,
+      "pointPctg": 0.566667,
+      "goalDifferential": 2,
+      "l10Record": "4-4-2",
+      "streak": "OT1"
+    },
+    "NYR": {
+      "points": 32,
+      "gamesPlayed": 31,
+      "wins": 15,
+      "losses": 14,
+      "otLosses": 2,
+      "pointPctg": 0.516129,
+      "goalDifferential": -10,
+      "l10Record": "3-6-1",
+      "streak": "L2"
+    },
+    "SEA": {
+      "points": 31,
+      "gamesPlayed": 29,
+      "wins": 14,
+      "losses": 12,
+      "otLosses": 3,
+      "pointPctg": 0.534483,
+      "goalDifferential": -7,
+      "l10Record": "4-4-2",
+      "streak": "OT1"
+    },
+    "BUF": {
+      "points": 31,
+      "gamesPlayed": 30,
+      "wins": 13,
+      "losses": 12,
+      "otLosses": 5,
+      "pointPctg": 0.516667,
+      "goalDifferential": -6,
+      "l10Record": "5-4-1",
+      "streak": "L1"
+    },
+    "SJS": {
+      "points": 31,
+      "gamesPlayed": 35,
+      "wins": 14,
+      "losses": 18,
+      "otLosses": 3,
+      "pointPctg": 0.442857,
+      "goalDifferential": -42,
+      "l10Record": "3-6-1",
+      "streak": "L1"
+    },
+    "WSH": {
+      "points": 30,
+      "gamesPlayed": 28,
+      "wins": 15,
+      "losses": 13,
+      "otLosses": 0,
+      "pointPctg": 0.535714,
+      "goalDifferential": 5,
+      "l10Record": "5-5-0",
+      "streak": "W2"
+    },
+    "ANA": {
+      "points": 30,
+      "gamesPlayed": 32,
+      "wins": 14,
+      "losses": 16,
+      "otLosses": 2,
+      "pointPctg": 0.46875,
+      "goalDifferential": -4,
+      "l10Record": "3-6-1",
+      "streak": "L1"
+    },
+    "LAK": {
+      "points": 28,
+      "gamesPlayed": 28,
+      "wins": 13,
+      "losses": 13,
+      "otLosses": 2,
+      "pointPctg": 0.5,
+      "goalDifferential": -3,
+      "l10Record": "8-2-0",
+      "streak": "W2"
+    },
+    "CGY": {
+      "points": 28,
+      "gamesPlayed": 32,
+      "wins": 13,
+      "losses": 17,
+      "otLosses": 2,
+      "pointPctg": 0.4375,
+      "goalDifferential": -33,
+      "l10Record": "3-6-1",
+      "streak": "W1"
+    },
+    "CBJ": {
+      "points": 27,
+      "gamesPlayed": 28,
+      "wins": 13,
+      "losses": 14,
+      "otLosses": 1,
+      "pointPctg": 0.482143,
+      "goalDifferential": -13,
+      "l10Record": "6-3-1",
+      "streak": "W4"
+    },
+    "TOR": {
+      "points": 27,
+      "gamesPlayed": 32,
+      "wins": 11,
+      "losses": 16,
+      "otLosses": 5,
+      "pointPctg": 0.421875,
+      "goalDifferential": -13,
+      "l10Record": "3-4-3",
+      "streak": "L1"
+    },
+    "PIT": {
+      "points": 26,
+      "gamesPlayed": 31,
+      "wins": 12,
+      "losses": 17,
+      "otLosses": 2,
+      "pointPctg": 0.419355,
+      "goalDifferential": -14,
+      "l10Record": "5-5-0",
+      "streak": "W2"
+    },
+    "CHI": {
+      "points": 26,
+      "gamesPlayed": 32,
+      "wins": 12,
+      "losses": 18,
+      "otLosses": 2,
+      "pointPctg": 0.40625,
+      "goalDifferential": -40,
+      "l10Record": "6-4-0",
+      "streak": "L4"
+    },
+    "PHI": {
+      "points": 26,
+      "gamesPlayed": 33,
+      "wins": 10,
+      "losses": 17,
+      "otLosses": 6,
+      "pointPctg": 0.393939,
+      "goalDifferential": -27,
+      "l10Record": "4-6-0",
+      "streak": "L5"
+    },
+    "DET": {
+      "points": 23,
+      "gamesPlayed": 30,
+      "wins": 10,
+      "losses": 17,
+      "otLosses": 3,
+      "pointPctg": 0.383333,
+      "goalDifferential": -21,
+      "l10Record": "3-7-0",
+      "streak": "L5"
+    },
+    "VAN": {
+      "points": 14,
+      "gamesPlayed": 33,
+      "wins": 6,
+      "losses": 25,
+      "otLosses": 2,
+      "pointPctg": 0.212121,
+      "goalDifferential": -58,
+      "l10Record": "1-8-1",
+      "streak": "L4"
+    }
+  },
+  "injuriesByTeam": {}
+}
