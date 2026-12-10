@@ -2,32 +2,17 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT_DIR = path.resolve(__dirname, '..');
-const OUTPUT_PATH = path.join(ROOT_DIR, 'data', 'live-slate.json');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const OUTPUT_PATH = path.resolve(__dirname, '..', 'data', 'live-slate.json');
 
-const DEFAULT_HEADERS = {
-  'User-Agent':
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36',
+const HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36',
   Accept: 'application/json, text/plain, */*',
   'Accept-Language': 'en-US,en;q=0.9',
-  'Cache-Control': 'no-cache',
 };
 
-const TEAM_ABBREV_MAP = {
-  LA: 'LAK',
-  NJ: 'NJD',
-  SJ: 'SJS',
-  TB: 'TBL',
-  UTAH: 'UTA',
-};
-
-function normalizeAbbrev(raw) {
-  if (!raw) return '';
-  const upper = String(raw).trim().toUpperCase();
-  return TEAM_ABBREV_MAP[upper] || upper;
-}
+const ABBREV_MAP = { LA: 'LAK', NJ: 'NJD', SJ: 'SJS', TB: 'TBL', UTAH: 'UTA' };
+const norm = (raw) => (raw ? ABBREV_MAP[String(raw).trim().toUpperCase()] || String(raw).trim().toUpperCase() : '');
 
 function getEasternDateISO(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -36,137 +21,86 @@ function getEasternDateISO(date = new Date()) {
     month: '2-digit',
     day: '2-digit',
   }).formatToParts(date);
-
-  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-  return `${map.year}-${map.month}-${map.day}`;
+  const m = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${m.year}-${m.month}-${m.day}`;
 }
 
-async function fetchJson(url, options = {}) {
-  const { timeoutMs = 12000, headers = {}, ...rest } = options;
-  const res = await fetch(url, {
-    ...rest,
-    headers: { ...DEFAULT_HEADERS, ...headers },
-    signal: AbortSignal.timeout(timeoutMs),
-  });
-
-  if (!res.ok) {
-    const snippet = await res.text().catch(() => '');
-    throw new Error(
-      `HTTP ${res.status} (${res.statusText}) from ${url}${snippet ? ` — ${snippet.slice(0, 120)}` : ''}`
-    );
-  }
-
+async function fetchJson(url, timeoutMs = 12000) {
+  const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(timeoutMs) });
+  if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
   return res.json();
 }
 
-async function safeFetch(name, fn, fallback, statusTracker) {
+async function safeFetch(name, fn, fallback, status) {
   try {
     const data = await fn();
-    statusTracker[name] = { ok: true };
+    status[name] = { ok: true };
     return data;
   } catch (err) {
-    console.warn(`[NHL-Edge] Warning: ${name} feed failed (${err.message}). Using fallback.`);
-    statusTracker[name] = { ok: false, error: err.message };
+    console.warn(`[NHL-Edge] ${name} failed: ${err.message}`);
+    status[name] = { ok: false, error: err.message };
     return fallback;
   }
 }
 
-async function loadExistingSlate() {
-  try {
-    const raw = await readFile(OUTPUT_PATH, 'utf8');
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
-
-function parseEspnScoreboard(scoreboardJson) {
+function parseEspnScoreboard(json) {
   const byMatchup = new Map();
   const fallbackGames = [];
-  const events = scoreboardJson?.events ?? [];
 
-  for (const event of events) {
+  for (const event of json?.events ?? []) {
     const comp = event?.competitions?.[0];
-    if (!comp) continue;
+    const home = comp?.competitors?.find((c) => c.homeAway === 'home');
+    const away = comp?.competitors?.find((c) => c.homeAway === 'away');
+    if (!home || !away) continue;
 
-    const homeComp = comp.competitors?.find((c) => c.homeAway === 'home');
-    const awayComp = comp.competitors?.find((c) => c.homeAway === 'away');
-    if (!homeComp || !awayComp) continue;
-
-    const homeAbbrev = normalizeAbbrev(homeComp.team?.abbreviation);
-    const awayAbbrev = normalizeAbbrev(awayComp.team?.abbreviation);
-    const key = `${awayAbbrev}@${homeAbbrev}`;
-
-    const extractGoalie = (competitor) => {
-      const probables = competitor?.probables ?? [];
-      const goalie =
-        probables.find((p) => p.abbreviation === 'G' || p.name?.toLowerCase().includes('goalie')) ||
-        probables[0];
-      if (!goalie?.athlete) return null;
-      return {
-        id: goalie.athlete.id ?? null,
-        name: goalie.athlete.fullName || goalie.athlete.displayName || null,
-        status: goalie.status?.name || goalie.status?.type || 'Projected',
-        record: goalie.statistics?.find((s) => s.name === 'record')?.displayValue ?? null,
-      };
+    const homeAbbrev = norm(home.team?.abbreviation);
+    const awayAbbrev = norm(away.team?.abbreviation);
+    const goalie = (c) => {
+      const g = c?.probables?.find((p) => p.abbreviation === 'G') || c?.probables?.[0];
+      return g?.athlete
+        ? {
+            id: g.athlete.id ?? null,
+            name: g.athlete.fullName || g.athlete.displayName || null,
+            status: g.status?.name || g.status?.type || 'Projected',
+            record: g.statistics?.find((s) => s.name === 'record')?.displayValue ?? null,
+          }
+        : null;
     };
 
-    const primaryOdds = comp.odds?.[0] ?? null;
-    const odds = primaryOdds
+    const o = comp.odds?.[0];
+    const odds = o
       ? {
-          provider: primaryOdds.provider?.name ?? 'Consensus',
-          details: primaryOdds.details ?? null,
-          overUnder: primaryOdds.overUnder ?? null,
-          homeMoneyline: primaryOdds.homeTeamOdds?.moneyLine ?? null,
-          awayMoneyline: primaryOdds.awayTeamOdds?.moneyLine ?? null,
-          homeSpread: primaryOdds.homeTeamOdds?.spreadOdds ?? null,
-          awaySpread: primaryOdds.awayTeamOdds?.spreadOdds ?? null,
+          provider: o.provider?.name ?? 'Consensus',
+          details: o.details ?? null,
+          overUnder: o.overUnder ?? null,
+          homeMoneyline: o.homeTeamOdds?.moneyLine ?? null,
+          awayMoneyline: o.awayTeamOdds?.moneyLine ?? null,
+          homeSpread: o.homeTeamOdds?.spreadOdds ?? null,
+          awaySpread: o.awayTeamOdds?.spreadOdds ?? null,
         }
       : null;
 
-    const enriched = {
-      espnEventId: event.id ?? null,
-      starters: {
-        away: extractGoalie(awayComp),
-        home: extractGoalie(homeComp),
-      },
-      odds,
-    };
-
-    byMatchup.set(key, enriched);
+    const extra = { espnEventId: event.id ?? null, starters: { away: goalie(away), home: goalie(home) }, odds };
+    byMatchup.set(`${awayAbbrev}@${homeAbbrev}`, extra);
 
     fallbackGames.push({
       id: Number(event.id) || event.id,
       startTimeUTC: event.date ?? null,
       gameState: comp.status?.type?.state === 'in' ? 'LIVE' : comp.status?.type?.completed ? 'FINAL' : 'FUT',
       venue: comp.venue?.fullName ?? null,
-      awayTeam: {
-        abbrev: awayAbbrev,
-        name: awayComp.team?.displayName ?? awayAbbrev,
-        score: Number(awayComp.score ?? 0),
-        record: awayComp.records?.[0]?.summary ?? null,
-      },
-      homeTeam: {
-        abbrev: homeAbbrev,
-        name: homeComp.team?.displayName ?? homeAbbrev,
-        score: Number(homeComp.score ?? 0),
-        record: homeComp.records?.[0]?.summary ?? null,
-      },
-      ...enriched,
+      awayTeam: { abbrev: awayAbbrev, name: away.team?.displayName ?? awayAbbrev, score: Number(away.score ?? 0) },
+      homeTeam: { abbrev: homeAbbrev, name: home.team?.displayName ?? homeAbbrev, score: Number(home.score ?? 0) },
+      ...extra,
     });
   }
-
   return { byMatchup, fallbackGames };
 }
 
-function parseEspnInjuries(injuriesJson) {
+function parseEspnInjuries(json) {
   const byTeam = {};
-  const teams = injuriesJson?.injuries ?? [];
-
-  for (const entry of teams) {
-    const abbrev = normalizeAbbrev(entry?.team?.abbreviation || entry?.abbreviation);
+  for (const entry of json?.injuries ?? []) {
+    const abbrev = norm(entry?.team?.abbreviation || entry?.abbreviation);
     if (!abbrev) continue;
-
     byTeam[abbrev] = (entry.injuries ?? []).map((inj) => ({
       player: inj.athlete?.displayName || inj.athlete?.fullName || 'Unknown',
       position: inj.athlete?.position?.abbreviation ?? null,
@@ -175,135 +109,78 @@ function parseEspnInjuries(injuriesJson) {
       updatedAt: inj.date ?? null,
     }));
   }
-
   return byTeam;
 }
 
-function parseStandings(standingsJson) {
+function parseStandings(json) {
   const byTeam = {};
-  for (const row of standingsJson?.standings ?? []) {
-    const abbrev = normalizeAbbrev(row.teamAbbrev?.default || row.teamAbbrev);
+  for (const r of json?.standings ?? []) {
+    const abbrev = norm(r.teamAbbrev?.default || r.teamAbbrev);
     if (!abbrev) continue;
     byTeam[abbrev] = {
-      points: row.points ?? 0,
-      gamesPlayed: row.gamesPlayed ?? 0,
-      wins: row.wins ?? 0,
-      losses: row.losses ?? 0,
-      otLosses: row.otLosses ?? 0,
-      pointPctg: row.pointPctg ?? 0,
-      goalDifferential: row.goalDifferential ?? 0,
-      l10Record: `${row.l10Wins ?? 0}-${row.l10Losses ?? 0}-${row.l10OtLosses ?? 0}`,
-      streak: `${row.streakCode ?? ''}${row.streakCount ?? ''}`,
+      points: r.points ?? 0,
+      gamesPlayed: r.gamesPlayed ?? 0,
+      wins: r.wins ?? 0,
+      losses: r.losses ?? 0,
+      otLosses: r.otLosses ?? 0,
+      pointPctg: r.pointPctg ?? 0,
+      goalDifferential: r.goalDifferential ?? 0,
+      l10Record: `${r.l10Wins ?? 0}-${r.l10Losses ?? 0}-${r.l10OtLosses ?? 0}`,
+      streak: `${r.streakCode ?? ''}${r.streakCount ?? ''}`,
     };
   }
   return byTeam;
 }
 
-async function fetchOptionalExternalOdds() {
-  const apiKey = process.env.ODDS_API_KEY;
-  if (!apiKey) return new Map();
-
-  const url = `https://api.the-odds-api.com/v4/sports/icehockey_nhl/odds/?apiKey=${encodeURIComponent(
-    apiKey
-  )}&regions=us&markets=h2h,totals&oddsFormat=american`;
-
-  const data = await fetchJson(url);
-  const byTeams = new Map();
-
-  for (const game of data ?? []) {
-    const book = game.bookmakers?.[0];
+async function fetchExternalOdds() {
+  const key = process.env.ODDS_API_KEY;
+  if (!key) return new Map();
+  const data = await fetchJson(
+    `https://api.the-odds-api.com/v4/sports/icehockey_nhl/odds/?apiKey=${encodeURIComponent(key)}&regions=us&markets=h2h,totals&oddsFormat=american`
+  );
+  const map = new Map();
+  for (const g of data ?? []) {
+    const book = g.bookmakers?.[0];
     if (!book) continue;
     const h2h = book.markets?.find((m) => m.key === 'h2h');
     const totals = book.markets?.find((m) => m.key === 'totals');
-
-    const homeOutcome = h2h?.outcomes?.find((o) => o.name === game.home_team);
-    const awayOutcome = h2h?.outcomes?.find((o) => o.name === game.away_team);
-    const overOutcome = totals?.outcomes?.find((o) => o.name === 'Over');
-
-    byTeams.set(`${game.away_team}::${game.home_team}`, {
+    map.set(`${g.away_team}::${g.home_team}`, {
       provider: book.title,
-      overUnder: overOutcome?.point ?? null,
-      homeMoneyline: homeOutcome?.price ?? null,
-      awayMoneyline: awayOutcome?.price ?? null,
+      overUnder: totals?.outcomes?.find((o) => o.name === 'Over')?.point ?? null,
+      homeMoneyline: h2h?.outcomes?.find((o) => o.name === g.home_team)?.price ?? null,
+      awayMoneyline: h2h?.outcomes?.find((o) => o.name === g.away_team)?.price ?? null,
     });
   }
-
-  return byTeams;
+  return map;
 }
 
 async function main() {
   const targetDate = getEasternDateISO();
-  const statusTracker = {};
-  const previousSlate = await loadExistingSlate();
+  const sourceStatus = {};
+  const previous = await readFile(OUTPUT_PATH, 'utf8').then(JSON.parse).catch(() => null);
 
-  const [nhlSchedule, nhlScores, nhlStandings, espnScoreboard, espnInjuries, externalOdds] =
-    await Promise.all([
-      safeFetch(
-        'nhlSchedule',
-        () => fetchJson(`https://api-web.nhle.com/v1/schedule/${targetDate}`),
-        null,
-        statusTracker
-      ),
-      safeFetch(
-        'nhlScores',
-        () => fetchJson(`https://api-web.nhle.com/v1/score/${targetDate}`),
-        null,
-        statusTracker
-      ),
-      safeFetch(
-        'nhlStandings',
-        () => fetchJson('https://api-web.nhle.com/v1/standings/now'),
-        null,
-        statusTracker
-      ),
-      safeFetch(
-        'espnScoreboard',
-        () =>
-          fetchJson(
-            `https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${targetDate.replaceAll(
-              '-',
-              ''
-            )}`
-          ),
-        null,
-        statusTracker
-      ),
-      safeFetch(
-        'espnInjuries',
-        () => fetchJson('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries'),
-        null,
-        statusTracker
-      ),
-      safeFetch('externalOdds', fetchOptionalExternalOdds, new Map(), statusTracker),
-    ]);
+  const [sched, scores, standings, espnSb, espnInj, extOdds] = await Promise.all([
+    safeFetch('nhlSchedule', () => fetchJson(`https://api-web.nhle.com/v1/schedule/${targetDate}`), null, sourceStatus),
+    safeFetch('nhlScores', () => fetchJson(`https://api-web.nhle.com/v1/score/${targetDate}`), null, sourceStatus),
+    safeFetch('nhlStandings', () => fetchJson('https://api-web.nhle.com/v1/standings/now'), null, sourceStatus),
+    safeFetch('espnScoreboard', () => fetchJson(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${targetDate.replaceAll('-', '')}`), null, sourceStatus),
+    safeFetch('espnInjuries', () => fetchJson('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries'), null, sourceStatus),
+    safeFetch('externalOdds', fetchExternalOdds, new Map(), sourceStatus),
+  ]);
 
-  const standingsByTeam = parseStandings(nhlStandings);
-  const injuriesByTeam = parseEspnInjuries(espnInjuries);
-  const { byMatchup: espnByMatchup, fallbackGames } = parseEspnScoreboard(espnScoreboard);
+  const standingsByTeam = parseStandings(standings);
+  const injuriesByTeam = parseEspnInjuries(espnInj);
+  const { byMatchup, fallbackGames } = parseEspnScoreboard(espnSb);
+  const scoreById = new Map((scores?.games ?? []).map((g) => [g.id, g]));
+  const rawGames = (sched?.gameWeek?.find((d) => d.date === targetDate) ?? sched?.gameWeek?.[0])?.games ?? scores?.games ?? [];
 
-  const scoreGamesById = new Map((nhlScores?.games ?? []).map((g) => [g.id, g]));
-  const scheduleDay =
-    nhlSchedule?.gameWeek?.find((d) => d.date === targetDate) ?? nhlSchedule?.gameWeek?.[0];
-  const rawNhlGames = scheduleDay?.games ?? nhlScores?.games ?? [];
-
-  let games = rawNhlGames.map((game) => {
-    const live = scoreGamesById.get(game.id) ?? game;
-    const awayAbbrev = normalizeAbbrev(live.awayTeam?.abbrev);
-    const homeAbbrev = normalizeAbbrev(live.homeTeam?.abbrev);
-    const matchupKey = `${awayAbbrev}@${homeAbbrev}`;
-    const espnData = espnByMatchup.get(matchupKey);
-
-    const awayName =
-      live.awayTeam?.placeName?.default && live.awayTeam?.commonName?.default
-        ? `${live.awayTeam.placeName.default} ${live.awayTeam.commonName.default}`
-        : live.awayTeam?.name?.default || awayAbbrev;
-
-    const homeName =
-      live.homeTeam?.placeName?.default && live.homeTeam?.commonName?.default
-        ? `${live.homeTeam.placeName.default} ${live.homeTeam.commonName.default}`
-        : live.homeTeam?.name?.default || homeAbbrev;
-
-    const customOdds = externalOdds.get(`${awayName}::${homeName}`) ?? espnData?.odds ?? null;
+  let games = rawGames.map((g) => {
+    const live = scoreById.get(g.id) ?? g;
+    const awayAbbrev = norm(live.awayTeam?.abbrev);
+    const homeAbbrev = norm(live.homeTeam?.abbrev);
+    const espn = byMatchup.get(`${awayAbbrev}@${homeAbbrev}`);
+    const awayName = live.awayTeam?.placeName?.default ? `${live.awayTeam.placeName.default} ${live.awayTeam.commonName?.default ?? ''}`.trim() : awayAbbrev;
+    const homeName = live.homeTeam?.placeName?.default ? `${live.homeTeam.placeName.default} ${live.homeTeam.commonName?.default ?? ''}`.trim() : homeAbbrev;
 
     return {
       id: live.id,
@@ -315,30 +192,11 @@ async function main() {
       clock: live.clock?.timeRemaining ?? null,
       venue: live.venue?.default ?? null,
       tvBroadcasts: (live.tvBroadcasts ?? []).map((b) => b.network).filter(Boolean),
-      awayTeam: {
-        id: live.awayTeam?.id ?? null,
-        abbrev: awayAbbrev,
-        name: awayName,
-        logo: live.awayTeam?.logo ?? null,
-        score: live.awayTeam?.score ?? 0,
-        sog: live.awayTeam?.sog ?? null,
-        standings: standingsByTeam[awayAbbrev] ?? null,
-      },
-      homeTeam: {
-        id: live.homeTeam?.id ?? null,
-        abbrev: homeAbbrev,
-        name: homeName,
-        logo: live.homeTeam?.logo ?? null,
-        score: live.homeTeam?.score ?? 0,
-        sog: live.homeTeam?.sog ?? null,
-        standings: standingsByTeam[homeAbbrev] ?? null,
-      },
-      starters: espnData?.starters ?? { away: null, home: null },
-      odds: customOdds,
-      injuries: {
-        away: injuriesByTeam[awayAbbrev] ?? [],
-        home: injuriesByTeam[homeAbbrev] ?? [],
-      },
+      awayTeam: { id: live.awayTeam?.id ?? null, abbrev: awayAbbrev, name: awayName, logo: live.awayTeam?.logo ?? null, score: live.awayTeam?.score ?? 0, sog: live.awayTeam?.sog ?? null, standings: standingsByTeam[awayAbbrev] ?? null },
+      homeTeam: { id: live.homeTeam?.id ?? null, abbrev: homeAbbrev, name: homeName, logo: live.homeTeam?.logo ?? null, score: live.homeTeam?.score ?? 0, sog: live.homeTeam?.sog ?? null, standings: standingsByTeam[homeAbbrev] ?? null },
+      starters: espn?.starters ?? { away: null, home: null },
+      odds: extOdds.get(`${awayName}::${homeName}`) ?? espn?.odds ?? null,
+      injuries: { away: injuriesByTeam[awayAbbrev] ?? [], home: injuriesByTeam[homeAbbrev] ?? [] },
     };
   });
 
@@ -347,30 +205,20 @@ async function main() {
       ...g,
       awayTeam: { ...g.awayTeam, standings: standingsByTeam[g.awayTeam.abbrev] ?? null },
       homeTeam: { ...g.homeTeam, standings: standingsByTeam[g.homeTeam.abbrev] ?? null },
-      injuries: {
-        away: injuriesByTeam[g.awayTeam.abbrev] ?? [],
-        home: injuriesByTeam[g.homeTeam.abbrev] ?? [],
-      },
+      injuries: { away: injuriesByTeam[g.awayTeam.abbrev] ?? [], home: injuriesByTeam[g.homeTeam.abbrev] ?? [] },
     }));
   }
 
-  if (games.length === 0 && previousSlate?.date === targetDate && Array.isArray(previousSlate.games)) {
-    console.warn('[NHL-Edge] All live schedule sources returned 0 games; preserving cached slate.');
-    games = previousSlate.games;
+  if (games.length === 0 && previous?.date === targetDate && Array.isArray(previous.games)) {
+    games = previous.games;
   }
-
-  const output = {
-    updatedAt: new Date().toISOString(),
-    date: targetDate,
-    gameCount: games.length,
-    sourceStatus: statusTracker,
-    games,
-    standingsByTeam,
-    injuriesByTeam,
-  };
 
   await mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
-  await writeFile(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
+  await writeFile(
+    OUTPUT_PATH,
+    `${JSON.stringify({ updatedAt: new Date().toISOString(), date: targetDate, gameCount: games.length, sourceStatus, games, standingsByTeam, injuriesByTeam }, null, 2)}\n`,
+    'utf8'
+  );
   console.log(`[NHL-Edge] Synced ${games.length} games for ${targetDate} -> ${OUTPUT_PATH}`);
 }
 
@@ -378,78 +226,3 @@ main().catch((err) => {
   console.error('[NHL-Edge] Fatal sync error:', err);
   process.exit(1);
 });
-= externalOdds.get(`${awayName}::${homeName}`) ?? espnData?.odds ?? null;
-
-    return {
-      id: live.id,
-      season: live.season ?? null,
-      gameType: live.gameType ?? 2,
-      startTimeUTC: live.startTimeUTC ?? null,
-      gameState: live.gameState ?? 'FUT',
-      period: live.periodDescriptor?.number ?? null,
-      clock: live.clock?.timeRemaining ?? null,
-      venue: live.venue?.default ?? null,
-      tvBroadcasts: (live.tvBroadcasts ?? []).map((b) => b.network).filter(Boolean),
-      awayTeam: {
-        id: live.awayTeam?.id ?? null,
-        abbrev: awayAbbrev,
-        name: awayName,
-        logo: live.awayTeam?.logo ?? null,
-        score: live.awayTeam?.score ?? 0,
-        sog: live.awayTeam?.sog ?? null,
-        standings: standingsByTeam[awayAbbrev] ?? null,
-      },
-      homeTeam: {
-        id: live.homeTeam?.id ?? null,
-        abbrev: homeAbbrev,
-        name: homeName,
-        logo: live.homeTeam?.logo ?? null,
-        score: live.homeTeam?.score ?? 0,
-        sog: live.homeTeam?.sog ?? null,
-        standings: standingsByTeam[homeAbbrev] ?? null,
-      },
-      starters: espnData?.starters ?? { away: null, home: null },
-      odds: customOdds,
-      injuries: {
-        away: injuriesByTeam[awayAbbrev] ?? [],
-        home: injuriesByTeam[homeAbbrev] ?? [],
-      },
-    };
-  });
-
-  if (games.length === 0 && fallbackGames.length > 0) {
-    games = fallbackGames.map((g) => ({
-      ...g,
-      awayTeam: { ...g.awayTeam, standings: standingsByTeam[g.awayTeam.abbrev] ?? null },
-      homeTeam: { ...g.homeTeam, standings: standingsByTeam[g.homeTeam.abbrev] ?? null },
-      injuries: {
-        away: injuriesByTeam[g.awayTeam.abbrev] ?? [],
-        home: injuriesByTeam[g.homeTeam.abbrev] ?? [],
-      },
-    }));
-  }
-
-  if (games.length === 0 && previousSlate?.date === targetDate && Array.isArray(previousSlate.games)) {
-    console.warn('[NHL-Edge] All live schedule sources returned 0 games; preserving cached slate.');
-    games = previousSlate.games;
-  }
-
-  const output = {
-    updatedAt: new Date().toISOString(),
-    date: targetDate,
-    gameCount: games.length,
-    sourceStatus: statusTracker,
-    games,
-    standingsByTeam,
-    injuriesByTeam,
-  };
-
-  await writeFile(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
-  console.log(`[NHL-Edge] Synced ${games.length} games for ${targetDate} -> ${OUTPUT_PATH}`);
-}
-
-main().catch((err) => {
-  console.error('[NHL-Edge] Fatal sync error:', err);
-  process.exit(1);
-});
-        
