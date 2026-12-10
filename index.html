@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#07090e" />
-  <title>NHL Edge v3.6</title>
+  <title>NHL Edge v3.7</title>
   <style>
     :root {
       --bg: #07090e;
@@ -202,13 +202,30 @@
       gap: 8px;
       margin-bottom: 10px;
     }
+    .sync-meta {
+      min-width: 0;
+    }
     .sync-text {
+      display: block;
       font-size: 11.5px;
       color: var(--sub);
     }
     .sync-text.ok { color: var(--green); }
     .sync-text.warn { color: var(--amber); }
+    .sync-sub {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--dim);
+      margin-top: 1px;
+    }
 
+    .sync-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .text-btn {
       background: transparent;
       border: 1px solid var(--line-strong);
@@ -221,6 +238,11 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+    }
+    .text-btn.active-poll {
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
     }
     .text-btn:disabled { opacity: 0.45; }
     .text-btn:active { background: var(--surface); }
@@ -253,6 +275,7 @@
     .quick-links {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 14px;
       margin-top: 10px;
       font-size: 11.5px;
@@ -270,6 +293,41 @@
       text-decoration-color: var(--line-strong);
     }
     .link-action:active { color: var(--text); }
+
+    /* LATE SCRATCH / LINEUP ALERT BANNER */
+    .scratch-banner {
+      margin-top: 12px;
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-left: 3px solid var(--red);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .scratch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .scratch-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .scratch-item {
+      font-size: 12px;
+      color: var(--text);
+      margin-top: 3px;
+    }
+    .scratch-item span {
+      color: var(--sub);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
 
     /* MINIMAL TICKET SECTIONS */
     .ticket-block {
@@ -446,6 +504,10 @@
       padding: 6px 8px;
       min-width: 0;
     }
+    .starter-pill.scratched {
+      border-color: rgba(248, 113, 113, 0.5);
+      background: rgba(248, 113, 113, 0.06);
+    }
     .starter-info {
       min-width: 0;
       cursor: pointer;
@@ -464,6 +526,12 @@
       color: var(--sub);
     }
     .starter-sv.low { color: var(--red); }
+    .src-tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--accent);
+      margin-left: 3px;
+    }
 
     .status-toggle {
       background: transparent;
@@ -701,7 +769,7 @@
       <div class="brand">
         <span class="live-dot" id="liveDot"></span>
         <span class="brand-name">NHL EDGE</span>
-        <span class="brand-ver">v3.6 · PHT</span>
+        <span class="brand-ver">v3.7 · PHT</span>
       </div>
       <div class="top-right">
         <button class="chip-4w" id="top4wBadge" onclick="switchTab('bankroll')">4W 1/4</button>
@@ -717,18 +785,28 @@
     <main id="tab-slate">
       <div class="control-bar">
         <div class="status-row">
-          <span class="sync-text ok" id="syncStatus">Syncing ESPN NHL feed...</span>
-          <button class="text-btn" id="syncBtn" onclick="syncLiveNhl()">Sync</button>
+          <div class="sync-meta">
+            <span class="sync-text ok" id="syncStatus">Syncing ESPN NHL feed...</span>
+            <span class="sync-sub" id="starterSyncStatus">Starter probe standby</span>
+          </div>
+          <div class="sync-actions">
+            <button class="text-btn" id="pollBtn" onclick="toggleAutoPoll()">Auto 60s: OFF</button>
+            <button class="text-btn" id="syncBtn" onclick="syncLiveNhl()">Sync</button>
+          </div>
         </div>
 
         <div class="date-tabs" id="dateRow"></div>
 
         <div class="quick-links">
+          <button class="link-action" onclick="checkGameSummaries(false)">Check Starters</button>
           <button class="link-action" onclick="openModal('scoutModal')">Scout JSON</button>
           <button class="link-action" onclick="openModal('oddsModal')">Odds API Key</button>
           <button class="link-action" onclick="confirmAllEligible()">Confirm .900+</button>
         </div>
       </div>
+
+      <!-- LATE SCRATCH / LINEUP ALERT BANNER -->
+      <div id="scratchAlertBox" style="display:none;"></div>
 
       <!-- TICKET 1 -->
       <section class="ticket-block core">
@@ -774,11 +852,12 @@
     <section id="tab-news" style="display:none;">
       <div class="section-block">
         <div class="t-head">
-          <h2 class="sec-h">Starter Gate</h2>
-          <button class="text-btn" onclick="confirmAllEligible()">Confirm .900+</button>
+          <h2 class="sec-h">Starter Gate &amp; Warmup Probe</h2>
+          <button class="text-btn" onclick="checkGameSummaries(false)">Probe ESPN</button>
         </div>
         <p class="sec-p" id="gateCounter">0 / 0 starters confirmed</p>
         <div class="quick-links">
+          <button class="link-action" onclick="confirmAllEligible()">Confirm .900+</button>
           <button class="link-action" onclick="openModal('scoutModal')">Paste Scout JSON</button>
           <button class="link-action" onclick="resetGoalieOverrides()">Reset overrides</button>
         </div>
@@ -827,10 +906,10 @@
     <section id="tab-rules" style="display:none;">
       <div class="section-block">
         <div class="t-head">
-          <h2 class="sec-h">v3.6 Execution Rules</h2>
+          <h2 class="sec-h">v3.7 Execution Rules</h2>
           <button class="text-btn" onclick="changePin()">Change PIN</button>
         </div>
-        <p class="sec-p">Strict variance isolation, minimum leg gates, and uncapped qualifying scaling.</p>
+        <p class="sec-p">Automated warmup starter verification, late-scratch alerts, and uncapped qualifying gates.</p>
       </div>
       <div class="section-block">
         <h3 class="sec-h">Rule 0 &amp; 10 — Core Gate (Min 2 · No Max)</h3>
@@ -841,8 +920,8 @@
         <p class="sec-p">Ticket 2 requires a minimum of 3 qualifying escalator matchups (3.85+ GF/G home juggernaut W1 + Team Total Over 3.5, or sub-.896 goalie / 3.45+ GA/G exposure BTTS 2+). No maximum cap—every matchup on the slate that fits the condition is added.</p>
       </div>
       <div class="section-block">
-        <h3 class="sec-h">Rule 2 — No Naked W1/W2 on Core</h3>
-        <p class="sec-p">Core legs use Double Chance (1X / X2) or conservative totals rather than 3-way regulation moneylines.</p>
+        <h3 class="sec-h">Auto Starter &amp; Late Scratch Check</h3>
+        <p class="sec-p">Sync and Auto 60s poll ESPN's scoreboard probables, pre-game warmup rosters, and puck-drop boxscores. Any late goalie scratch automatically swaps the starter, flags a red alert banner, and re-evaluates Ticket 1 &amp; Ticket 2 before lock.</p>
       </div>
       <div class="section-block">
         <h3 class="sec-h">Rule 5 — Zero-Overlap Firewall</h3>
@@ -918,7 +997,18 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove("show"), 1800);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function lastNameOf(fullName) {
+      const parts = String(fullName || "").trim().split(/\s+/);
+      return (parts[parts.length - 1] || "").toLowerCase().replace(/[^a-z]/g, "");
+    }
+
+    function sameGoalieName(a, b) {
+      const la = lastNameOf(a);
+      const lb = lastNameOf(b);
+      return Boolean(la && lb && la === lb);
     }
 
     // --- PIN LOCK ---
@@ -971,7 +1061,7 @@
       return TEAM_MAP[up] || up;
     }
 
-    // --- 2026-27 SEASON BASELINES ---
+    // --- 2026-27 SEASON BASELINES & GOALIE LOOKUP ---
     const BASE_TEAM_STATS = {
       "CAR": { gfg: "4.10", gag: "2.13" }, "COL": { gfg: "4.00", gag: "2.77" },
       "NJD": { gfg: "4.10", gag: "2.90" }, "ANA": { gfg: "3.72", gag: "3.84" },
@@ -1010,6 +1100,33 @@
       "SEA": { name: "J. Daccord", sv: 0.907 }, "UTA": { name: "K. Vejmelka", sv: 0.905 }
     };
 
+    // Known backup & tandem goalie SV% lookup so auto-detected replacements get realistic SV%
+    const GOALIE_SV_LOOKUP = {
+      "kochetkov": 0.916, "andersen": 0.912, "sorokin": 0.912, "varlamov": 0.904,
+      "kuemper": 0.909, "rittich": 0.896, "georgiev": 0.888, "askarov": 0.905, "vanecek": 0.891,
+      "bobrovsky": 0.911, "knight": 0.901, "vasilevskiy": 0.915, "johansson": 0.894,
+      "swayman": 0.909, "korpisalo": 0.895, "stolarz": 0.914, "woll": 0.911,
+      "skinner": 0.902, "pickard": 0.897, "hill": 0.908, "samsonov": 0.898,
+      "blackwood": 0.906, "wedgewood": 0.896, "oettinger": 0.916, "desmith": 0.903,
+      "hellebuyck": 0.923, "comrie": 0.899, "shesterkin": 0.914, "quick": 0.904,
+      "markstrom": 0.908, "allen": 0.901, "demko": 0.909, "lankinen": 0.906, "silovs": 0.889,
+      "gustavsson": 0.918, "fleury": 0.901, "wallstedt": 0.904,
+      "ullmark": 0.910, "forsberg": 0.895, "montembeault": 0.902, "fowler": 0.910, "dobes": 0.904, "primeau": 0.885,
+      "talbot": 0.901, "lyon": 0.900, "husso": 0.886, "luukkonen": 0.900, "levi": 0.894, "reimer": 0.893,
+      "jarry": 0.890, "nedeljkovic": 0.895, "blomqvist": 0.898,
+      "ersson": 0.893, "fedotov": 0.884, "kolosov": 0.888,
+      "thompson": 0.915, "lindgren": 0.903, "merzlikins": 0.894, "tarasov": 0.889,
+      "mrazek": 0.892, "soderblom": 0.895, "binnington": 0.903, "hofer": 0.904,
+      "saros": 0.907, "annunen": 0.898, "wolf": 0.912, "vladar": 0.896,
+      "dostal": 0.908, "gibson": 0.901, "daccord": 0.907, "grubauer": 0.889,
+      "vejmelka": 0.905, "ingram": 0.892
+    };
+
+    function estimateGoalieSv(name, fallbackSv = 0.895) {
+      const ln = lastNameOf(name);
+      return GOALIE_SV_LOOKUP[ln] !== undefined ? GOALIE_SV_LOOKUP[ln] : fallbackSv;
+    }
+
     // --- STATE ---
     let state = {
       selectedPhtDate: "",
@@ -1020,6 +1137,9 @@
       customLottery: JSON.parse(localStorage.getItem("nhl_edge_lottery") || "null"),
       liveOddsMap: JSON.parse(localStorage.getItem("nhl_edge_odds_map") || "{}"),
       bankroll: JSON.parse(localStorage.getItem("nhl_edge_4w") || '{"step":1,"unit":500,"total":5000,"history":[]}'),
+      scratchAlerts: [],
+      autoPollEnabled: false,
+      autoPollTimer: null,
       activeTicket1: [],
       activeTicket2: []
     };
@@ -1056,8 +1176,153 @@
       return {
         name: ov?.name || base.name,
         sv: ov?.sv !== undefined ? Number(ov.sv) : base.sv,
-        confirmed: Boolean(ov?.confirmed)
+        confirmed: Boolean(ov?.confirmed),
+        source: ov?.source || "",
+        scratchedFrom: ov?.scratchedFrom || ""
       };
+    }
+
+    // --- ESPN STARTER EXTRACTION HELPERS ---
+    function parseEspnProbableGoalie(compObj) {
+      const probs = Array.isArray(compObj?.probables) ? compObj.probables : [];
+      const goalieProb = probs.find(p => {
+        const pos = String(p?.position?.abbreviation || p?.athlete?.position?.abbreviation || "").toUpperCase();
+        return !pos || pos === "G";
+      });
+      if (!goalieProb?.athlete) return null;
+
+      const ath = goalieProb.athlete;
+      const name = ath.shortName || ath.displayName || ath.fullName;
+      if (!name) return null;
+
+      const statusBlob = JSON.stringify(goalieProb.status || "").toLowerCase();
+      const confirmed = statusBlob.includes("confirm") || statusBlob.includes("official") || statusBlob.includes("start");
+
+      let sv = null;
+      const statsArr = Array.isArray(goalieProb.statistics) ? goalieProb.statistics : (Array.isArray(ath.statistics) ? ath.statistics : []);
+      for (const st of statsArr) {
+        const stName = String(st?.name || st?.abbreviation || "").toLowerCase();
+        if (stName.includes("savepct") || stName === "sv%" || stName === "savepercentage") {
+          const parsed = parseFloat(st.displayValue ?? st.value);
+          if (!isNaN(parsed)) {
+            sv = parsed > 1 ? parsed / 1000 : parsed;
+            break;
+          }
+        }
+      }
+      return { name, sv, confirmed, source: confirmed ? "ESPN-CONF" : "ESPN-PROB" };
+    }
+
+    function parseSummaryStarters(summaryJson, awayAbbr, homeAbbr) {
+      const found = {};
+
+      // 1) Check header.competitions[0].competitors[].probables
+      const headerComps = summaryJson?.header?.competitions?.[0]?.competitors || [];
+      for (const c of headerComps) {
+        const abbr = normTeam(c?.team?.abbreviation);
+        const p = parseEspnProbableGoalie(c);
+        if (abbr && p) found[abbr] = p;
+      }
+
+      // 2) Check pregame warmup / official rosters[] (starter: true, position: G)
+      const rosters = Array.isArray(summaryJson?.rosters) ? summaryJson.rosters : [];
+      for (const teamBlock of rosters) {
+        const abbr = normTeam(teamBlock?.team?.abbreviation);
+        const entries = Array.isArray(teamBlock?.roster) ? teamBlock.roster : [];
+        const starterGoalie = entries.find(r => {
+          const pos = String(r?.position?.abbreviation || r?.athlete?.position?.abbreviation || "").toUpperCase();
+          return pos === "G" && Boolean(r?.starter);
+        });
+        if (abbr && starterGoalie?.athlete) {
+          const ath = starterGoalie.athlete;
+          const name = ath.shortName || ath.displayName || ath.fullName;
+          if (name) {
+            found[abbr] = {
+              name,
+              sv: found[abbr]?.sv ?? null,
+              confirmed: true,
+              source: "WARMUP"
+            };
+          }
+        }
+      }
+
+      // 3) Check live / puck-drop boxscore.players[] (goalies category starter: true)
+      const boxPlayers = Array.isArray(summaryJson?.boxscore?.players) ? summaryJson.boxscore.players : [];
+      for (const teamBox of boxPlayers) {
+        const abbr = normTeam(teamBox?.team?.abbreviation);
+        const statGroups = Array.isArray(teamBox?.statistics) ? teamBox.statistics : [];
+        for (const grp of statGroups) {
+          const grpName = String(grp?.name || "").toLowerCase();
+          const keys = Array.isArray(grp?.keys) ? grp.keys.join(",").toLowerCase() : "";
+          if (grpName.includes("goal") || keys.includes("savepct") || keys.includes("saves")) {
+            const athletes = Array.isArray(grp?.athletes) ? grp.athletes : [];
+            const starterEntry = athletes.find(a => Boolean(a?.starter)) || athletes[0];
+            if (abbr && starterEntry?.athlete) {
+              const ath = starterEntry.athlete;
+              const name = ath.shortName || ath.displayName || ath.fullName;
+              if (name) {
+                found[abbr] = {
+                  name,
+                  sv: found[abbr]?.sv ?? null,
+                  confirmed: true,
+                  source: "PUCKDROP"
+                };
+              }
+            }
+          }
+        }
+      }
+
+      return found;
+    }
+
+    function reconcileGoalieUpdate(game, teamAbbr, detected) {
+      if (!detected || !detected.name) return false;
+      const key = `${game.id}_${teamAbbr}`;
+      const existingOv = state.goalieOverrides[key] || state.goalieOverrides[teamAbbr];
+      const current = getGoalieInfo(teamAbbr, game.id);
+      const resolvedSv = detected.sv !== null && !isNaN(detected.sv)
+        ? Number(detected.sv)
+        : (sameGoalieName(current.name, detected.name) ? current.sv : estimateGoalieSv(detected.name, 0.895));
+
+      const nameChanged = !sameGoalieName(current.name, detected.name);
+
+      // Detect late scratch if a previously confirmed starter (or non-default starter) was replaced
+      if (nameChanged && (current.confirmed || detected.confirmed)) {
+        const alertMsg = `${teamAbbr} (${game.awayAbbr} @ ${game.homeAbbr}): ${current.name} → ${detected.name} (${resolvedSv.toFixed(3)}) [${detected.source}]`;
+        if (!state.scratchAlerts.some(a => a.key === key && a.toName === detected.name)) {
+          state.scratchAlerts.unshift({
+            key,
+            toName: detected.name,
+            text: alertMsg,
+            time: new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true, timeZone: "Asia/Manila" })
+          });
+        }
+      }
+
+      // Respect manual user overrides unless ESPN reports a different official confirmed starter
+      if (existingOv?.manual && !nameChanged) {
+        return false;
+      }
+
+      const nextConfirmed = detected.confirmed ? true : (nameChanged ? false : current.confirmed);
+      const changed = nameChanged ||
+        current.confirmed !== nextConfirmed ||
+        Math.abs(current.sv - resolvedSv) > 0.0005 ||
+        current.source !== detected.source;
+
+      if (changed) {
+        state.goalieOverrides[key] = {
+          name: detected.name,
+          sv: resolvedSv,
+          confirmed: nextConfirmed,
+          source: detected.source,
+          scratchedFrom: nameChanged && current.confirmed ? current.name : (existingOv?.scratchedFrom || ""),
+          manual: false
+        };
+      }
+      return changed;
     }
 
     // --- LIVE SYNC ENGINE ---
@@ -1082,15 +1347,17 @@
       return out;
     }
 
-    async function syncLiveNhl() {
+    async function syncLiveNhl(silent = false) {
       const btn = document.getElementById("syncBtn");
       const statusEl = document.getElementById("syncStatus");
       const dot = document.getElementById("liveDot");
 
-      btn.disabled = true;
-      btn.textContent = "Syncing...";
-      statusEl.className = "sync-text warn";
-      statusEl.textContent = "Fetching live NHL feed...";
+      if (!silent) {
+        btn.disabled = true;
+        btn.textContent = "Syncing...";
+        statusEl.className = "sync-text warn";
+        statusEl.textContent = "Fetching live NHL feed...";
+      }
 
       try {
         const dates = getUsEasternSingleDates();
@@ -1134,6 +1401,7 @@
           for (const ev of (defSb?.events || [])) if (ev?.id) eventMap.set(ev.id, ev);
         }
 
+        let sbProbablesUpdated = 0;
         const parsed = Array.from(eventMap.values())
           .sort((a, b) => new Date(a.date) - new Date(b.date))
           .map(ev => {
@@ -1144,7 +1412,7 @@
             const homeAbbr = normTeam(home.team?.abbreviation);
             const awayAbbr = normTeam(away.team?.abbreviation);
             const odds = comp.odds?.[0] || null;
-            return {
+            const gameObj = {
               id: ev.id,
               utcDate: ev.date,
               phtDate: toPhtDateStr(ev.date),
@@ -1162,9 +1430,20 @@
               oddsDetails: odds?.details || "",
               overUnder: odds?.overUnder || null
             };
+
+            const awayProb = parseEspnProbableGoalie(away);
+            const homeProb = parseEspnProbableGoalie(home);
+            if (awayProb && reconcileGoalieUpdate(gameObj, awayAbbr, awayProb)) sbProbablesUpdated++;
+            if (homeProb && reconcileGoalieUpdate(gameObj, homeAbbr, homeProb)) sbProbablesUpdated++;
+
+            return gameObj;
           });
 
         if (parsed.length === 0) throw new Error("0 events returned");
+
+        if (sbProbablesUpdated > 0) {
+          localStorage.setItem("nhl_edge_goalies", JSON.stringify(state.goalieOverrides));
+        }
 
         state.games = parsed;
         localStorage.setItem("nhl_edge_cached_games", JSON.stringify(parsed));
@@ -1184,6 +1463,9 @@
         if (savedOddsKey) fetchLiveOdds(savedOddsKey, true);
 
         renderAll();
+
+        // Automatically probe ESPN game summaries for the active slate's warmup / puck-drop starters
+        await checkGameSummaries(true);
       } catch (err) {
         const cached = JSON.parse(localStorage.getItem("nhl_edge_cached_games") || "[]");
         const cachedStats = JSON.parse(localStorage.getItem("nhl_edge_cached_stats") || "null");
@@ -1207,6 +1489,100 @@
       }
     }
 
+    async function checkGameSummaries(silent = false) {
+      const subEl = document.getElementById("starterSyncStatus");
+      const dayGames = state.games.filter(g => g.phtDate === state.selectedPhtDate && !String(g.id).startsWith("26-"));
+      if (!dayGames.length) {
+        subEl.textContent = "No live event IDs on selected date";
+        if (!silent) showToast("No live games to probe");
+        return;
+      }
+
+      subEl.textContent = `Probing ${dayGames.length} game summaries...`;
+      let updatedCount = 0;
+
+      const results = await Promise.allSettled(
+        dayGames.map(g =>
+          fetchJson(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=${encodeURIComponent(g.id)}`, 8000)
+            .then(data => ({ game: g, data }))
+        )
+      );
+
+      for (const res of results) {
+        if (res.status !== "fulfilled") continue;
+        const { game, data } = res.value;
+        const detectedMap = parseSummaryStarters(data, game.awayAbbr, game.homeAbbr);
+        if (detectedMap[game.awayAbbr] && reconcileGoalieUpdate(game, game.awayAbbr, detectedMap[game.awayAbbr])) {
+          updatedCount++;
+        }
+        if (detectedMap[game.homeAbbr] && reconcileGoalieUpdate(game, game.homeAbbr, detectedMap[game.homeAbbr])) {
+          updatedCount++;
+        }
+      }
+
+      if (updatedCount > 0) {
+        localStorage.setItem("nhl_edge_goalies", JSON.stringify(state.goalieOverrides));
+      }
+
+      const nowPht = new Date().toLocaleTimeString("en-US", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZone: "Asia/Manila"
+      });
+      subEl.textContent = `Starter probe ${nowPht} PHT · ${updatedCount} update(s)`;
+      renderAll();
+
+      if (!silent) {
+        showToast(updatedCount ? `${updatedCount} starter(s) updated` : "Starters up to date");
+      } else if (state.scratchAlerts.length > 0) {
+        showToast("Late scratch alert!");
+      }
+    }
+
+    function toggleAutoPoll() {
+      state.autoPollEnabled = !state.autoPollEnabled;
+      const btn = document.getElementById("pollBtn");
+      if (state.autoPollEnabled) {
+        btn.textContent = "Auto 60s: ON";
+        btn.classList.add("active-poll");
+        checkGameSummaries(true);
+        state.autoPollTimer = setInterval(() => {
+          syncLiveNhl(true);
+        }, 60000);
+        showToast("Auto-poll every 60s enabled");
+      } else {
+        btn.textContent = "Auto 60s: OFF";
+        btn.classList.remove("active-poll");
+        clearInterval(state.autoPollTimer);
+        state.autoPollTimer = null;
+        showToast("Auto-poll off");
+      }
+    }
+
+    function dismissScratchAlerts() {
+      state.scratchAlerts = [];
+      renderScratchBanner();
+    }
+
+    function renderScratchBanner() {
+      const box = document.getElementById("scratchAlertBox");
+      if (!state.scratchAlerts.length) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="scratch-banner">
+          <div class="scratch-head">
+            <span class="scratch-title">Late Scratch / Starter Change Detected</span>
+            <button class="link-action" style="color:var(--red);" onclick="dismissScratchAlerts()">Dismiss</button>
+          </div>
+          ${state.scratchAlerts.slice(0, 5).map(a => `
+            <div class="scratch-item">${escHtml(a.text)} <span>(${escHtml(a.time)} PHT)</span></div>
+          `).join("")}
+        </div>
+      `;
+    }
+
     function loadDefault2026Slate() {
       state.games = [
         { id: "26-1", utcDate: "2026-12-11T00:00:00Z", phtDate: "2026-12-11", phtTime: "8:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "ANA", awayName: "Anaheim Ducks", awayScore: "", awayRecord: "14-16-2", homeAbbr: "MTL", homeName: "Montreal Canadiens", homeScore: "", homeRecord: "15-12-5", oddsDetails: "MTL -125", overUnder: 6.5 },
@@ -1224,6 +1600,7 @@
     // --- RENDER PIPELINE ---
     function renderAll() {
       renderDatePills();
+      renderScratchBanner();
       const dayGames = state.games.filter(g => g.phtDate === state.selectedPhtDate);
       renderTickets(dayGames);
       renderGamesList(dayGames);
@@ -1243,6 +1620,7 @@
     function selectDate(d) {
       state.selectedPhtDate = d;
       renderAll();
+      checkGameSummaries(true);
     }
 
     function setSlateFilter(flt) {
@@ -1254,7 +1632,14 @@
     function toggleGoalieConfirm(gameId, teamAbbr) {
       const key = `${gameId}_${teamAbbr}`;
       const cur = getGoalieInfo(teamAbbr, gameId);
-      state.goalieOverrides[key] = { name: cur.name, sv: cur.sv, confirmed: !cur.confirmed };
+      state.goalieOverrides[key] = {
+        name: cur.name,
+        sv: cur.sv,
+        confirmed: !cur.confirmed,
+        source: !cur.confirmed ? "MANUAL" : "",
+        scratchedFrom: cur.scratchedFrom,
+        manual: true
+      };
       localStorage.setItem("nhl_edge_goalies", JSON.stringify(state.goalieOverrides));
       renderAll();
     }
@@ -1263,14 +1648,18 @@
       const cur = getGoalieInfo(teamAbbr, gameId);
       const nextName = prompt(`Starter for ${teamAbbr}:`, cur.name);
       if (nextName === null) return;
-      const nextSv = prompt(`Save % (e.g. 0.916) for ${nextName}:`, cur.sv.toFixed(3));
+      const defaultSv = estimateGoalieSv(nextName, cur.sv).toFixed(3);
+      const nextSv = prompt(`Save % (e.g. 0.916) for ${nextName}:`, defaultSv);
       if (nextSv === null) return;
       const val = parseFloat(nextSv);
       if (!isNaN(val) && val > 0.7 && val < 1.0) {
         state.goalieOverrides[`${gameId}_${teamAbbr}`] = {
           name: nextName.trim() || cur.name,
           sv: val,
-          confirmed: true
+          confirmed: true,
+          source: "MANUAL",
+          scratchedFrom: cur.scratchedFrom,
+          manual: true
         };
         localStorage.setItem("nhl_edge_goalies", JSON.stringify(state.goalieOverrides));
         renderAll();
@@ -1284,7 +1673,7 @@
         for (const abbr of [g.awayAbbr, g.homeAbbr]) {
           const info = getGoalieInfo(abbr, g.id);
           if (info.sv >= 0.900 && !info.confirmed) {
-            state.goalieOverrides[`${g.id}_${abbr}`] = { ...info, confirmed: true };
+            state.goalieOverrides[`${g.id}_${abbr}`] = { ...info, confirmed: true, source: "MANUAL", manual: true };
             count++;
           }
         }
@@ -1297,6 +1686,7 @@
     function resetGoalieOverrides() {
       state.goalieOverrides = {};
       state.customLottery = null;
+      state.scratchAlerts = [];
       localStorage.removeItem("nhl_edge_goalies");
       localStorage.removeItem("nhl_edge_lottery");
       renderAll();
@@ -1366,7 +1756,6 @@
           </div>
         `).join("");
       } else {
-        // Ticket 2 stays in STANDBY below 3 qualifying legs; release games from firewall
         state.activeTicket2 = [];
         lotteryGameIds.clear();
         t2OddsEl.textContent = `STANDBY · ₱${t2Stake.toLocaleString()}`;
@@ -1391,14 +1780,14 @@
             match: `${g.awayName} @ ${g.homeName}`,
             pick: `Double Chance 1X (${g.homeAbbr} or Draw)`,
             odds: liveOdds?.dc1x || 1.38,
-            note: `${hG.name} (${hG.sv.toFixed(3)}) confirmed`
+            note: `${hG.name} (${hG.sv.toFixed(3)}) confirmed${hG.source ? " · " + hG.source : ""}`
           });
         } else if (aG.confirmed && aG.sv >= 0.900) {
           coreLegs.push({
             match: `${g.awayName} @ ${g.homeName}`,
             pick: `Double Chance X2 (${g.awayAbbr} or Draw)`,
             odds: liveOdds?.dcx2 || 1.44,
-            note: `${aG.name} (${aG.sv.toFixed(3)}) confirmed`
+            note: `${aG.name} (${aG.sv.toFixed(3)}) confirmed${aG.source ? " · " + aG.source : ""}`
           });
         }
       }
@@ -1442,10 +1831,26 @@
       const stake = num === 1 ? getStepStake() : Math.max(1, Math.round(state.bankroll.unit * 0.25));
       const title = num === 1 ? `TICKET 1 · CORE (${legs.length} LEGS)` : `TICKET 2 · LOTTERY (${legs.length} LEGS)`;
       const lines = [
-        `NHL EDGE v3.6 — ${title} (@ ${odds} · ₱${stake.toLocaleString()})`,
+        `NHL EDGE v3.7 — ${title} (@ ${odds} · ₱${stake.toLocaleString()})`,
         ...legs.map((l, i) => `${i + 1}. ${l.match}: ${l.pick} (@ ${Number(l.odds).toFixed(2)})`)
       ];
       navigator.clipboard?.writeText(lines.join("\n")).then(() => showToast(`Ticket ${num} copied`));
+    }
+
+    function renderStarterPill(gameId, abbr, info) {
+      const srcBadge = info.source ? `<span class="src-tag">${escHtml(info.source)}</span>` : "";
+      const scratchLine = info.scratchedFrom ? ` · Scratched: ${escHtml(info.scratchedFrom)}` : "";
+      return `
+        <div class="starter-pill ${info.scratchedFrom ? "scratched" : ""}">
+          <div class="starter-info" onclick="editGoalieSv('${escHtml(gameId)}','${escHtml(abbr)}')">
+            <div class="starter-name">${escHtml(info.name)}${srcBadge}</div>
+            <div class="starter-sv ${info.sv < 0.900 ? "low" : ""}">${escHtml(abbr)} · ${info.sv.toFixed(3)}${scratchLine}</div>
+          </div>
+          <button class="status-toggle ${info.confirmed ? "conf" : ""}" onclick="toggleGoalieConfirm('${escHtml(gameId)}','${escHtml(abbr)}')">
+            ${info.confirmed ? "CONF" : "PROJ"}
+          </button>
+        </div>
+      `;
     }
 
     function renderGamesList(dayGames) {
@@ -1487,24 +1892,8 @@
               <span>GF ${escHtml(hSt.gfg)} · GA ${escHtml(hSt.gag)}</span>
             </div>
             <div class="starters-row">
-              <div class="starter-pill">
-                <div class="starter-info" onclick="editGoalieSv('${escHtml(g.id)}','${escHtml(g.awayAbbr)}')">
-                  <div class="starter-name">${escHtml(aG.name)}</div>
-                  <div class="starter-sv ${aG.sv < 0.900 ? "low" : ""}">${escHtml(g.awayAbbr)} · ${aG.sv.toFixed(3)}</div>
-                </div>
-                <button class="status-toggle ${aG.confirmed ? "conf" : ""}" onclick="toggleGoalieConfirm('${escHtml(g.id)}','${escHtml(g.awayAbbr)}')">
-                  ${aG.confirmed ? "CONF" : "PROJ"}
-                </button>
-              </div>
-              <div class="starter-pill">
-                <div class="starter-info" onclick="editGoalieSv('${escHtml(g.id)}','${escHtml(g.homeAbbr)}')">
-                  <div class="starter-name">${escHtml(hG.name)}</div>
-                  <div class="starter-sv ${hG.sv < 0.900 ? "low" : ""}">${escHtml(g.homeAbbr)} · ${hG.sv.toFixed(3)}</div>
-                </div>
-                <button class="status-toggle ${hG.confirmed ? "conf" : ""}" onclick="toggleGoalieConfirm('${escHtml(g.id)}','${escHtml(g.homeAbbr)}')">
-                  ${hG.confirmed ? "CONF" : "PROJ"}
-                </button>
-              </div>
+              ${renderStarterPill(g.id, g.awayAbbr, aG)}
+              ${renderStarterPill(g.id, g.homeAbbr, hG)}
             </div>
           </article>
         `;
@@ -1529,24 +1918,8 @@
               <span>${escHtml(g.phtTime)}</span>
             </div>
             <div class="starters-row" style="margin-top:6px;">
-              <div class="starter-pill">
-                <div class="starter-info" onclick="editGoalieSv('${escHtml(g.id)}','${escHtml(g.awayAbbr)}')">
-                  <div class="starter-name">${escHtml(aG.name)}</div>
-                  <div class="starter-sv ${aG.sv < 0.900 ? "low" : ""}">${escHtml(g.awayAbbr)} · ${aG.sv.toFixed(3)}</div>
-                </div>
-                <button class="status-toggle ${aG.confirmed ? "conf" : ""}" onclick="toggleGoalieConfirm('${escHtml(g.id)}','${escHtml(g.awayAbbr)}')">
-                  ${aG.confirmed ? "CONF" : "PROJ"}
-                </button>
-              </div>
-              <div class="starter-pill">
-                <div class="starter-info" onclick="editGoalieSv('${escHtml(g.id)}','${escHtml(g.homeAbbr)}')">
-                  <div class="starter-name">${escHtml(hG.name)}</div>
-                  <div class="starter-sv ${hG.sv < 0.900 ? "low" : ""}">${escHtml(g.homeAbbr)} · ${hG.sv.toFixed(3)}</div>
-                </div>
-                <button class="status-toggle ${hG.confirmed ? "conf" : ""}" onclick="toggleGoalieConfirm('${escHtml(g.id)}','${escHtml(g.homeAbbr)}')">
-                  ${hG.confirmed ? "CONF" : "PROJ"}
-                </button>
-              </div>
+              ${renderStarterPill(g.id, g.awayAbbr, aG)}
+              ${renderStarterPill(g.id, g.homeAbbr, hG)}
             </div>
           </div>
         `;
@@ -1662,7 +2035,9 @@
             state.goalieOverrides[normTeam(k)] = {
               name: String(v.name || "Starter"),
               sv: Number(v.sv || 0.905),
-              confirmed: Boolean(v.confirmed)
+              confirmed: Boolean(v.confirmed),
+              source: "SCOUT",
+              manual: true
             };
           }
           localStorage.setItem("nhl_edge_goalies", JSON.stringify(state.goalieOverrides));
