@@ -1,11 +1,11 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
-const OUTPUT_PATH = path.join(ROOT_DIR, 'live-slate.json');
+const OUTPUT_PATH = path.join(ROOT_DIR, 'data', 'live-slate.json');
 
 const DEFAULT_HEADERS = {
   'User-Agent':
@@ -304,6 +304,81 @@ async function main() {
         : live.homeTeam?.name?.default || homeAbbrev;
 
     const customOdds = externalOdds.get(`${awayName}::${homeName}`) ?? espnData?.odds ?? null;
+
+    return {
+      id: live.id,
+      season: live.season ?? null,
+      gameType: live.gameType ?? 2,
+      startTimeUTC: live.startTimeUTC ?? null,
+      gameState: live.gameState ?? 'FUT',
+      period: live.periodDescriptor?.number ?? null,
+      clock: live.clock?.timeRemaining ?? null,
+      venue: live.venue?.default ?? null,
+      tvBroadcasts: (live.tvBroadcasts ?? []).map((b) => b.network).filter(Boolean),
+      awayTeam: {
+        id: live.awayTeam?.id ?? null,
+        abbrev: awayAbbrev,
+        name: awayName,
+        logo: live.awayTeam?.logo ?? null,
+        score: live.awayTeam?.score ?? 0,
+        sog: live.awayTeam?.sog ?? null,
+        standings: standingsByTeam[awayAbbrev] ?? null,
+      },
+      homeTeam: {
+        id: live.homeTeam?.id ?? null,
+        abbrev: homeAbbrev,
+        name: homeName,
+        logo: live.homeTeam?.logo ?? null,
+        score: live.homeTeam?.score ?? 0,
+        sog: live.homeTeam?.sog ?? null,
+        standings: standingsByTeam[homeAbbrev] ?? null,
+      },
+      starters: espnData?.starters ?? { away: null, home: null },
+      odds: customOdds,
+      injuries: {
+        away: injuriesByTeam[awayAbbrev] ?? [],
+        home: injuriesByTeam[homeAbbrev] ?? [],
+      },
+    };
+  });
+
+  if (games.length === 0 && fallbackGames.length > 0) {
+    games = fallbackGames.map((g) => ({
+      ...g,
+      awayTeam: { ...g.awayTeam, standings: standingsByTeam[g.awayTeam.abbrev] ?? null },
+      homeTeam: { ...g.homeTeam, standings: standingsByTeam[g.homeTeam.abbrev] ?? null },
+      injuries: {
+        away: injuriesByTeam[g.awayTeam.abbrev] ?? [],
+        home: injuriesByTeam[g.homeTeam.abbrev] ?? [],
+      },
+    }));
+  }
+
+  if (games.length === 0 && previousSlate?.date === targetDate && Array.isArray(previousSlate.games)) {
+    console.warn('[NHL-Edge] All live schedule sources returned 0 games; preserving cached slate.');
+    games = previousSlate.games;
+  }
+
+  const output = {
+    updatedAt: new Date().toISOString(),
+    date: targetDate,
+    gameCount: games.length,
+    sourceStatus: statusTracker,
+    games,
+    standingsByTeam,
+    injuriesByTeam,
+  };
+
+  await mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
+  await writeFile(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
+  console.log(`[NHL-Edge] Synced ${games.length} games for ${targetDate} -> ${OUTPUT_PATH}`);
+}
+
+main().catch((err) => {
+  console.error('[NHL-Edge] Fatal sync error:', err);
+  process.exit(1);
+});
+= externalOdds.get(`${awayName}::${homeName}`) ?? espnData?.odds ?? null;
 
     return {
       id: live.id,
