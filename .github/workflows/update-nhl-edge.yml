@@ -1,0 +1,43 @@
+name: Update NHL Edge Live Slate
+
+on:
+  schedule:
+    # Pre-game & live NHL window: every 15 mins (15:00-06:59 UTC / 11:00 PM - 2:59 PM PHT)
+    - cron: '*/15 15-23 * * *'
+    - cron: '*/15 0-6 * * *'
+    # Off-peak window: hourly
+    - cron: '0 7-14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-nhl-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch live NHL schedule, verified starters, injuries & odds
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: node scripts/fetch_nhl_edge.mjs
+
+      - name: Commit and push updated live-slate.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live-slate.json
+          if git diff --cached --quiet; then
+            echo "No changes to data/live-slate.json"
+          else
+            git commit -m "chore(data): update live NHL slate [skip ci]"
+            git push
+          fi
+          
