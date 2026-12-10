@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T17:32:36.168Z",
+  "updatedAt": "2026-12-10T17:39:23.838Z",
   "date": "2026-12-10",
   "gameCount": 11,
   "sourceStatus": {
@@ -635,9 +635,9 @@
       },
       "starters": {
         "away": {
-          "id": "4565234",
-          "name": "Spencer Knight",
-          "status": "Expected",
+          "id": "4697450",
+          "name": "Drew Commesso",
+          "status": "Confirmed",
           "record": null
         },
         "home": {
