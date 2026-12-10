@@ -1,278 +1,383 @@
-// Zero-dependency Node 20 cloud scraper for NHL Edge (GitHub Actions)
-// Fetches ESPN NHL Scoreboard + Standings + Official Game Summaries + Optional Odds API
-// Writes validated snapshot to data/live-slate.json so the client app never hits mobile CORS/Load failed.
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import fs from "node:fs";
-import path from "node:path";
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+const OUTPUT_PATH = path.join(ROOT_DIR, 'live-slate.json');
 
-const TEAM_MAP = {
-  TB: "TBL", LA: "LAK", SJ: "SJS", NJ: "NJD",
-  UTAH: "UTA", MON: "MTL", WAS: "WSH", VEG: "VGK", CLB: "CBJ", LV: "VGK"
+const DEFAULT_HEADERS = {
+  'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36',
+  Accept: 'application/json, text/plain, */*',
+  'Accept-Language': 'en-US,en;q=0.9',
+  'Cache-Control': 'no-cache',
 };
 
-function normTeam(abbr) {
-  const up = String(abbr || "").toUpperCase().trim();
-  return TEAM_MAP[up] || up;
+const TEAM_ABBREV_MAP = {
+  LA: 'LAK',
+  NJ: 'NJD',
+  SJ: 'SJS',
+  TB: 'TBL',
+  UTAH: 'UTA',
+};
+
+function normalizeAbbrev(raw) {
+  if (!raw) return '';
+  const upper = String(raw).trim().toUpperCase();
+  return TEAM_ABBREV_MAP[upper] || upper;
 }
 
-function lastNameOf(fullName) {
-  const parts = String(fullName || "").trim().split(/\s+/);
-  return (parts[parts.length - 1] || "").toLowerCase().replace(/[^a-z]/g, "");
+function getEasternDateISO(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date);
+
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.year}-${map.month}-${map.day}`;
 }
 
-function sameGoalieName(a, b) {
-  const la = lastNameOf(a);
-  const lb = lastNameOf(b);
-  return Boolean(la && lb && la === lb);
-}
-
-function toPhtDateStr(isoDate) {
-  const d = new Date(isoDate);
-  const pht = new Date(d.getTime() + 8 * 3600 * 1000);
-  return pht.toISOString().slice(0, 10);
-}
-
-function toEtDateStr(isoDate) {
-  return new Date(isoDate).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-}
-
-function formatPhtTime(isoDate) {
-  return new Date(isoDate).toLocaleTimeString("en-US", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-    timeZone: "Asia/Manila"
+async function fetchJson(url, options = {}) {
+  const { timeoutMs = 12000, headers = {}, ...rest } = options;
+  const res = await fetch(url, {
+    ...rest,
+    headers: { ...DEFAULT_HEADERS, ...headers },
+    signal: AbortSignal.timeout(timeoutMs),
   });
+
+  if (!res.ok) {
+    const snippet = await res.text().catch(() => '');
+    throw new Error(
+      `HTTP ${res.status} (${res.statusText}) from ${url}${snippet ? ` — ${snippet.slice(0, 120)}` : ''}`
+    );
+  }
+
+  return res.json();
 }
 
-function getUsEasternSingleDates() {
-  const now = Date.now();
-  return [-2, -1, 0, 1, 2].map(offsetDays => {
-    const dt = new Date(now + offsetDays * 86400000);
-    const ymd = dt.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-    return ymd.replace(/-/g, "");
-  });
-}
-
-async function fetchJson(url, ms = 10000) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), ms);
+async function safeFetch(name, fn, fallback, statusTracker) {
   try {
-    const res = await fetch(url, {
-      signal: ctrl.signal,
-      headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; NHLEdgeBot/4.2)",
-        "Accept": "application/json"
-      }
-    });
-    clearTimeout(timer);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
+    const data = await fn();
+    statusTracker[name] = { ok: true };
+    return data;
   } catch (err) {
-    clearTimeout(timer);
-    throw err;
+    console.warn(`[NHL-Edge] Warning: ${name} feed failed (${err.message}). Using fallback.`);
+    statusTracker[name] = { ok: false, error: err.message };
+    return fallback;
   }
 }
 
-function collectEntries(node, out = []) {
-  if (!node || typeof node !== "object") return out;
-  if (Array.isArray(node.standings?.entries)) out.push(...node.standings.entries);
-  if (Array.isArray(node.children)) node.children.forEach(c => collectEntries(c, out));
-  return out;
+async function loadExistingSlate() {
+  try {
+    const raw = await readFile(OUTPUT_PATH, 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
 }
 
-function parseEspnProbableGoalie(compObj) {
-  const probs = Array.isArray(compObj?.probables) ? compObj.probables : [];
-  const goalieProb = probs.find(p => {
-    const pos = String(p?.position?.abbreviation || p?.athlete?.position?.abbreviation || "").toUpperCase();
-    return !pos || pos === "G";
-  });
-  if (!goalieProb?.athlete) return null;
+function parseEspnScoreboard(scoreboardJson) {
+  const byMatchup = new Map();
+  const fallbackGames = [];
+  const events = scoreboardJson?.events ?? [];
 
-  const ath = goalieProb.athlete;
-  const name = ath.shortName || ath.displayName || ath.fullName;
-  if (!name) return null;
+  for (const event of events) {
+    const comp = event?.competitions?.[0];
+    if (!comp) continue;
 
-  const statusType = String(
-    goalieProb.status?.type || goalieProb.status?.name || goalieProb.status?.description || goalieProb.status || ""
-  ).toLowerCase();
+    const homeComp = comp.competitors?.find((c) => c.homeAway === 'home');
+    const awayComp = comp.competitors?.find((c) => c.homeAway === 'away');
+    if (!homeComp || !awayComp) continue;
 
-  const isOfficiallyConfirmed =
-    statusType.includes("confirm") ||
-    statusType.includes("official") ||
-    statusType.includes("verified") ||
-    goalieProb.starter === true;
+    const homeAbbrev = normalizeAbbrev(homeComp.team?.abbreviation);
+    const awayAbbrev = normalizeAbbrev(awayComp.team?.abbreviation);
+    const key = `${awayAbbrev}@${homeAbbrev}`;
 
-  let sv = null;
-  const statsArr = Array.isArray(goalieProb.statistics)
-    ? goalieProb.statistics
-    : (Array.isArray(ath.statistics) ? ath.statistics : []);
-  for (const st of statsArr) {
-    const stName = String(st?.name || st?.abbreviation || "").toLowerCase();
-    if (stName.includes("savepct") || stName === "sv%" || stName === "savepercentage") {
-      const parsed = parseFloat(st.displayValue ?? st.value);
-      if (!isNaN(parsed)) {
-        sv = parsed > 1 ? parsed / 1000 : parsed;
-        break;
-      }
-    }
-  }
+    const extractGoalie = (competitor) => {
+      const probables = competitor?.probables ?? [];
+      const goalie =
+        probables.find((p) => p.abbreviation === 'G' || p.name?.toLowerCase().includes('goalie')) ||
+        probables[0];
+      if (!goalie?.athlete) return null;
+      return {
+        id: goalie.athlete.id ?? null,
+        name: goalie.athlete.fullName || goalie.athlete.displayName || null,
+        status: goalie.status?.name || goalie.status?.type || 'Projected',
+        record: goalie.statistics?.find((s) => s.name === 'record')?.displayValue ?? null,
+      };
+    };
 
-  return {
-    name,
-    sv,
-    confirmed: isOfficiallyConfirmed,
-    source: isOfficiallyConfirmed ? "ESPN-OFFICIAL" : "UNVERIFIED-PROB"
-  };
-}
-
-function parseSummaryStarters(summaryJson) {
-  const found = {};
-
-  const headerComps = summaryJson?.header?.competitions?.[0]?.competitors || [];
-  for (const c of headerComps) {
-    const abbr = normTeam(c?.team?.abbreviation);
-    const p = parseEspnProbableGoalie(c);
-    if (abbr && p) found[abbr] = p;
-  }
-
-  const rosters = Array.isArray(summaryJson?.rosters) ? summaryJson.rosters : [];
-  for (const teamBlock of rosters) {
-    const abbr = normTeam(teamBlock?.team?.abbreviation);
-    const entries = Array.isArray(teamBlock?.roster) ? teamBlock.roster : [];
-    const starterGoalie = entries.find(r => {
-      const pos = String(r?.position?.abbreviation || r?.athlete?.position?.abbreviation || "").toUpperCase();
-      return pos === "G" && r?.starter === true;
-    });
-    if (abbr && starterGoalie?.athlete) {
-      const ath = starterGoalie.athlete;
-      const name = ath.shortName || ath.displayName || ath.fullName;
-      if (name) {
-        found[abbr] = { name, sv: found[abbr]?.sv ?? null, confirmed: true, source: "ESPN-WARMUP" };
-      }
-    }
-  }
-
-  const boxPlayers = Array.isArray(summaryJson?.boxscore?.players) ? summaryJson.boxscore.players : [];
-  for (const teamBox of boxPlayers) {
-    const abbr = normTeam(teamBox?.team?.abbreviation);
-    const statGroups = Array.isArray(teamBox?.statistics) ? teamBox.statistics : [];
-    for (const grp of statGroups) {
-      const grpName = String(grp?.name || "").toLowerCase();
-      const keys = Array.isArray(grp?.keys) ? grp.keys.join(",").toLowerCase() : "";
-      if (grpName.includes("goal") || keys.includes("savepct") || keys.includes("saves")) {
-        const athletes = Array.isArray(grp?.athletes) ? grp.athletes : [];
-        const starterEntry = athletes.find(a => a?.starter === true);
-        if (abbr && starterEntry?.athlete) {
-          const ath = starterEntry.athlete;
-          const name = ath.shortName || ath.displayName || ath.fullName;
-          if (name) {
-            found[abbr] = { name, sv: found[abbr]?.sv ?? null, confirmed: true, source: "ESPN-BOXSCORE" };
-          }
+    const primaryOdds = comp.odds?.[0] ?? null;
+    const odds = primaryOdds
+      ? {
+          provider: primaryOdds.provider?.name ?? 'Consensus',
+          details: primaryOdds.details ?? null,
+          overUnder: primaryOdds.overUnder ?? null,
+          homeMoneyline: primaryOdds.homeTeamOdds?.moneyLine ?? null,
+          awayMoneyline: primaryOdds.awayTeamOdds?.moneyLine ?? null,
+          homeSpread: primaryOdds.homeTeamOdds?.spreadOdds ?? null,
+          awaySpread: primaryOdds.awayTeamOdds?.spreadOdds ?? null,
         }
-      }
-    }
+      : null;
+
+    const enriched = {
+      espnEventId: event.id ?? null,
+      starters: {
+        away: extractGoalie(awayComp),
+        home: extractGoalie(homeComp),
+      },
+      odds,
+    };
+
+    byMatchup.set(key, enriched);
+
+    fallbackGames.push({
+      id: Number(event.id) || event.id,
+      startTimeUTC: event.date ?? null,
+      gameState: comp.status?.type?.state === 'in' ? 'LIVE' : comp.status?.type?.completed ? 'FINAL' : 'FUT',
+      venue: comp.venue?.fullName ?? null,
+      awayTeam: {
+        abbrev: awayAbbrev,
+        name: awayComp.team?.displayName ?? awayAbbrev,
+        score: Number(awayComp.score ?? 0),
+        record: awayComp.records?.[0]?.summary ?? null,
+      },
+      homeTeam: {
+        abbrev: homeAbbrev,
+        name: homeComp.team?.displayName ?? homeAbbrev,
+        score: Number(homeComp.score ?? 0),
+        record: homeComp.records?.[0]?.summary ?? null,
+      },
+      ...enriched,
+    });
   }
 
-  return found;
+  return { byMatchup, fallbackGames };
 }
 
-function parseSummaryInjuries(summaryJson, gameObj, starterDb) {
-  const injBlocks = Array.isArray(summaryJson?.injuries) ? summaryJson.injuries : [];
-  const res = {
-    away: { missingTop6: false, missingTopD: false, missingG1: false },
-    home: { missingTop6: false, missingTopD: false, missingG1: false }
-  };
-  const baseHomeG = starterDb[gameObj.homeAbbr]?.name || "";
-  const baseAwayG = starterDb[gameObj.awayAbbr]?.name || "";
+function parseEspnInjuries(injuriesJson) {
+  const byTeam = {};
+  const teams = injuriesJson?.injuries ?? [];
 
-  for (const block of injBlocks) {
-    const abbr = normTeam(block?.team?.abbreviation);
-    const side = abbr === gameObj.homeAbbr ? "home" : (abbr === gameObj.awayAbbr ? "away" : null);
-    if (!side) continue;
+  for (const entry of teams) {
+    const abbrev = normalizeAbbrev(entry?.team?.abbreviation || entry?.abbreviation);
+    if (!abbrev) continue;
 
-    const items = Array.isArray(block?.injuries) ? block.injuries : [];
-    for (const item of items) {
-      const status = String(item?.status || "").toLowerCase();
-      if (!status.includes("out") && !status.includes("ir") && !status.includes("injur") && !status.includes("scratch")) continue;
-      const pos = String(item?.athlete?.position?.abbreviation || "").toUpperCase();
-      const athName = item?.athlete?.displayName || item?.athlete?.shortName || "";
-
-      if (pos === "G") {
-        const targetBase = side === "home" ? baseHomeG : baseAwayG;
-        if (sameGoalieName(athName, targetBase)) res[side].missingG1 = true;
-      } else if (pos === "D") {
-        res[side].missingTopD = true;
-      } else if (pos === "C" || pos === "LW" || pos === "RW" || pos === "F") {
-        res[side].missingTop6 = true;
-      }
-    }
+    byTeam[abbrev] = (entry.injuries ?? []).map((inj) => ({
+      player: inj.athlete?.displayName || inj.athlete?.fullName || 'Unknown',
+      position: inj.athlete?.position?.abbreviation ?? null,
+      status: inj.status ?? 'Questionable',
+      detail: inj.shortComment || inj.longComment || inj.type?.description || null,
+      updatedAt: inj.date ?? null,
+    }));
   }
-  return res;
+
+  return byTeam;
+}
+
+function parseStandings(standingsJson) {
+  const byTeam = {};
+  for (const row of standingsJson?.standings ?? []) {
+    const abbrev = normalizeAbbrev(row.teamAbbrev?.default || row.teamAbbrev);
+    if (!abbrev) continue;
+    byTeam[abbrev] = {
+      points: row.points ?? 0,
+      gamesPlayed: row.gamesPlayed ?? 0,
+      wins: row.wins ?? 0,
+      losses: row.losses ?? 0,
+      otLosses: row.otLosses ?? 0,
+      pointPctg: row.pointPctg ?? 0,
+      goalDifferential: row.goalDifferential ?? 0,
+      l10Record: `${row.l10Wins ?? 0}-${row.l10Losses ?? 0}-${row.l10OtLosses ?? 0}`,
+      streak: `${row.streakCode ?? ''}${row.streakCount ?? ''}`,
+    };
+  }
+  return byTeam;
+}
+
+async function fetchOptionalExternalOdds() {
+  const apiKey = process.env.ODDS_API_KEY;
+  if (!apiKey) return new Map();
+
+  const url = `https://api.the-odds-api.com/v4/sports/icehockey_nhl/odds/?apiKey=${encodeURIComponent(
+    apiKey
+  )}&regions=us&markets=h2h,totals&oddsFormat=american`;
+
+  const data = await fetchJson(url);
+  const byTeams = new Map();
+
+  for (const game of data ?? []) {
+    const book = game.bookmakers?.[0];
+    if (!book) continue;
+    const h2h = book.markets?.find((m) => m.key === 'h2h');
+    const totals = book.markets?.find((m) => m.key === 'totals');
+
+    const homeOutcome = h2h?.outcomes?.find((o) => o.name === game.home_team);
+    const awayOutcome = h2h?.outcomes?.find((o) => o.name === game.away_team);
+    const overOutcome = totals?.outcomes?.find((o) => o.name === 'Over');
+
+    byTeams.set(`${game.away_team}::${game.home_team}`, {
+      provider: book.title,
+      overUnder: overOutcome?.point ?? null,
+      homeMoneyline: homeOutcome?.price ?? null,
+      awayMoneyline: awayOutcome?.price ?? null,
+    });
+  }
+
+  return byTeams;
 }
 
 async function main() {
-  const configPath = path.resolve("data/rules-config.json");
-  const config = fs.existsSync(configPath)
-    ? JSON.parse(fs.readFileSync(configPath, "utf8"))
-    : { baseTeamStats: {}, starterDb: {} };
+  const targetDate = getEasternDateISO();
+  const statusTracker = {};
+  const previousSlate = await loadExistingSlate();
 
-  const starterDb = config.starterDb || {};
-  const teamStats = { ...(config.baseTeamStats || {}) };
+  const [nhlSchedule, nhlScores, nhlStandings, espnScoreboard, espnInjuries, externalOdds] =
+    await Promise.all([
+      safeFetch(
+        'nhlSchedule',
+        () => fetchJson(`https://api-web.nhle.com/v1/schedule/${targetDate}`),
+        null,
+        statusTracker
+      ),
+      safeFetch(
+        'nhlScores',
+        () => fetchJson(`https://api-web.nhle.com/v1/score/${targetDate}`),
+        null,
+        statusTracker
+      ),
+      safeFetch(
+        'nhlStandings',
+        () => fetchJson('https://api-web.nhle.com/v1/standings/now'),
+        null,
+        statusTracker
+      ),
+      safeFetch(
+        'espnScoreboard',
+        () =>
+          fetchJson(
+            `https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${targetDate.replaceAll(
+              '-',
+              ''
+            )}`
+          ),
+        null,
+        statusTracker
+      ),
+      safeFetch(
+        'espnInjuries',
+        () => fetchJson('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries'),
+        null,
+        statusTracker
+      ),
+      safeFetch('externalOdds', fetchOptionalExternalOdds, new Map(), statusTracker),
+    ]);
 
-  const dates = getUsEasternSingleDates();
-  const sbCalls = dates.map(d =>
-    fetchJson(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${d}`, 10000)
-  );
-  const stCall = fetchJson("https://site.web.api.espn.com/apis/v2/sports/hockey/nhl/standings?level=3", 10000)
-    .catch(() => fetchJson("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/standings", 10000))
-    .catch(() => null);
+  const standingsByTeam = parseStandings(nhlStandings);
+  const injuriesByTeam = parseEspnInjuries(espnInjuries);
+  const { byMatchup: espnByMatchup, fallbackGames } = parseEspnScoreboard(espnScoreboard);
 
-  const [sbSettled, stData] = await Promise.all([Promise.allSettled(sbCalls), stCall]);
+  const scoreGamesById = new Map((nhlScores?.games ?? []).map((g) => [g.id, g]));
+  const scheduleDay =
+    nhlSchedule?.gameWeek?.find((d) => d.date === targetDate) ?? nhlSchedule?.gameWeek?.[0];
+  const rawNhlGames = scheduleDay?.games ?? nhlScores?.games ?? [];
 
-  if (stData) {
-    for (const entry of collectEntries(stData)) {
-      const abbr = normTeam(entry.team?.abbreviation);
-      const s = {};
-      for (const item of (entry.stats || [])) s[item.name] = item.value;
-      const gp = Math.max(1, Number(s.gamesPlayed || 1));
-      const gf = Number(s.pointsFor || 0);
-      const ga = Number(s.pointsAgainst || 0);
-      if (gf > 0 || ga > 0) {
-        teamStats[abbr] = {
-          gfg: (gf / gp).toFixed(2),
-          gag: (ga / gp).toFixed(2)
-        };
-      }
-    }
+  let games = rawNhlGames.map((game) => {
+    const live = scoreGamesById.get(game.id) ?? game;
+    const awayAbbrev = normalizeAbbrev(live.awayTeam?.abbrev);
+    const homeAbbrev = normalizeAbbrev(live.homeTeam?.abbrev);
+    const matchupKey = `${awayAbbrev}@${homeAbbrev}`;
+    const espnData = espnByMatchup.get(matchupKey);
+
+    const awayName =
+      live.awayTeam?.placeName?.default && live.awayTeam?.commonName?.default
+        ? `${live.awayTeam.placeName.default} ${live.awayTeam.commonName.default}`
+        : live.awayTeam?.name?.default || awayAbbrev;
+
+    const homeName =
+      live.homeTeam?.placeName?.default && live.homeTeam?.commonName?.default
+        ? `${live.homeTeam.placeName.default} ${live.homeTeam.commonName.default}`
+        : live.homeTeam?.name?.default || homeAbbrev;
+
+    const customOdds = externalOdds.get(`${awayName}::${homeName}`) ?? espnData?.odds ?? null;
+
+    return {
+      id: live.id,
+      season: live.season ?? null,
+      gameType: live.gameType ?? 2,
+      startTimeUTC: live.startTimeUTC ?? null,
+      gameState: live.gameState ?? 'FUT',
+      period: live.periodDescriptor?.number ?? null,
+      clock: live.clock?.timeRemaining ?? null,
+      venue: live.venue?.default ?? null,
+      tvBroadcasts: (live.tvBroadcasts ?? []).map((b) => b.network).filter(Boolean),
+      awayTeam: {
+        id: live.awayTeam?.id ?? null,
+        abbrev: awayAbbrev,
+        name: awayName,
+        logo: live.awayTeam?.logo ?? null,
+        score: live.awayTeam?.score ?? 0,
+        sog: live.awayTeam?.sog ?? null,
+        standings: standingsByTeam[awayAbbrev] ?? null,
+      },
+      homeTeam: {
+        id: live.homeTeam?.id ?? null,
+        abbrev: homeAbbrev,
+        name: homeName,
+        logo: live.homeTeam?.logo ?? null,
+        score: live.homeTeam?.score ?? 0,
+        sog: live.homeTeam?.sog ?? null,
+        standings: standingsByTeam[homeAbbrev] ?? null,
+      },
+      starters: espnData?.starters ?? { away: null, home: null },
+      odds: customOdds,
+      injuries: {
+        away: injuriesByTeam[awayAbbrev] ?? [],
+        home: injuriesByTeam[homeAbbrev] ?? [],
+      },
+    };
+  });
+
+  if (games.length === 0 && fallbackGames.length > 0) {
+    games = fallbackGames.map((g) => ({
+      ...g,
+      awayTeam: { ...g.awayTeam, standings: standingsByTeam[g.awayTeam.abbrev] ?? null },
+      homeTeam: { ...g.homeTeam, standings: standingsByTeam[g.homeTeam.abbrev] ?? null },
+      injuries: {
+        away: injuriesByTeam[g.awayTeam.abbrev] ?? [],
+        home: injuriesByTeam[g.homeTeam.abbrev] ?? [],
+      },
+    }));
   }
 
-  const eventMap = new Map();
-  for (const r of sbSettled) {
-    if (r.status === "fulfilled" && Array.isArray(r.value?.events)) {
-      for (const ev of r.value.events) if (ev?.id) eventMap.set(ev.id, ev);
-    }
+  if (games.length === 0 && previousSlate?.date === targetDate && Array.isArray(previousSlate.games)) {
+    console.warn('[NHL-Edge] All live schedule sources returned 0 games; preserving cached slate.');
+    games = previousSlate.games;
   }
 
-  if (eventMap.size === 0) {
-    const defSb = await fetchJson("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard", 10000);
-    for (const ev of (defSb?.events || [])) if (ev?.id) eventMap.set(ev.id, ev);
-  }
+  const output = {
+    updatedAt: new Date().toISOString(),
+    date: targetDate,
+    gameCount: games.length,
+    sourceStatus: statusTracker,
+    games,
+    standingsByTeam,
+    injuriesByTeam,
+  };
 
-  const verifiedStarters = {};
-  const games = Array.from(eventMap.values())
-    .sort((a, b) => new Date(a.date) - new Date(b.date))
-    .map(ev => {
-      const comp = ev.competitions?.[0] || {};
-      const comps = comp.competitors || [];
-      const home = comps.find(c => c.homeAway === "home") || comps[0] || {};
-      const away = comps.find(c => c.homeAway === "away") || comps[1] || {};
-      const homeAbbr = normTeam(home.team?.abbreviation);
-      const awayAbbr = normTeam(away.team?.abbreviation);
-      const odds = comp.odds?.[0] || null;
+  await writeFile(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`, 'utf8');
+  console.log(`[NHL-Edge] Synced ${games.length} games for ${targetDate} -> ${OUTPUT_PATH}`);
+}
 
-      const gameObj = {
-        id: String(ev.id),
+main().catch((err) => {
+  console.error('[NHL-Edge] Fatal sync error:', err);
+  process.exit(1);
+});
+v.id),
         utcDate: ev.date,
         etDate: toEtDateStr(ev.date),
         phtDate: toPhtDateStr(ev.date),
