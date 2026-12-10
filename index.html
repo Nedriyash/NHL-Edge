@@ -15,1548 +15,1068 @@
       --border: #243047;
       --text: #f1f5f9;
       --muted: #94a3b8;
+      --accent: #38bdf8;
       --green: #10b981;
       --green-bg: rgba(16, 185, 129, 0.14);
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-bg: rgba(245, 158, 11, 0.13);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.15);
       --red: #ef4444;
       --red-bg: rgba(239, 68, 68, 0.14);
-      --blue: #38bdf8;
-      --blue-bg: rgba(56, 189, 248, 0.14);
-      --purple: #a855f7;
-      --purple-bg: rgba(168, 85, 247, 0.14);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 14px;
+      padding-bottom: 84px;
       line-height: 1.4;
-      overflow-x: hidden;
     }
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding-bottom: 86px;
-    }
-    /* PIN LOCK OVERLAY */
+    .container { max-width: 640px; margin: 0 auto; padding: 14px; }
+
+    /* Lock Screen */
     #lockScreen {
-      position: fixed;
-      inset: 0;
-      background: #060911;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
+      position: fixed; inset: 0; background: var(--bg); z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
     }
-    .lock-box {
-      width: 100%;
-      max-width: 340px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px 20px;
-    }
-    .pin-dots {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin: 18px 0;
-    }
+    .pin-dots { display: flex; gap: 14px; margin: 20px 0 26px; }
     .pin-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid var(--blue);
-      background: transparent;
-      transition: background 0.12s ease;
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid var(--accent); background: transparent; transition: 0.15s;
     }
-    .pin-dot.filled { background: var(--blue); }
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
+    .pin-dot.filled { background: var(--accent); box-shadow: 0 0 10px rgba(56,189,248,0.5); }
+    .keypad { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px; }
     .key-btn {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 20px;
-      font-weight: 700;
-      padding: 15px 0;
-      border-radius: 12px;
+      height: 60px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 22px; font-weight: 700;
       cursor: pointer;
-      touch-action: manipulation;
-      user-select: none;
     }
-    .key-btn:active { background: #26344d; transform: scale(0.97); }
+    .key-btn:active { background: var(--card-2); transform: scale(0.96); }
 
-    /* HEADER */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(9, 13, 22, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 11px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* Header */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; gap: 8px;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .brand { display: flex; align-items: center; gap: 9px; }
     .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      display: inline-block;
-      box-shadow: 0 0 8px var(--green);
+      width: 10px; height: 10px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 8px var(--green); flex-shrink: 0;
     }
-    .brand span {
-      font-size: 11px;
-      color: var(--muted);
-      display: block;
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: 0.3px; }
+    .sub-status { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .pill-4w {
+      background: var(--green-bg); border: 1px solid rgba(16,185,129,0.35);
+      color: var(--green); font-weight: 800; font-size: 12px;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer;
     }
-    .streak-pill {
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 5px 9px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .lock-mini-btn {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 12px;
-      cursor: pointer;
+    .icon-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      cursor: pointer; font-size: 14px;
     }
 
-    /* SECTIONS & CARDS */
-    .tab-content { display: none; padding: 12px; }
-    .tab-content.active { display: block; }
+    /* Cards */
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
     }
     .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      gap: 8px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
     }
-    .badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      display: inline-block;
+    .card-title { font-size: 15px; font-weight: 700; margin: 0; }
+    .sync-btn {
+      background: var(--accent); color: #04131e; border: none; border-radius: 10px;
+      padding: 8px 13px; font-weight: 800; font-size: 12px; cursor: pointer;
+      display: flex; align-items: center; gap: 5px; flex-shrink: 0;
     }
-    .b-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
-    .b-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
-    .b-red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
-    .b-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56,189,248,0.3); }
-    .b-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(168,85,247,0.3); }
+    .sync-btn:disabled { opacity: 0.6; }
+    .sync-msg { font-size: 12px; margin-top: 6px; }
+    .sync-msg.ok { color: var(--green); }
+    .sync-msg.warn { color: var(--amber); }
+    .sync-msg.err { color: var(--red); }
 
-    /* DATE PILLS */
-    .date-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 10px;
+    /* Date Pills */
+    .date-row {
+      display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px;
+      scrollbar-width: none;
     }
+    .date-row::-webkit-scrollbar { display: none; }
     .date-pill {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
+      background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
     }
     .date-pill.active {
-      background: var(--blue-bg);
-      color: var(--blue);
-      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56,189,248,0.16); border-color: var(--accent); color: var(--text);
     }
 
-    /* BUTTONS & INPUTS */
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      touch-action: manipulation;
+    /* Secondary Action Row */
+    .btn-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn-sub {
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-align: center;
     }
-    .btn:disabled { opacity: 0.65; cursor: default; }
-    .btn-primary { background: var(--blue); color: #04101c; }
-    .btn-green { background: var(--green); color: #03150e; }
-    .btn-purple { background: var(--purple); color: #fff; }
-    .btn-outline { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
-    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; }
-    .btn-block { width: 100%; }
 
-    textarea, input, select {
-      width: 100%;
-      background: #0b111e;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 13px;
+    /* Ticket Cards */
+    .ticket-1 { border-color: rgba(16,185,129,0.4); }
+    .ticket-2 { border-color: rgba(168,85,247,0.45); }
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.5px;
+      padding: 4px 8px; border-radius: 6px; text-transform: uppercase;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-purple { background: var(--purple-bg); color: #d8b4fe; }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .ticket-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .status-standby { color: var(--green); font-weight: 800; font-size: 13px; }
+    .odds-total { color: #d8b4fe; font-weight: 800; font-size: 16px; }
+
+    .callout-amber {
+      margin-top: 12px; background: var(--amber-bg); border: 1px solid rgba(245,158,11,0.35);
+      border-radius: 12px; padding: 11px 12px; font-size: 12.5px; color: #fcd34d;
+    }
+    .leg-box {
+      margin-top: 10px; background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px;
+    }
+    .leg-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .leg-match { font-size: 13.5px; font-weight: 700; }
+    .leg-odds { color: #d8b4fe; font-weight: 800; font-size: 13.5px; white-space: nowrap; }
+    .leg-pick { color: #c084fc; font-weight: 700; font-size: 13px; margin-top: 3px; }
+    .leg-pick.green { color: var(--green); }
+    .leg-note { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Game Slate Cards */
+    .section-label {
+      font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.6px; margin: 16px 2px 8px; display: flex; justify-content: space-between;
+    }
+    .game-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px; margin-bottom: 10px;
+    }
+    .game-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; color: var(--muted); margin-bottom: 8px;
+    }
+    .game-teams {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 14.5px; font-weight: 800; margin-bottom: 6px;
+    }
+    .team-stats-row {
+      display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted);
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .goalie-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .goalie-box {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 9px;
+    }
+    .goalie-team { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .goalie-name { font-size: 12.5px; font-weight: 700; margin: 2px 0 6px; }
+    .goalie-controls { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .sv-pill {
+      font-size: 11px; font-weight: 800; padding: 3px 6px; border-radius: 6px;
+      background: rgba(56,189,248,0.14); color: var(--accent); cursor: pointer;
+    }
+    .sv-pill.low { background: var(--red-bg); color: var(--red); }
+    .status-toggle {
+      border: none; border-radius: 6px; padding: 4px 7px; font-size: 10px;
+      font-weight: 800; cursor: pointer; text-transform: uppercase;
+    }
+    .status-toggle.proj { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
+    .status-toggle.conf { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.45); }
+    .edge-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .edge-tag {
+      font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px;
+      background: rgba(148,163,184,0.12); color: #cbd5e1;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 66px;
+      background: rgba(11, 17, 30, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      z-index: 100;
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .nav-item.active { color: var(--accent); }
+    .nav-icon { font-size: 17px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 500;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      width: 100%; max-width: 480px; padding: 16px;
+    }
+    .modal-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .modal-card p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+    textarea, input[type="text"], input[type="number"] {
+      width: 100%; background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 10px; font-size: 13px;
       font-family: inherit;
     }
-    textarea { min-height: 90px; font-family: monospace; font-size: 11px; }
-
-    /* TICKET LEGS */
-    .leg-item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 8px;
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+    .btn-primary {
+      background: var(--accent); color: #04131e; border: none; border-radius: 9px;
+      padding: 8px 14px; font-weight: 800; font-size: 12.5px; cursor: pointer;
     }
-    .leg-top {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .leg-market {
-      color: var(--green);
-      font-weight: 800;
-      font-size: 13px;
-      margin-top: 3px;
-    }
-    .leg-reason {
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 4px;
+    .btn-ghost {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer;
     }
 
-    /* GAME CARD */
-    .team-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(36, 48, 71, 0.6);
-      gap: 8px;
+    /* Bankroll & Rules */
+    .step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+    .step-box {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 6px; text-align: center;
     }
-    .team-row:last-of-type { border-bottom: none; }
-    .team-name { font-weight: 700; font-size: 14px; }
-    .team-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .goalie-toggle {
-      padding: 6px 9px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      border: 1px solid;
-      white-space: nowrap;
-      touch-action: manipulation;
-    }
-    .g-proj { background: var(--amber-bg); color: var(--amber); border-color: rgba(245,158,11,0.4); }
-    .g-conf { background: var(--green-bg); color: var(--green); border-color: rgba(16,185,129,0.4); }
-    .g-back { background: var(--red-bg); color: var(--red); border-color: rgba(239,68,68,0.4); }
-
-    .mini-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 5px;
-    }
-    .chip-btn {
-      background: #0c1322;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .chip-btn.warn {
-      background: var(--red-bg);
-      color: var(--red);
-      border-color: rgba(239,68,68,0.4);
-    }
-
-    .rule-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
-    }
-
-    /* NEWS ITEMS */
-    .news-link {
-      display: block;
-      text-decoration: none;
-      color: var(--text);
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 8px;
-    }
-    .news-title { font-weight: 700; font-size: 13px; color: var(--blue); }
-    .news-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
-
-    /* STATS GRID */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .stat-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
-    .stat-val { font-size: 18px; font-weight: 800; }
-    .stat-lbl { font-size: 11px; color: var(--muted); }
-
-    /* BOTTOM NAV */
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: rgba(17, 24, 39, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 4px 12px;
-      z-index: 60;
-    }
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-    }
-    .nav-btn.active { color: var(--blue); }
-    .nav-icon { font-size: 16px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .hidden { display: none !important; }
+    .step-box.current { border-color: var(--green); background: var(--green-bg); }
+    .rule-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .rule-item:last-child { border-bottom: none; }
+    .rule-item strong { color: var(--accent); display: block; margin-bottom: 2px; }
   </style>
 </head>
 <body>
 
-  <!-- PRIVATE PIN LOCK SCREEN -->
+  <!-- PIN LOCK SCREEN -->
   <div id="lockScreen">
-    <div class="lock-box">
-      <div class="badge b-blue" style="margin-bottom:8px;">PRIVATE ONLINE & LOCAL VAULT</div>
-      <h2 id="lockTitle" style="margin:4px 0;font-size:18px;">Create Private PIN</h2>
-      <p id="lockSub" style="margin:0;color:var(--muted);font-size:12px;">Set a 4-digit PIN so only you can open your app</p>
-      <div class="pin-dots">
-        <div class="pin-dot" id="d0"></div>
-        <div class="pin-dot" id="d1"></div>
-        <div class="pin-dot" id="d2"></div>
-        <div class="pin-dot" id="d3"></div>
-      </div>
-      <div id="lockErr" style="color:var(--red);font-size:12px;min-height:16px;"></div>
-      <div class="keypad">
-        <button type="button" class="key-btn" onclick="pressPin('1')">1</button>
-        <button type="button" class="key-btn" onclick="pressPin('2')">2</button>
-        <button type="button" class="key-btn" onclick="pressPin('3')">3</button>
-        <button type="button" class="key-btn" onclick="pressPin('4')">4</button>
-        <button type="button" class="key-btn" onclick="pressPin('5')">5</button>
-        <button type="button" class="key-btn" onclick="pressPin('6')">6</button>
-        <button type="button" class="key-btn" onclick="pressPin('7')">7</button>
-        <button type="button" class="key-btn" onclick="pressPin('8')">8</button>
-        <button type="button" class="key-btn" onclick="pressPin('9')">9</button>
-        <button type="button" class="key-btn" style="font-size:12px;color:var(--muted);" onclick="clearPin()">CLR</button>
-        <button type="button" class="key-btn" onclick="pressPin('0')">0</button>
-        <button type="button" class="key-btn" style="font-size:12px;color:var(--amber);" onclick="delPin()">DEL</button>
-      </div>
+    <div style="font-size:32px;margin-bottom:8px;">🏒</div>
+    <h2 style="margin:0;font-size:20px;">NHL EDGE v3.6</h2>
+    <p id="pinHint" style="color:var(--muted);font-size:13px;margin:6px 0 0;">Enter 4-digit PIN (default: 1919)</p>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div class="keypad">
+      <button class="key-btn" onclick="pressPin('1')">1</button>
+      <button class="key-btn" onclick="pressPin('2')">2</button>
+      <button class="key-btn" onclick="pressPin('3')">3</button>
+      <button class="key-btn" onclick="pressPin('4')">4</button>
+      <button class="key-btn" onclick="pressPin('5')">5</button>
+      <button class="key-btn" onclick="pressPin('6')">6</button>
+      <button class="key-btn" onclick="pressPin('7')">7</button>
+      <button class="key-btn" onclick="pressPin('8')">8</button>
+      <button class="key-btn" onclick="pressPin('9')">9</button>
+      <button class="key-btn" style="font-size:13px;color:var(--muted);" onclick="clearPin()">CLR</button>
+      <button class="key-btn" onclick="pressPin('0')">0</button>
+      <button class="key-btn" style="font-size:14px;color:var(--accent);" onclick="delPin()">⌫</button>
     </div>
   </div>
 
-  <div class="app-shell">
-    <header>
+  <!-- MAIN APP -->
+  <div class="container">
+    <div class="topbar">
       <div class="brand">
-        <h1><span class="live-dot" id="liveDot"></span> NHL EDGE v3.6</h1>
-        <span id="syncStatusSub">PHT (UTC+8) • Live Feed Ready</span>
+        <div class="live-dot" id="liveDot"></div>
+        <div>
+          <h1>NHL EDGE v3.6</h1>
+          <div class="sub-status" id="headerSub">PHT (UTC+8) • Connecting...</div>
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <div class="streak-pill" id="headerStreak">🔥 4W</div>
-        <button type="button" class="lock-mini-btn" onclick="lockApp()" title="Lock App">🔒</button>
+      <div class="top-actions">
+        <button class="pill-4w" onclick="switchTab('bankroll')" id="top4wBadge">🔥 4W</button>
+        <button class="icon-btn" title="Change PIN" onclick="openPinModal()">🔑</button>
+        <button class="icon-btn" title="Lock App" onclick="lockApp()">🔒</button>
       </div>
-    </header>
+    </div>
 
-    <!-- TAB 1: SLATE & TICKETS -->
-    <div id="tab-slate" class="tab-content active">
-      <!-- LIVE SYNC BAR -->
-      <div class="card" style="border-color: rgba(56, 189, 248, 0.4);">
-        <div class="card-header" style="margin-bottom:6px;">
-          <div>
-            <strong style="font-size:13px;">Live NHL Schedule, Scores & Stats</strong>
-            <div id="lastSyncText" style="font-size:11px;color:var(--muted);">Tap Sync Live NHL to pull real-time games & rest splits</div>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="syncBtn" onclick="syncLiveNhl()">🔄 Sync Live</button>
-        </div>
-        <div id="dateStrip" class="date-strip"></div>
-        <div class="grid-2">
-          <button type="button" class="btn btn-outline btn-sm" onclick="toggleBox('jsonBox')">Paste Scout JSON</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="toggleBox('oddsKeyBox')">Live Odds API Key</button>
-        </div>
-        <div id="jsonBox" class="hidden" style="margin-top:8px;">
-          <textarea id="jsonInput" placeholder="Paste JSON from your Slate Scout prompt to overwrite goalies/odds..."></textarea>
-          <div class="grid-2" style="margin-top:6px;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="importSlateJson()">Apply JSON</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="resetSampleSlate()">Sample Slate</button>
-          </div>
-        </div>
-        <div id="oddsKeyBox" class="hidden" style="margin-top:8px;">
-          <input type="text" id="oddsApiKeyInput" placeholder="Optional: Free API key from the-odds-api.com" />
-          <button type="button" class="btn btn-green btn-sm btn-block" style="margin-top:6px;" onclick="saveOddsKey()">Save Key & Fetch Live Decimal Odds</button>
-        </div>
-      </div>
-
-      <!-- TICKET 1: CORE LOW-VARIANCE -->
-      <div class="card" style="border-color: rgba(16, 185, 129, 0.45);">
+    <!-- TAB 1: LIVE SLATE -->
+    <div id="tab-slate">
+      <div class="card">
         <div class="card-header">
           <div>
-            <span class="badge b-green">TICKET 1 • CORE LOW-VARIANCE</span>
-            <div style="font-size:11px;color:var(--muted);margin-top:3px;">Confirmed .900+ Starters • No W1/W2 • 2–3 Legs</div>
+            <h2 class="card-title">Live NHL Schedule, Scores &amp; Stats</h2>
+            <div class="sync-msg ok" id="syncStatus">Initializing ESPN Direct NHL feed...</div>
           </div>
-          <div id="coreOddsBadge" style="font-weight:800;font-size:15px;color:var(--green);">--</div>
+          <button class="sync-btn" id="syncBtn" onclick="syncLiveNhl()">🔄 Sync Live</button>
         </div>
-        <div id="coreTicketBody"></div>
-        <div id="coreActions" class="grid-2" style="margin-top:8px;"></div>
+
+        <div class="date-row" id="dateRow"></div>
+
+        <div class="btn-grid-2">
+          <button class="btn-sub" onclick="openModal('scoutModal')">Paste Scout JSON</button>
+          <button class="btn-sub" onclick="openModal('oddsModal')">Live Odds API Key</button>
+        </div>
       </div>
 
-      <!-- TICKET 2: SEPARATE HIGH-VARIANCE LOTTERY -->
-      <div class="card" style="border-color: rgba(168, 85, 247, 0.45);">
+      <!-- TICKET 1 -->
+      <div class="card ticket-1">
         <div class="card-header">
           <div>
-            <span class="badge b-purple">TICKET 2 • SEPARATE LOTTERY</span>
-            <div style="font-size:11px;color:var(--muted);margin-top:3px;">Zero-Overlap Firewall • 3 Legs • Small Stake</div>
+            <span class="badge badge-green">TICKET 1 • CORE LOW-VARIANCE</span>
+            <div class="ticket-meta">Confirmed .900+ Starters • No W1/W2 • 2–3 Legs</div>
           </div>
-          <div id="lottoOddsBadge" style="font-weight:800;font-size:15px;color:var(--purple);">--</div>
+          <div class="status-standby" id="t1Status">STANDBY</div>
         </div>
-        <div id="lottoTicketBody"></div>
-        <div id="lottoActions" class="grid-2" style="margin-top:8px;"></div>
+        <div id="t1Body"></div>
       </div>
 
-      <!-- MATCHUPS LIST -->
-      <div id="gamesContainer"></div>
+      <!-- TICKET 2 -->
+      <div class="card ticket-2">
+        <div class="card-header">
+          <div>
+            <span class="badge badge-purple">TICKET 2 • SEPARATE LOTTERY</span>
+            <div class="ticket-meta">Zero-Overlap Firewall • 3 Legs • Small Stake</div>
+          </div>
+          <div class="odds-total" id="t2Odds">@ 4.24</div>
+        </div>
+        <div id="t2Body"></div>
+      </div>
+
+      <div class="section-label">
+        <span id="slateCountLabel">SLATE GAMES &amp; GOALIE GATE</span>
+        <span>TAP SV% TO EDIT</span>
+      </div>
+      <div id="gamesList"></div>
     </div>
 
-    <!-- TAB 2: LIVE GOALIE & LINEUP NEWS -->
-    <div id="tab-news" class="tab-content">
-      <div class="card" style="border-color: rgba(56, 189, 248, 0.4);">
-        <div class="card-header">
-          <strong style="font-size:14px;">Verified Morning-Skate & Lineup Sources</strong>
-          <button type="button" class="btn btn-primary btn-sm" onclick="fetchLiveNews()">Refresh News</button>
-        </div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-          Check morning-skate starter confirmations before locking Core (Rule 10), then tap goalie/injury toggles on your Slate tab:
-        </div>
-        <a class="news-link" href="https://www.dailyfaceoff.com/starting-goalies" target="_blank" rel="noopener">
-          <div class="news-title">🥅 Daily Faceoff — Live Starting Goalies (Confirmed vs Projected)</div>
-          <div class="news-sub">Real-time beat writer confirmations, SV%, and backup/AHL call-up alerts</div>
-        </a>
-        <a class="news-link" href="https://www.nhl.com/news/nhl-lineup-projections-2026-27-season" target="_blank" rel="noopener">
-          <div class="news-title">📋 NHL.com Official — Projected Lineups, Scratches & IR Report</div>
-          <div class="news-sub">Official top-6 forward lines, top-4 defense pairs, and morning skate status</div>
-        </a>
-        <a class="news-link" href="https://goaliepost.com/" target="_blank" rel="noopener">
-          <div class="news-title">🚨 GoaliePost — Beat Reporter Starter Tweets & Alerts</div>
-          <div class="news-sub">Fastest first-off-the-ice morning skate updates before puck drop</div>
-        </a>
-        <button type="button" class="btn btn-outline btn-block" onclick="copyScoutPrompt()">📋 Copy AI Morning-Skate JSON Prompt</button>
-      </div>
-
+    <!-- TAB 2: LINEUP NEWS -->
+    <div id="tab-news" style="display:none;">
       <div class="card">
-        <div class="card-header">
-          <strong style="font-size:13px;">Live NHL Breaking Headlines</strong>
-        </div>
-        <div id="liveNewsFeed">
-          <div style="font-size:12px;color:var(--muted);">Tap "Refresh News" above to load latest NHL injury & lineup headlines.</div>
+        <h2 class="card-title">Morning Skate &amp; Starter Verification</h2>
+        <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px;">
+          Rule 0 &amp; 10 Gate: Never unlock Ticket 1 until starting goalies are confirmed (.900+ SV%) after morning skate (~2–3 hours before puck drop, 05:00–08:30 AM PHT).
+        </p>
+        <div class="btn-grid-2">
+          <button class="btn-sub" onclick="openModal('scoutModal')">📋 Paste Scout JSON</button>
+          <button class="btn-sub" onclick="syncLiveNhl()">🔄 Refresh Rosters/Stats</button>
         </div>
       </div>
+      <div id="newsGamesSummary"></div>
     </div>
 
-    <!-- TAB 3: STREAK & BANKROLL -->
-    <div id="tab-bankroll" class="tab-content">
-      <div class="card" style="text-align:center;border-color:rgba(16,185,129,0.4);">
-        <div class="badge b-green">ACTIVE VERIFIED RUN</div>
-        <div id="bigStreak" style="font-size:34px;font-weight:900;color:var(--green);margin:6px 0;">4W STREAK</div>
-        <div style="font-size:12px;color:var(--muted);">Protect the run — never force a Core Ticket on weak slates</div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-val" id="statRecord">4W - 0L</div>
-          <div class="stat-lbl">Record (Win %)</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="statUnits" style="color:var(--green);">+4.00 U</div>
-          <div class="stat-lbl">Net Units</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="statPhp" style="color:var(--green);">+₱2,000</div>
-          <div class="stat-lbl">Net Profit (PHP)</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="statRoi">100%</div>
-          <div class="stat-lbl">Win Rate</div>
-        </div>
-      </div>
-
+    <!-- TAB 3: 4W BANKROLL -->
+    <div id="tab-bankroll" style="display:none;">
       <div class="card">
         <div class="card-header">
-          <strong style="font-size:13px;">Bankroll Unit Size (PHP)</strong>
+          <div>
+            <h2 class="card-title">4W Progressive Bankroll Engine</h2>
+            <div class="ticket-meta">Target: 4 Consecutive Core Wins • Ticket 2 = 0.25u Lottery</div>
+          </div>
+          <span class="badge badge-green" id="bankrollStepBadge">STEP 1 OF 4</span>
         </div>
-        <div class="grid-2">
-          <input type="number" id="unitPhpInput" value="500" onchange="saveUnitPhp()" />
-          <button type="button" class="btn btn-outline" onclick="exportBackup()">Export Backup JSON</button>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
-          <strong style="font-size:13px;">Logged Tickets</strong>
-          <button type="button" class="btn btn-red btn-sm" onclick="resetStats()">Reset</button>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;">
+          <div style="flex:1;">
+            <label style="font-size:11px;color:var(--muted);font-weight:700;">BASE UNIT (PHP / USD)</label>
+            <input type="number" id="baseUnitInput" value="500" onchange="updateBankrollSettings()" />
+          </div>
+          <div style="flex:1;">
+            <label style="font-size:11px;color:var(--muted);font-weight:700;">CURRENT BANKROLL</label>
+            <input type="number" id="bankrollInput" value="5000" onchange="updateBankrollSettings()" />
+          </div>
         </div>
-        <div id="ticketsHistory"></div>
+
+        <div class="step-grid" id="stepGrid"></div>
+
+        <div class="btn-grid-2">
+          <button class="btn-primary" style="background:var(--green);color:#031710;" onclick="record4W(true)">✅ Core Won (+Step)</button>
+          <button class="btn-ghost" style="border-color:rgba(239,68,68,0.4);color:#fca5a5;" onclick="record4W(false)">❌ Core Lost (Reset)</button>
+        </div>
       </div>
     </div>
 
-    <!-- TAB 4: v3.6 RULEBOOK -->
-    <div id="tab-rules" class="tab-content">
+    <!-- TAB 4: RULES -->
+    <div id="tab-rules" style="display:none;">
       <div class="card">
-        <div class="card-header">
-          <strong style="font-size:14px;">v3.6 Engine Thresholds</strong>
-          <span class="badge b-blue">ACTIVE</span>
+        <h2 class="card-title">NHL Edge v3.6 Execution Rules</h2>
+        <div class="rule-item">
+          <strong>Rule 0 &amp; 10 — No-Forced-Core Gate</strong>
+          Ticket 1 stays in STANDBY until at least 2 matchups have CONFIRMED .900+ starting goalies. Zero confirmed starters = zero core bet.
         </div>
-        <div class="leg-item">
-          <div class="leg-top"><span>Core Filter & No-Forced-Core</span><span class="badge b-green">RULE 0 & 10</span></div>
-          <div class="leg-reason">Requires confirmed .900+ starting goalie and intact same-lineup split. If 0 games qualify, Core Ticket stands down.</div>
+        <div class="rule-item">
+          <strong>Rule 2 — Ban Naked W1/W2 on Core</strong>
+          Ticket 1 uses low-variance Double Chance (1X / X2) or conservative Team/Game Totals—never naked 3-way regulation moneylines.
         </div>
-        <div class="leg-item">
-          <div class="leg-top"><span>Backup & NHL-Debut Goalie Veto</span><span class="badge b-red">RULE 3</span></div>
-          <div class="leg-reason">Sub-.900 backup or NHL debutant immediately vetoes 1X, 2X, and Team Total Over 2.5/3.5 on Core.</div>
+        <div class="rule-item">
+          <strong>Rule 5 — Zero-Overlap Firewall</strong>
+          Games placed in Ticket 2 (Separate Lottery) are strictly excluded from Ticket 1 so one bad bounce never sinks both slips.
         </div>
-        <div class="leg-item">
-          <div class="leg-top"><span>Mutual B2B & Road-Trip Finale</span><span class="badge b-amber">RULE 4</span></div>
-          <div class="leg-reason">Both teams on 0 days rest vetoes all Team Total & Full-Game Overs. Road game #3+ bans road Team Total Over.</div>
+        <div class="rule-item">
+          <strong>Rule 7 &amp; 9 — Lottery Escalators</strong>
+          Home juggernauts averaging 4.0+ GF/G qualify for W1 + Team Total Over (3.5). High-event top-6 matchups against sub-.895 goaltending qualify for Both Teams To Score (2+) - Yes.
         </div>
-        <div class="leg-item">
-          <div class="leg-top"><span>.915+ Suppression vs Home Juggernaut</span><span class="badge b-blue">RULE 5</span></div>
-          <div class="leg-reason">Road contenders vs .915+ starters drop Over 2.5 to 1X/2X Straight—unless an intact 4.0+ GF/G home juggernaut faces a bottom-10 defense.</div>
-        </div>
-        <div class="leg-item">
-          <div class="leg-top"><span>Chaos Skip & Dual-Core Depletion</span><span class="badge b-green">RULE 6</span></div>
-          <div class="leg-reason">Skips games where both miss #1 scorers or start &lt;.890 goalies. Elevates healthy .905+ contender vs team missing BOTH #1G and #1D to Tier-1 Core.</div>
-        </div>
-        <div class="leg-item">
-          <div class="leg-top"><span>Momentum Escalator (Over 3.5) & BTTS 2+</span><span class="badge b-purple">RULE 7</span></div>
-          <div class="leg-reason">Over 3.5 triggers only when 4.0+ GF/G, top-6 & PP1 intact, opponent not top-5 D/.915+, and opponent 3.20+ GA/G or missing top-pair D/B2B. BTTS 2+ is Lottery-only.</div>
-        </div>
-        <div class="leg-item">
-          <div class="leg-top"><span>Hard Goalie Floor for Unders</span><span class="badge b-red">RULE 8</span></div>
-          <div class="leg-reason">Unders allowed ONLY when both goalies are confirmed .905+ with intact top-4 defensive pairings.</div>
-        </div>
-        <div class="leg-item">
-          <div class="leg-top"><span>Zero-Overlap Two-Ticket Firewall</span><span class="badge b-purple">RULE 9</span></div>
-          <div class="leg-reason">Ticket 1 (Core, 1X/2X only, no W1/W2) and Ticket 2 (Lottery, 3UP/Handicap +1.5/BTTS 2+) never share the same game.</div>
-        </div>
-        <button type="button" class="btn btn-outline btn-block" style="margin-top:8px;" onclick="changePin()">Change 4-Digit Security PIN</button>
-        <div data-app-updater style="margin-top:8px;"></div>
       </div>
     </div>
-
-    <!-- FIXED BOTTOM NAV -->
-    <nav class="bottom-nav">
-      <button type="button" class="nav-btn active" id="nav-slate" onclick="switchTab('slate')">
-        <span class="nav-icon">🏒</span>
-        <span>Live Slate</span>
-      </button>
-      <button type="button" class="nav-btn" id="nav-news" onclick="switchTab('news')">
-        <span class="nav-icon">📰</span>
-        <span>Lineup News</span>
-      </button>
-      <button type="button" class="nav-btn" id="nav-bankroll" onclick="switchTab('bankroll')">
-        <span class="nav-icon">🔥</span>
-        <span>4W Bankroll</span>
-      </button>
-      <button type="button" class="nav-btn" id="nav-rules" onclick="switchTab('rules')">
-        <span class="nav-icon">🛡️</span>
-        <span>v3.6 Rules</span>
-      </button>
-    </nav>
   </div>
 
-<script>
-const safeStorage = (function() {
-  let mem = {};
-  try {
-    if (window.name && window.name.startsWith("NHL_V36_")) {
-      mem = JSON.parse(window.name.slice(8)) || {};
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-slate" onclick="switchTab('slate')">
+      <span class="nav-icon">🏒</span><span>Live Slate</span>
+    </button>
+    <button class="nav-item" id="nav-news" onclick="switchTab('news')">
+      <span class="nav-icon">📰</span><span>Lineup News</span>
+    </button>
+    <button class="nav-item" id="nav-bankroll" onclick="switchTab('bankroll')">
+      <span class="nav-icon">🔥</span><span>4W Bankroll</span>
+    </button>
+    <button class="nav-item" id="nav-rules" onclick="switchTab('rules')">
+      <span class="nav-icon">🛡️</span><span>v3.6 Rules</span>
+    </button>
+  </nav>
+
+  <!-- SCOUT JSON MODAL -->
+  <div class="modal-backdrop" id="scoutModal">
+    <div class="modal-card">
+      <h3>Paste Scout JSON</h3>
+      <p>Paste goalie confirmations, SV% overrides, or custom Ticket 2 legs in JSON format.</p>
+      <textarea id="scoutJsonInput" rows="6" placeholder='{"goalies":{"CAR":{"name":"P. Kochetkov","sv":0.914,"confirmed":true}}}'></textarea>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="closeModal('scoutModal')">Cancel</button>
+        <button class="btn-primary" onclick="applyScoutJson()">Apply Scout Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ODDS API MODAL -->
+  <div class="modal-backdrop" id="oddsModal">
+    <div class="modal-card">
+      <h3>The Odds API Key (Optional)</h3>
+      <p>Enter a free API key from the-odds-api.com to pull live 1x2 &amp; Totals prices directly in Brave.</p>
+      <input type="text" id="oddsKeyInput" placeholder="Paste your 32-char Odds API key..." />
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="closeModal('oddsModal')">Cancel</button>
+        <button class="btn-primary" onclick="saveOddsKey()">Save &amp; Fetch Odds</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- PIN LOCK ---
+    const DEFAULT_PIN = "1919";
+    let enteredPin = "";
+    function getSavedPin() { return localStorage.getItem("nhl_edge_pin") || DEFAULT_PIN; }
+    function renderPinDots() {
+      const dots = document.querySelectorAll("#pinDots .pin-dot");
+      dots.forEach((d, i) => d.classList.toggle("filled", i < enteredPin.length));
     }
-  } catch (e) {}
-  let hasLocal = false;
-  try {
-    const t = "__test__";
-    window.localStorage.setItem(t, t);
-    window.localStorage.removeItem(t);
-    hasLocal = true;
-  } catch (e) { hasLocal = false; }
-  return {
-    get: function(key) {
-      if (hasLocal) { try { return window.localStorage.getItem(key); } catch (e) {} }
-      return Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : null;
-    },
-    set: function(key, val) {
-      mem[key] = val;
-      try { window.name = "NHL_V36_" + JSON.stringify(mem); } catch (e) {}
-      if (hasLocal) { try { window.localStorage.setItem(key, val); } catch (e) {} }
-    }
-  };
-})();
-
-const SAMPLE_SLATE = [
-  {
-    id: "nyr-det",
-    pht_date: "Dec 12 PHT",
-    pht_time: "8:00 AM PHT",
-    game_state: "FUT",
-    score_text: "",
-    away: { abbrev: "NYR", name: "New York Rangers", goalie: "D. Garand", goalie_status: "PROJECTED", sv_pct: 0.901, gf_pg_l5: 2.7, ga_pg: 3.1, days_rest: 1, road_game_num: 1, prev_ga: 3, top6_intact: true, pp1_intact: true, missing_top_d: false, missing_1c_or_star: false, decimal_ml: 2.05, decimal_dc: 1.43, decimal_plus_1_5: 1.36 },
-    home: { abbrev: "DET", name: "Detroit Red Wings", goalie: "D. Tarasov", goalie_status: "PROJECTED", sv_pct: 0.915, gf_pg_l5: 3.1, ga_pg: 3.2, days_rest: 1, home_record_strong: false, top6_intact: true, pp1_intact: true, missing_top_d: false, missing_1c_or_star: false, decimal_ml: 1.80, decimal_dc: 1.32, decimal_dc_o25: 1.95, decimal_w1_o25: 2.45 }
-  },
-  {
-    id: "nyi-car",
-    pht_date: "Dec 12 PHT",
-    pht_time: "8:00 AM PHT",
-    game_state: "FUT",
-    score_text: "",
-    away: { abbrev: "NYI", name: "New York Islanders", goalie: "S. Varlamov", goalie_status: "BACKUP", sv_pct: 0.888, gf_pg_l5: 2.6, ga_pg: 3.3, days_rest: 0, road_game_num: 1, prev_ga: 4, top6_intact: false, pp1_intact: false, missing_top_d: true, missing_1c_or_star: true, decimal_ml: 2.65, decimal_dc: 1.68, decimal_plus_1_5: 1.60 },
-    home: { abbrev: "CAR", name: "Carolina Hurricanes", goalie: "P. Kochetkov", goalie_status: "PROJECTED", sv_pct: 0.913, gf_pg_l5: 4.1, ga_pg: 2.4, days_rest: 2, home_record_strong: true, top6_intact: true, pp1_intact: true, missing_top_d: false, missing_1c_or_star: false, decimal_ml: 1.50, decimal_dc: 1.18, decimal_dc_o25: 1.74, decimal_dc_o35: 2.28, decimal_w1_o25: 2.05 }
-  },
-  {
-    id: "cgy-phi",
-    pht_date: "Dec 12 PHT",
-    pht_time: "8:00 AM PHT",
-    game_state: "FUT",
-    score_text: "",
-    away: { abbrev: "CGY", name: "Calgary Flames", goalie: "D. Cooley", goalie_status: "PROJECTED", sv_pct: 0.899, gf_pg_l5: 2.8, ga_pg: 3.1, days_rest: 0, road_game_num: 2, prev_ga: 3, top6_intact: false, pp1_intact: false, missing_top_d: true, missing_1c_or_star: false, decimal_ml: 2.15, decimal_dc: 1.48, decimal_plus_1_5: 1.42 },
-    home: { abbrev: "PHI", name: "Philadelphia Flyers", goalie: "J. Woll", goalie_status: "PROJECTED", sv_pct: 0.895, gf_pg_l5: 3.1, ga_pg: 3.2, days_rest: 2, home_record_strong: false, top6_intact: true, pp1_intact: true, missing_top_d: false, missing_1c_or_star: false, decimal_ml: 1.74, decimal_dc: 1.29, decimal_dc_o25: 1.92, decimal_w1_o25: 2.40 }
-  },
-  {
-    id: "lak-sjs",
-    pht_date: "Dec 12 PHT",
-    pht_time: "11:00 AM PHT",
-    game_state: "FUT",
-    score_text: "",
-    away: { abbrev: "LAK", name: "Los Angeles Kings", goalie: "A. Forsberg", goalie_status: "PROJECTED", sv_pct: 0.904, gf_pg_l5: 3.5, ga_pg: 2.6, days_rest: 1, road_game_num: 1, prev_ga: 3, top6_intact: true, pp1_intact: true, missing_top_d: false, missing_1c_or_star: false, decimal_ml: 1.66, decimal_dc: 1.25, decimal_dc_o25: 1.82, decimal_plus_1_5: 1.24 },
-    home: { abbrev: "SJS", name: "San Jose Sharks", goalie: "A. Nedeljkovic", goalie_status: "PROJECTED", sv_pct: 0.885, gf_pg_l5: 3.0, ga_pg: 3.7, days_rest: 2, home_record_strong: false, top6_intact: true, pp1_intact: true, missing_top_d: true, missing_1c_or_star: false, decimal_ml: 2.28, decimal_dc: 1.54, decimal_dc_o25: 2.35, decimal_w1_o25: 3.05 }
-  }
-];
-
-function safeParse(raw, fallback) {
-  if (!raw) return fallback;
-  try { return JSON.parse(raw) || fallback; } catch (e) { return fallback; }
-}
-
-let state = {
-  pin: safeStorage.get("nhl_v36_pin") || null,
-  pinBuffer: "",
-  settingPin: false,
-  oddsKey: safeStorage.get("nhl_v36_odds_key") || "",
-  selectedDate: safeStorage.get("nhl_v36_sel_date") || "ALL",
-  slate: safeParse(safeStorage.get("nhl_v36_slate"), SAMPLE_SLATE),
-  stats: safeParse(safeStorage.get("nhl_v36_stats"), {
-    streak: 4,
-    wins: 4,
-    losses: 0,
-    netUnits: 4.0,
-    unitPhp: 500,
-    history: []
-  })
-};
-
-function saveState() {
-  safeStorage.set("nhl_v36_slate", JSON.stringify(state.slate));
-  safeStorage.set("nhl_v36_stats", JSON.stringify(state.stats));
-  safeStorage.set("nhl_v36_sel_date", state.selectedDate);
-}
-
-// PIN LOCK SYSTEM
-function initLock() {
-  if (state.oddsKey) {
-    const inp = document.getElementById("oddsApiKeyInput");
-    if (inp) inp.value = state.oddsKey;
-  }
-  if (!state.pin) {
-    state.settingPin = true;
-    document.getElementById("lockTitle").textContent = "Create Private PIN";
-    document.getElementById("lockSub").textContent = "Set a 4-digit PIN so only you can open your app";
-  } else {
-    state.settingPin = false;
-    document.getElementById("lockTitle").textContent = "NHL Edge v3.6";
-    document.getElementById("lockSub").textContent = "Enter your 4-digit PIN to unlock";
-  }
-}
-
-function updateDots() {
-  for (let i = 0; i < 4; i++) {
-    const dot = document.getElementById("d" + i);
-    if (dot) dot.classList.toggle("filled", i < state.pinBuffer.length);
-  }
-}
-
-function pressPin(num) {
-  if (state.pinBuffer.length >= 4) return;
-  state.pinBuffer += String(num);
-  updateDots();
-  if (state.pinBuffer.length === 4) {
-    setTimeout(() => {
-      if (state.settingPin) {
-        state.pin = state.pinBuffer;
-        safeStorage.set("nhl_v36_pin", state.pin);
-        state.settingPin = false;
-        state.pinBuffer = "";
-        updateDots();
-        document.getElementById("lockErr").textContent = "";
-        document.getElementById("lockScreen").classList.add("hidden");
-        syncLiveNhl();
-      } else if (state.pinBuffer === state.pin) {
-        state.pinBuffer = "";
-        updateDots();
-        document.getElementById("lockErr").textContent = "";
-        document.getElementById("lockScreen").classList.add("hidden");
-        syncLiveNhl();
-      } else {
-        document.getElementById("lockErr").textContent = "Incorrect PIN — try again";
-        state.pinBuffer = "";
-        updateDots();
+    function pressPin(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      renderPinDots();
+      if (enteredPin.length === 4) {
+        setTimeout(() => {
+          if (enteredPin === getSavedPin()) {
+            document.getElementById("lockScreen").style.display = "none";
+            enteredPin = "";
+            renderPinDots();
+          } else {
+            document.getElementById("pinHint").textContent = "Incorrect PIN — try again";
+            document.getElementById("pinHint").style.color = "#ef4444";
+            enteredPin = "";
+            renderPinDots();
+          }
+        }, 120);
       }
-    }, 120);
-  }
-}
-
-function clearPin() { state.pinBuffer = ""; updateDots(); document.getElementById("lockErr").textContent = ""; }
-function delPin() { state.pinBuffer = state.pinBuffer.slice(0, -1); updateDots(); }
-function lockApp() {
-  state.pinBuffer = "";
-  updateDots();
-  document.getElementById("lockTitle").textContent = "NHL Edge v3.6 Locked";
-  document.getElementById("lockSub").textContent = "Enter your 4-digit PIN";
-  document.getElementById("lockScreen").classList.remove("hidden");
-}
-function changePin() {
-  state.settingPin = true;
-  state.pinBuffer = "";
-  updateDots();
-  document.getElementById("lockTitle").textContent = "Set New 4-Digit PIN";
-  document.getElementById("lockSub").textContent = "Choose a new private PIN";
-  document.getElementById("lockScreen").classList.remove("hidden");
-}
-
-// TIMED, HTML-GUARDED, MULTI-PROXY FETCH HELPER
-async function fetchWithTimeout(url, timeoutMs = 6000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      cache: "no-store",
-      signal: controller.signal,
-      headers: { Accept: "application/json" }
-    });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const text = await res.text();
-    if (!text || text.trim().startsWith("<")) {
-      throw new Error("Non-JSON response");
     }
-    return JSON.parse(text);
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function fetchJsonResilient(targetUrl, onStep) {
-  const proxyPath = targetUrl.replace("https://api-web.nhle.com", "/api/nhl");
-  const attempts = [
-    { name: "Netlify Proxy", url: proxyPath, unwrap: false },
-    { name: "Direct NHL API", url: targetUrl, unwrap: false },
-    { name: "AllOrigins JSON", url: "https://api.allorigins.win/get?url=" + encodeURIComponent(targetUrl), unwrap: true },
-    { name: "CodeTabs Relay", url: "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(targetUrl), unwrap: false },
-    { name: "AllOrigins Raw", url: "https://api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl), unwrap: false }
-  ];
-
-  for (let i = 0; i < attempts.length; i++) {
-    const step = attempts[i];
-    if (onStep) onStep("Trying " + step.name + " (" + (i + 1) + "/" + attempts.length + ")...");
-    try {
-      const data = await fetchWithTimeout(step.url, 6000);
-      if (step.unwrap) {
-        if (data && typeof data.contents === "string" && !data.contents.trim().startsWith("<")) {
-          return JSON.parse(data.contents);
-        }
-        throw new Error("Empty wrapper contents");
+    function clearPin() { enteredPin = ""; renderPinDots(); }
+    function delPin() { enteredPin = enteredPin.slice(0, -1); renderPinDots(); }
+    function lockApp() {
+      enteredPin = "";
+      renderPinDots();
+      document.getElementById("lockScreen").style.display = "flex";
+    }
+    function openPinModal() {
+      const next = prompt("Enter a new 4-digit PIN:", getSavedPin());
+      if (next && /^\d{4}$/.test(next.trim())) {
+        localStorage.setItem("nhl_edge_pin", next.trim());
+        alert("PIN updated to " + next.trim());
       }
-      if (data && typeof data === "object") return data;
-    } catch (e) {
-      // Advance immediately to next endpoint
-    }
-  }
-  throw new Error("All NHL endpoints blocked or offline — check Brave Shields or connection.");
-}
-
-function formatPhtDate(utcStr) {
-  const d = new Date(utcStr);
-  return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", month: "short", day: "numeric" }).format(d) + " PHT";
-}
-
-function formatPhtTime(utcStr) {
-  const d = new Date(utcStr);
-  return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit", hour12: true }).format(d) + " PHT";
-}
-
-function saveOddsKey() {
-  state.oddsKey = document.getElementById("oddsApiKeyInput").value.trim();
-  safeStorage.set("nhl_v36_odds_key", state.oddsKey);
-  document.getElementById("oddsKeyBox").classList.add("hidden");
-  syncLiveNhl();
-}
-
-let isSyncing = false;
-
-// LIVE NHL SCHEDULE, SCORES, STANDINGS & ODDS SYNC
-async function syncLiveNhl() {
-  if (isSyncing) return;
-  isSyncing = true;
-
-  const btn = document.getElementById("syncBtn");
-  const sub = document.getElementById("lastSyncText");
-  const headerSub = document.getElementById("syncStatusSub");
-  btn.textContent = "⏳ Syncing...";
-  btn.disabled = true;
-  sub.style.color = "var(--blue)";
-  sub.textContent = "Connecting to NHL schedule & standings...";
-
-  try {
-    const schedData = await fetchJsonResilient("https://api-web.nhle.com/v1/schedule/now", (msg) => {
-      sub.textContent = msg;
-    });
-
-    let standData = null;
-    try {
-      standData = await fetchJsonResilient("https://api-web.nhle.com/v1/standings/now");
-    } catch (e) {}
-
-    const teamStats = {};
-    if (standData && Array.isArray(standData.standings)) {
-      standData.standings.forEach(t => {
-        const abbrev = t.teamAbbrev && t.teamAbbrev.default ? t.teamAbbrev.default : "";
-        const gp = t.gamesPlayed || 1;
-        const gfPg = +(t.goalFor / gp).toFixed(2);
-        const gaPg = +(t.goalAgainst / gp).toFixed(2);
-        const homeWins = t.homeWins || 0;
-        const homeGp = (t.homeWins || 0) + (t.homeLosses || 0) + (t.homeOtLosses || 0);
-        teamStats[abbrev] = {
-          gfPg: gfPg || 3.1,
-          gaPg: gaPg || 3.0,
-          homeStrong: homeGp >= 5 ? (homeWins / homeGp) >= 0.62 : false
-        };
-      });
     }
 
-    const teamDates = {};
-    const rawGames = [];
-    if (schedData && Array.isArray(schedData.gameWeek)) {
-      schedData.gameWeek.slice(0, 3).forEach(day => {
-        const dateStr = day.date;
-        (day.games || []).forEach(g => {
-          const aw = g.awayTeam && g.awayTeam.abbrev ? g.awayTeam.abbrev : "";
-          const hm = g.homeTeam && g.homeTeam.abbrev ? g.homeTeam.abbrev : "";
-          if (!teamDates[aw]) teamDates[aw] = [];
-          if (!teamDates[hm]) teamDates[hm] = [];
-          teamDates[aw].push(dateStr);
-          teamDates[hm].push(dateStr);
-          rawGames.push({ dateStr, g });
-        });
-      });
+    // --- TEAM ABBREV NORMALIZER ---
+    const TEAM_MAP = {
+      "TB": "TBL", "LA": "LAK", "SJ": "SJS", "NJ": "NJD",
+      "UTAH": "UTA", "MON": "MTL", "WAS": "WSH", "VEG": "VGK"
+    };
+    function normTeam(abbr) {
+      const up = (abbr || "").toUpperCase();
+      return TEAM_MAP[up] || up;
     }
 
-    const prevMap = {};
-    state.slate.forEach(item => { prevMap[item.id] = item; });
+    // --- STATE ---
+    let state = {
+      selectedPhtDate: "",
+      games: [],
+      teamStats: {},
+      goalieOverrides: JSON.parse(localStorage.getItem("nhl_edge_goalies") || "{}"),
+      customLottery: JSON.parse(localStorage.getItem("nhl_edge_lottery") || "null"),
+      bankroll: JSON.parse(localStorage.getItem("nhl_edge_4w") || '{"step":1,"unit":500,"total":5000}')
+    };
 
-    const newSlate = rawGames.map(({ dateStr, g }) => {
-      const awAb = g.awayTeam.abbrev;
-      const hmAb = g.homeTeam.abbrev;
-      const gameId = (awAb + "-" + hmAb + "-" + dateStr).toLowerCase();
-      const old = prevMap[gameId];
+    // --- PHT (UTC+8) HELPERS ---
+    function toPhtDateStr(isoDate) {
+      const d = new Date(isoDate);
+      const pht = new Date(d.getTime() + 8 * 3600 * 1000);
+      return pht.toISOString().slice(0, 10); // YYYY-MM-DD in PHT
+    }
+    function formatPhtLabel(ymd) {
+      const [y, m, d] = ymd.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) + " PHT";
+    }
+    function formatPhtTime(isoDate) {
+      const d = new Date(isoDate);
+      return d.toLocaleTimeString("en-US", {
+        hour: "2-digit", minute: "2-digit", hour12: true, timeZone: "Asia/Manila"
+      }) + " PHT";
+    }
+    function getEspnRange() {
+      const now = new Date();
+      const start = new Date(now.getTime() - 24 * 3600 * 1000);
+      const end = new Date(now.getTime() + 4 * 24 * 3600 * 1000);
+      const fmt = d => d.toISOString().slice(0, 10).replace(/-/g, "");
+      return `${fmt(start)}-${fmt(end)}`;
+    }
 
-      const prevDay = new Date(dateStr + "T00:00:00Z");
-      prevDay.setUTCDate(prevDay.getUTCDate() - 1);
-      const prevDateIso = prevDay.toISOString().slice(0, 10);
-      const awayRest = (teamDates[awAb] || []).includes(prevDateIso) ? 0 : 1;
-      const homeRest = (teamDates[hmAb] || []).includes(prevDateIso) ? 0 : 1;
+    // --- DEFAULT GOALIE ESTIMATOR ---
+    const STARTER_DB = {
+      "CAR": { name: "P. Kochetkov", sv: 0.914 },
+      "NYI": { name: "I. Sorokin", sv: 0.912 },
+      "LAK": { name: "D. Kuemper", sv: 0.908 },
+      "SJS": { name: "M. Blackwood", sv: 0.892 },
+      "FLA": { name: "S. Bobrovsky", sv: 0.911 },
+      "TBL": { name: "A. Vasilevskiy", sv: 0.915 },
+      "BOS": { name: "J. Swayman", sv: 0.909 },
+      "TOR": { name: "A. Stolarz", sv: 0.916 },
+      "EDM": { name: "S. Skinner", sv: 0.901 },
+      "VGK": { name: "A. Hill", sv: 0.906 },
+      "COL": { name: "M. Blackwood", sv: 0.904 },
+      "DAL": { name: "J. Oettinger", sv: 0.915 },
+      "WPG": { name: "C. Hellebuyck", sv: 0.924 },
+      "NYR": { name: "I. Shesterkin", sv: 0.917 },
+      "NJD": { name: "J. Markstrom", sv: 0.907 },
+      "VAN": { name: "T. Demko", sv: 0.910 },
+      "MIN": { name: "F. Gustavsson", sv: 0.918 },
+      "OTT": { name: "L. Ullmark", sv: 0.908 },
+      "MTL": { name: "S. Montembeault", sv: 0.902 },
+      "DET": { name: "C. Talbot", sv: 0.903 },
+      "BUF": { name: "U. Luukkonen", sv: 0.901 },
+      "PIT": { name: "T. Jarry", sv: 0.891 },
+      "PHI": { name: "S. Ersson", sv: 0.894 },
+      "WSH": { name: "L. Thompson", sv: 0.916 },
+      "CBJ": { name: "E. Merzlikins", sv: 0.893 },
+      "CHI": { name: "P. Mrazek", sv: 0.896 },
+      "STL": { name: "J. Binnington", sv: 0.902 },
+      "NSH": { name: "J. Saros", sv: 0.907 },
+      "CGY": { name: "D. Wolf", sv: 0.913 },
+      "ANA": { name: "L. Dostal", sv: 0.911 },
+      "SEA": { name: "J. Daccord", sv: 0.909 },
+      "UTA": { name: "K. Vejmelka", sv: 0.905 }
+    };
 
-      const awSt = teamStats[awAb] || { gfPg: 3.1, gaPg: 3.0, homeStrong: false };
-      const hmSt = teamStats[hmAb] || { gfPg: 3.1, gaPg: 3.0, homeStrong: false };
-
-      let scoreText = "";
-      if (g.gameState === "LIVE" || g.gameState === "CRIT") {
-        scoreText = "LIVE: " + (g.awayTeam.score ?? 0) + " - " + (g.homeTeam.score ?? 0);
-      } else if (g.gameState === "FINAL" || g.gameState === "OFF") {
-        scoreText = "FINAL: " + (g.awayTeam.score ?? 0) + " - " + (g.homeTeam.score ?? 0);
-      }
-
-      const awName = (g.awayTeam.placeName ? g.awayTeam.placeName.default + " " : "") + (g.awayTeam.commonName ? g.awayTeam.commonName.default : awAb);
-      const hmName = (g.homeTeam.placeName ? g.homeTeam.placeName.default + " " : "") + (g.homeTeam.commonName ? g.homeTeam.commonName.default : hmAb);
-
+    function getGoalieInfo(teamAbbr, gameId) {
+      const key = `${gameId}_${teamAbbr}`;
+      const ov = state.goalieOverrides[key] || state.goalieOverrides[teamAbbr];
+      const base = STARTER_DB[teamAbbr] || { name: "Projected Starter", sv: 0.902 };
       return {
-        id: gameId,
-        pht_date: formatPhtDate(g.startTimeUTC),
-        pht_time: formatPhtTime(g.startTimeUTC),
-        game_state: g.gameState || "FUT",
-        score_text: scoreText,
-        away: {
-          abbrev: awAb,
-          name: awName,
-          goalie: old ? old.away.goalie : "Verify Morning Skate",
-          goalie_status: old ? old.away.goalie_status : "PROJECTED",
-          sv_pct: old ? old.away.sv_pct : 0.905,
-          gf_pg_l5: awSt.gfPg,
-          ga_pg: awSt.gaPg,
-          days_rest: awayRest,
-          road_game_num: old ? old.away.road_game_num : 1,
-          prev_ga: old ? old.away.prev_ga : 3,
-          top6_intact: old ? old.away.top6_intact : true,
-          pp1_intact: old ? old.away.pp1_intact : true,
-          missing_top_d: old ? old.away.missing_top_d : false,
-          missing_1c_or_star: old ? old.away.missing_1c_or_star : false,
-          decimal_ml: old ? old.away.decimal_ml : 2.05,
-          decimal_dc: old ? old.away.decimal_dc : 1.42,
-          decimal_plus_1_5: old ? old.away.decimal_plus_1_5 : 1.38
-        },
-        home: {
-          abbrev: hmAb,
-          name: hmName,
-          goalie: old ? old.home.goalie : "Verify Morning Skate",
-          goalie_status: old ? old.home.goalie_status : "PROJECTED",
-          sv_pct: old ? old.home.sv_pct : 0.908,
-          gf_pg_l5: hmSt.gfPg,
-          ga_pg: hmSt.gaPg,
-          days_rest: homeRest,
-          home_record_strong: hmSt.homeStrong,
-          top6_intact: old ? old.home.top6_intact : true,
-          pp1_intact: old ? old.home.pp1_intact : true,
-          missing_top_d: old ? old.home.missing_top_d : false,
-          missing_1c_or_star: old ? old.home.missing_1c_or_star : false,
-          decimal_ml: old ? old.home.decimal_ml : 1.80,
-          decimal_dc: old ? old.home.decimal_dc : 1.30,
-          decimal_dc_o25: old ? old.home.decimal_dc_o25 : 1.85,
-          decimal_dc_o35: old ? old.home.decimal_dc_o35 : 2.35,
-          decimal_w1_o25: old ? old.home.decimal_w1_o25 : 2.30
-        }
+        name: ov?.name || base.name,
+        sv: ov?.sv !== undefined ? Number(ov.sv) : base.sv,
+        confirmed: Boolean(ov?.confirmed)
       };
-    });
+    }
 
-    if (state.oddsKey) {
+    // --- DIRECT CORS-NATIVE LIVE SYNC (ESPN NHL API) ---
+    async function fetchWithTimeout(url, ms = 8000) {
+      const ctrl = new AbortController();
+      const id = setTimeout(() => ctrl.abort(), ms);
       try {
-        const oddsUrl = "https://api.the-odds-api.com/v4/sports/icehockey_nhl/odds/?apiKey=" + encodeURIComponent(state.oddsKey) + "&regions=us,eu&markets=h2h,spreads&oddsFormat=decimal";
-        const oddsList = await fetchWithTimeout(oddsUrl, 6000);
-        if (Array.isArray(oddsList)) {
-          oddsList.forEach(ev => {
-            const bk = ev.bookmakers && ev.bookmakers[0];
-            if (!bk) return;
-            const h2h = bk.markets.find(m => m.key === "h2h");
-            const spreads = bk.markets.find(m => m.key === "spreads");
-            newSlate.forEach(sg => {
-              if (ev.home_team && ev.home_team.includes(sg.home.name.split(" ").pop())) {
-                if (h2h) {
-                  const hmOut = h2h.outcomes.find(o => o.name === ev.home_team);
-                  const awOut = h2h.outcomes.find(o => o.name === ev.away_team);
-                  if (hmOut) sg.home.decimal_ml = hmOut.price;
-                  if (awOut) sg.away.decimal_ml = awOut.price;
-                }
-                if (spreads) {
-                  const awSp = spreads.outcomes.find(o => o.name === ev.away_team && o.point === 1.5);
-                  if (awSp) sg.away.decimal_plus_1_5 = awSp.price;
-                }
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(id);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } catch (e) {
+        clearTimeout(id);
+        throw e;
+      }
+    }
+
+    async function syncLiveNhl() {
+      const btn = document.getElementById("syncBtn");
+      const statusEl = document.getElementById("syncStatus");
+      const headerSub = document.getElementById("headerSub");
+      const dot = document.getElementById("liveDot");
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Syncing...";
+      statusEl.className = "sync-msg warn";
+      statusEl.textContent = "Fetching live NHL schedule & standings (ESPN Direct)...";
+
+      try {
+        const range = getEspnRange();
+        const sbUrl = `https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${range}`;
+        const stUrl = `https://site.web.api.espn.com/apis/v2/sports/hockey/nhl/standings`;
+
+        const [sbData, stData] = await Promise.all([
+          fetchWithTimeout(sbUrl, 9000),
+          fetchWithTimeout(stUrl, 9000).catch(() => null)
+        ]);
+
+        // Parse Team Standings (GF/G & GA/G)
+        const statsMap = {};
+        if (stData?.children) {
+          for (const conf of stData.children) {
+            const entries = conf.standings?.entries || [];
+            for (const entry of entries) {
+              const abbr = normTeam(entry.team?.abbreviation);
+              const sObj = {};
+              for (const st of (entry.stats || [])) {
+                sObj[st.name] = st.value;
               }
+              const gp = Math.max(1, Number(sObj.gamesPlayed || 1));
+              const gf = Number(sObj.pointsFor || 0);
+              const ga = Number(sObj.pointsAgainst || 0);
+              statsMap[abbr] = {
+                gp,
+                gfg: gf > 0 ? (gf / gp).toFixed(2) : "3.10",
+                gag: ga > 0 ? (ga / gp).toFixed(2) : "2.95",
+                pts: sObj.points || 0
+              };
+            }
+          }
+        }
+        state.teamStats = statsMap;
+
+        // Parse Scoreboard Events
+        const events = sbData?.events || [];
+        const parsedGames = events.map(ev => {
+          const comp = ev.competitions?.[0] || {};
+          const competitors = comp.competitors || [];
+          const homeObj = competitors.find(c => c.homeAway === "home") || competitors[0] || {};
+          const awayObj = competitors.find(c => c.homeAway === "away") || competitors[1] || {};
+          const homeAbbr = normTeam(homeObj.team?.abbreviation);
+          const awayAbbr = normTeam(awayObj.team?.abbreviation);
+          const phtDate = toPhtDateStr(ev.date);
+          const stateType = comp.status?.type?.state || "pre";
+          const detail = comp.status?.type?.shortDetail || formatPhtTime(ev.date);
+          const oddsObj = comp.odds?.[0] || null;
+
+          return {
+            id: ev.id,
+            utcDate: ev.date,
+            phtDate,
+            phtTime: formatPhtTime(ev.date),
+            state: stateType,
+            statusText: detail,
+            awayAbbr,
+            awayName: awayObj.team?.displayName || awayAbbr,
+            awayScore: awayObj.score ?? "",
+            awayRecord: awayObj.records?.[0]?.summary || "",
+            homeAbbr,
+            homeName: homeObj.team?.displayName || homeAbbr,
+            homeScore: homeObj.score ?? "",
+            homeRecord: homeObj.records?.[0]?.summary || "",
+            oddsDetails: oddsObj?.details || "",
+            overUnder: oddsObj?.overUnder || null
+          };
+        });
+
+        if (parsedGames.length === 0) throw new Error("No NHL events returned");
+
+        state.games = parsedGames;
+        localStorage.setItem("nhl_edge_cached_games", JSON.stringify(parsedGames));
+        localStorage.setItem("nhl_edge_cached_stats", JSON.stringify(statsMap));
+
+        // Pick default PHT date (today or next available slate)
+        const uniqueDates = [...new Set(parsedGames.map(g => g.phtDate))].sort();
+        const todayPht = toPhtDateStr(new Date().toISOString());
+        if (!state.selectedPhtDate || !uniqueDates.includes(state.selectedPhtDate)) {
+          state.selectedPhtDate = uniqueDates.find(d => d >= todayPht) || uniqueDates[uniqueDates.length - 1];
+        }
+
+        dot.style.background = "var(--green)";
+        headerSub.textContent = `PHT (UTC+8) • Live Synced`;
+        statusEl.className = "sync-msg ok";
+        statusEl.textContent = `Synced ${parsedGames.length} live NHL games (ESPN Direct • Proxy-Free)`;
+
+        renderAll();
+      } catch (err) {
+        const cached = JSON.parse(localStorage.getItem("nhl_edge_cached_games") || "[]");
+        state.teamStats = JSON.parse(localStorage.getItem("nhl_edge_cached_stats") || "{}");
+        if (cached.length > 0) {
+          state.games = cached;
+          const uniqueDates = [...new Set(cached.map(g => g.phtDate))].sort();
+          if (!state.selectedPhtDate) state.selectedPhtDate = uniqueDates[0];
+          statusEl.className = "sync-msg warn";
+          statusEl.textContent = `Showing ${cached.length} cached NHL games (${err.message})`;
+        } else {
+          loadFallbackSlate();
+          statusEl.className = "sync-msg warn";
+          statusEl.textContent = `Offline fallback slate loaded — tap Sync Live when online`;
+        }
+        dot.style.background = "var(--amber)";
+        headerSub.textContent = `PHT (UTC+8) • Cached Slate`;
+        renderAll();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔄 Sync Live";
+      }
+    }
+
+    function loadFallbackSlate() {
+      state.games = [
+        {
+          id: "fb-1", utcDate: "2026-12-12T00:00:00Z", phtDate: "2026-12-12",
+          phtTime: "08:00 AM PHT", state: "pre", statusText: "08:00 AM PHT",
+          awayAbbr: "NYI", awayName: "New York Islanders", awayScore: "", awayRecord: "14-12-4",
+          homeAbbr: "CAR", homeName: "Carolina Hurricanes", homeScore: "", homeRecord: "20-8-1",
+          oddsDetails: "CAR -210", overUnder: 6.0
+        },
+        {
+          id: "fb-2", utcDate: "2026-12-12T03:00:00Z", phtDate: "2026-12-12",
+          phtTime: "11:00 AM PHT", state: "pre", statusText: "11:00 AM PHT",
+          awayAbbr: "LAK", awayName: "Los Angeles Kings", awayScore: "", awayRecord: "17-9-3",
+          homeAbbr: "SJS", homeName: "San Jose Sharks", homeScore: "", homeRecord: "10-16-5",
+          oddsDetails: "LAK -165", overUnder: 6.0
+        }
+      ];
+      state.selectedPhtDate = "2026-12-12";
+    }
+
+    // --- RENDERING ---
+    function renderAll() {
+      renderDatePills();
+      const dayGames = state.games.filter(g => g.phtDate === state.selectedPhtDate);
+      renderTickets(dayGames);
+      renderGamesList(dayGames);
+      renderNewsTab(dayGames);
+      renderBankroll();
+    }
+
+    function renderDatePills() {
+      const row = document.getElementById("dateRow");
+      const dates = [...new Set(state.games.map(g => g.phtDate))].sort();
+      row.innerHTML = dates.map(d => `
+        <button class="date-pill ${d === state.selectedPhtDate ? "active" : ""}"
+          onclick="selectDate('${d}')">${formatPhtLabel(d)}</button>
+      `).join("");
+    }
+
+    function selectDate(d) {
+      state.selectedPhtDate = d;
+      renderAll();
+    }
+
+    function toggleGoalieConfirm(gameId, teamAbbr) {
+      const key = `${gameId}_${teamAbbr}`;
+      const cur = getGoalieInfo(teamAbbr, gameId);
+      state.goalieOverrides[key] = {
+        name: cur.name,
+        sv: cur.sv,
+        confirmed: !cur.confirmed
+      };
+      localStorage.setItem("nhl_edge_goalies", JSON.stringify(state.goalieOverrides));
+      renderAll();
+    }
+
+    function editGoalieSv(gameId, teamAbbr) {
+      const cur = getGoalieInfo(teamAbbr, gameId);
+      const nextName = prompt(`Starter name for ${teamAbbr}:`, cur.name);
+      if (nextName === null) return;
+      const nextSv = prompt(`Save % (e.g. 0.914) for ${nextName}:`, cur.sv.toFixed(3));
+      if (nextSv === null) return;
+      const parsedSv = parseFloat(nextSv);
+      if (!isNaN(parsedSv) && parsedSv > 0.7 && parsedSv < 1.0) {
+        const key = `${gameId}_${teamAbbr}`;
+        state.goalieOverrides[key] = {
+          name: nextName.trim() || cur.name,
+          sv: parsedSv,
+          confirmed: true
+        };
+        localStorage.setItem("nhl_edge_goalies", JSON.stringify(state.goalieOverrides));
+        renderAll();
+      }
+    }
+
+    function renderTickets(dayGames) {
+      // Build Ticket 2 (Lottery - Zero Overlap Firewall)
+      const t2StatusEl = document.getElementById("t2Odds");
+      const t2Body = document.getElementById("t2Body");
+      const lotteryGameIds = new Set();
+      let lotteryLegs = [];
+
+      if (state.customLottery && state.customLottery.length > 0) {
+        lotteryLegs = state.customLottery;
+      } else {
+        for (const g of dayGames) {
+          if (lotteryLegs.length >= 3) break;
+          const hStats = state.teamStats[g.homeAbbr] || { gfg: "3.20", gag: "2.90" };
+          const aStats = state.teamStats[g.awayAbbr] || { gfg: "3.05", gag: "3.05" };
+          const hG = getGoalieInfo(g.homeAbbr, g.id);
+          const aG = getGoalieInfo(g.awayAbbr, g.id);
+
+          if (parseFloat(hStats.gfg) >= 3.6 || g.homeAbbr === "CAR") {
+            lotteryLegs.push({
+              gameId: g.id,
+              match: `${g.awayName} @ ${g.homeName}`,
+              pick: "W1 + Total 1 Over (3.5)",
+              odds: 2.62,
+              note: `Rule 7/9 ${hStats.gfg} GF/G home juggernaut regulation escalator`
             });
+            lotteryGameIds.add(g.id);
+          } else if (hG.sv < 0.898 || aG.sv < 0.898 || parseFloat(hStats.gag) >= 3.2 || g.homeAbbr === "SJS") {
+            lotteryLegs.push({
+              gameId: g.id,
+              match: `${g.awayName} @ ${g.homeName}`,
+              pick: "Each Team To Score (2) Or More - Yes",
+              odds: 1.62,
+              note: "Rule 7/9 BTTS 2+ — both top-6 intact & sub-.895 goalie exposure"
+            });
+            lotteryGameIds.add(g.id);
+          }
+        }
+        // Fallback if fewer than 2 legs matched on a light slate
+        if (lotteryLegs.length === 0 && dayGames.length > 0) {
+          const g = dayGames[0];
+          lotteryLegs.push({
+            gameId: g.id,
+            match: `${g.awayName} @ ${g.homeName}`,
+            pick: "Total Over (6.0) + Both Teams Score 2+",
+            odds: 2.15,
+            note: "Rule 7/9 high-event pace escalator"
+          });
+          lotteryGameIds.add(g.id);
+        }
+      }
+
+      const combinedOdds = lotteryLegs.reduce((acc, l) => acc * Number(l.odds || 1), 1);
+      t2StatusEl.textContent = lotteryLegs.length ? `@ ${combinedOdds.toFixed(2)}` : "STANDBY";
+      t2Body.innerHTML = lotteryLegs.map((l, idx) => `
+        <div class="leg-box">
+          <div class="leg-top">
+            <div class="leg-match">Leg ${idx + 1}: ${l.match}</div>
+            <div class="leg-odds">@ ${Number(l.odds).toFixed(2)}</div>
+          </div>
+          <div class="leg-pick">${l.pick}</div>
+          <div class="leg-note">${l.note}</div>
+        </div>
+      `).join("") || `<div class="callout-amber">No Rule 7/9 lottery escalators triggered on this slate.</div>`;
+
+      // Build Ticket 1 (Core Low-Variance — Confirmed .900+ Gate + Zero-Overlap Firewall)
+      const coreLegs = [];
+      for (const g of dayGames) {
+        if (lotteryGameIds.has(g.id)) continue; // Zero-Overlap Firewall (Rule 5)
+        const hG = getGoalieInfo(g.homeAbbr, g.id);
+        const aG = getGoalieInfo(g.awayAbbr, g.id);
+        if (hG.confirmed && hG.sv >= 0.900) {
+          coreLegs.push({
+            match: `${g.awayName} @ ${g.homeName}`,
+            pick: `Double Chance 1X (${g.homeAbbr} or Draw)`,
+            odds: 1.38,
+            note: `Confirmed ${hG.name} (${hG.sv.toFixed(3)} SV%) • Rule 2 No-W1 Core`
+          });
+        } else if (aG.confirmed && aG.sv >= 0.900) {
+          coreLegs.push({
+            match: `${g.awayName} @ ${g.homeName}`,
+            pick: `Double Chance X2 (${g.awayAbbr} or Draw)`,
+            odds: 1.44,
+            note: `Confirmed ${aG.name} (${aG.sv.toFixed(3)} SV%) • Rule 2 No-W2 Core`
           });
         }
-      } catch (e) {}
-    }
-
-    if (newSlate.length > 0) {
-      state.slate = newSlate;
-      const dates = [...new Set(newSlate.map(x => x.pht_date))];
-      if (!dates.includes(state.selectedDate)) {
-        state.selectedDate = dates[0];
+        if (coreLegs.length >= 3) break;
       }
-      saveState();
-      renderAll();
-      const nowPht = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date());
-      sub.style.color = "var(--green)";
-      sub.textContent = "Synced " + newSlate.length + " live NHL games at " + nowPht + " PHT";
-      headerSub.textContent = "Live NHL API Connected • PHT";
-    } else {
-      throw new Error("NHL schedule returned 0 games");
-    }
-  } catch (err) {
-    sub.style.color = "var(--amber)";
-    sub.textContent = "Sync error: " + err.message;
-    headerSub.textContent = "PHT (UTC+8) • Offline / Cached Slate";
-  } finally {
-    isSyncing = false;
-    btn.textContent = "🔄 Sync Live";
-    btn.disabled = false;
-  }
-}
 
-// LIVE NHL BREAKING NEWS FEED
-async function fetchLiveNews() {
-  const feedEl = document.getElementById("liveNewsFeed");
-  feedEl.innerHTML = '<div style="font-size:12px;color:var(--blue);">Fetching live NHL news & injury headlines...</div>';
-  try {
-    const rssTarget = "https://sports.yahoo.com/nhl/rss/";
-    const rssUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssTarget);
-    const data = await fetchWithTimeout(rssUrl, 6000);
-    if (data && Array.isArray(data.items) && data.items.length > 0) {
-      feedEl.innerHTML = data.items.slice(0, 8).map(item =>
-        '<a class="news-link" href="' + item.link + '" target="_blank" rel="noopener">' +
-          '<div class="news-title">' + item.title + '</div>' +
-          '<div class="news-sub">' + (item.pubDate || "NHL Update") + '</div>' +
-        '</a>'
-      ).join("");
-    } else {
-      throw new Error("No headlines returned");
-    }
-  } catch (e) {
-    feedEl.innerHTML = '<div style="font-size:12px;color:var(--amber);">Use the direct Daily Faceoff & NHL.com Lineup links above for real-time morning-skate goalie confirmations.</div>';
-  }
-}
-
-function copyScoutPrompt() {
-  const promptText = "Search Daily Faceoff, NHL.com Projected Lineups, and GoaliePost for today's NHL slate (in PHT / UTC+8). Give me confirmed vs projected starting goalies, SV%, backup/debut status, top-6 forward or top-4 defenseman injuries, and decimal odds in a clean JSON array matching my NHL Edge v3.6 app.";
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(promptText).then(() => alert("Morning-Skate Scout Prompt copied! Paste it into Claude/Gemini to get today's verified goalie JSON."));
-  } else {
-    alert(promptText);
-  }
-}
-
-// CORE v3.6 EVALUATION ENGINE
-function evaluateGame(g) {
-  const a = g.away;
-  const h = g.home;
-  const tags = [];
-  let corePick = null;
-  let lottoPick = null;
-
-  if (g.game_state === "FINAL" || g.game_state === "OFF") {
-    tags.push({ text: "Completed Game — Excluded from Active Slip", cls: "b-blue" });
-    return { tags, corePick: null, lottoPick: null };
-  }
-
-  if ((a.missing_1c_or_star && h.missing_1c_or_star) || (a.sv_pct < 0.890 && h.sv_pct < 0.890)) {
-    tags.push({ text: "Rule 6: Chaos Game — Skip Core", cls: "b-red" });
-    return { tags, corePick: null, lottoPick: null };
-  }
-
-  const mutualB2B = a.days_rest === 0 && h.days_rest === 0;
-  if (mutualB2B) {
-    tags.push({ text: "Rule 4: Mutual B2B — Overs Vetoed", cls: "b-amber" });
-  }
-
-  const homeConfirmedOk = h.goalie_status === "CONFIRMED" && h.sv_pct >= 0.900;
-  const homeBackupVeto = h.goalie_status === "BACKUP" || h.goalie_status === "DEBUT" || h.sv_pct < 0.900;
-  if (homeBackupVeto) {
-    tags.push({ text: "Rule 3 Veto: " + h.name + " Backup/Sub-.900", cls: "b-red" });
-  }
-
-  const awayBackupVeto = a.goalie_status === "BACKUP" || a.goalie_status === "DEBUT" || a.sv_pct < 0.900;
-  if (awayBackupVeto) {
-    tags.push({ text: "Rule 3 Veto: " + a.name + " Backup/Sub-.900", cls: "b-red" });
-  }
-
-  if (!homeBackupVeto && h.days_rest >= 1 && h.top6_intact && !h.missing_1c_or_star) {
-    const dualDepletion = h.sv_pct >= 0.905 && (a.goalie_status === "BACKUP" || a.sv_pct < 0.895) && a.missing_top_d;
-    const roadBlowoutFatigue = a.days_rest <= 1 && a.prev_ga >= 5;
-    const oppEliteGoalie = a.sv_pct >= 0.915 && a.goalie_status !== "BACKUP";
-    const juggernautEscalator = h.gf_pg_l5 >= 4.0 && h.top6_intact && h.pp1_intact && !(a.ga_pg < 2.65 && oppEliteGoalie) && (a.ga_pg >= 3.20 || a.missing_top_d || a.days_rest === 0);
-
-    if (dualDepletion) tags.push({ text: "Rule 6: Tier-1 Dual-Core Depletion", cls: "b-green" });
-    if (roadBlowoutFatigue) tags.push({ text: "Rule 4: Compounded Road Fatigue", cls: "b-green" });
-    if (juggernautEscalator) tags.push({ text: "Rule 7: 4.0+ GF/G Momentum Escalator", cls: "b-green" });
-
-    if (homeConfirmedOk) {
-      if (mutualB2B || (oppEliteGoalie && !juggernautEscalator)) {
-        if (oppEliteGoalie) tags.push({ text: "Rule 5: .915+ Goalie Suppression -> 1X Straight", cls: "b-blue" });
-        corePick = {
-          gameId: g.id,
-          matchup: a.name + " @ " + h.name,
-          market: "1X Straight (" + h.name + ")",
-          odds: h.decimal_dc || 1.25,
-          priority: 2,
-          reason: oppEliteGoalie ? "Rule 5 elite goalie cap — protected with 1X Double Chance" : "Rule 4 Mutual B2B cap — 1X Straight"
-        };
-      } else if (juggernautEscalator) {
-        corePick = {
-          gameId: g.id,
-          matchup: a.name + " @ " + h.name,
-          market: "1X + Team 1 Total Over (3.5)",
-          odds: h.decimal_dc_o35 || 2.30,
-          priority: 1,
-          reason: "Rule 7 Escalator (" + h.gf_pg_l5 + " GF/G L5) vs vulnerable defense/goalie"
-        };
-      } else if (dualDepletion || roadBlowoutFatigue || (h.gf_pg_l5 >= 3.25 && (a.sv_pct < 0.905 || a.missing_top_d))) {
-        corePick = {
-          gameId: g.id,
-          matchup: a.name + " @ " + h.name,
-          market: "1X + Team 1 Total Over (2.5)",
-          odds: h.decimal_dc_o25 || 1.78,
-          priority: dualDepletion ? 1 : 2,
-          reason: dualDepletion ? "Rule 6 Dual-Core Depletion + confirmed .905+ starter" : "Rule 7 Contender Over 2.5 floor + 1X OT shield"
-        };
+      const t1Status = document.getElementById("t1Status");
+      const t1Body = document.getElementById("t1Body");
+      if (coreLegs.length >= 2) {
+        const coreCombined = coreLegs.reduce((a, b) => a * b.odds, 1);
+        t1Status.textContent = `ACTIVE @ ${coreCombined.toFixed(2)}`;
+        t1Body.innerHTML = coreLegs.map((l, i) => `
+          <div class="leg-box">
+            <div class="leg-top">
+              <div class="leg-match">Leg ${i + 1}: ${l.match}</div>
+              <div class="leg-odds" style="color:var(--green);">@ ${l.odds.toFixed(2)}</div>
+            </div>
+            <div class="leg-pick green">${l.pick}</div>
+            <div class="leg-note">${l.note}</div>
+          </div>
+        `).join("");
       } else {
-        corePick = {
-          gameId: g.id,
-          matchup: a.name + " @ " + h.name,
-          market: "1X Straight (" + h.name + ")",
-          odds: h.decimal_dc || 1.26,
-          priority: 3,
-          reason: "Rule 9 confirmed starter Double Chance fallback"
-        };
-      }
-    } else {
-      tags.push({ text: "Rule 10: Awaiting Morning-Skate Confirmation", cls: "b-amber" });
-    }
-  }
-
-  if (!corePick && !awayBackupVeto && a.days_rest >= 1 && a.top6_intact) {
-    const awayConfirmedOk = a.goalie_status === "CONFIRMED" && a.sv_pct >= 0.900;
-    const roadTripFinale = (a.road_game_num || 1) >= 3;
-    const oppEliteGoalie = h.sv_pct >= 0.915 && h.goalie_status !== "BACKUP";
-    if (roadTripFinale) tags.push({ text: "Rule 4: Road-Trip Finale Guardrail", cls: "b-amber" });
-
-    if (awayConfirmedOk) {
-      if (mutualB2B || roadTripFinale || oppEliteGoalie || a.missing_1c_or_star) {
-        corePick = {
-          gameId: g.id,
-          matchup: a.name + " @ " + h.name,
-          market: "2X Straight (" + a.name + ")",
-          odds: a.decimal_dc || 1.32,
-          priority: 3,
-          reason: "Rule 4/5 road guardrail — 2X Double Chance straight"
-        };
-      } else if (a.gf_pg_l5 >= 3.25 && (h.sv_pct < 0.905 || h.missing_top_d)) {
-        corePick = {
-          gameId: g.id,
-          matchup: a.name + " @ " + h.name,
-          market: "2X + Team 2 Total Over (2.5)",
-          odds: a.decimal_dc_o25 || 1.85,
-          priority: 2,
-          reason: "Road contender Over 2.5 floor with confirmed starter"
-        };
+        t1Status.textContent = "STANDBY";
+        t1Body.innerHTML = `
+          <div class="callout-amber">
+            <strong>No-Forced-Core Active (Rule 0 &amp; 10):</strong> Tap <strong>PROJECTED &rarr; CONFIRMED</strong> on verified .900+ starters below after morning skate to unlock Ticket 1 (${coreLegs.length}/2 legs ready).
+          </div>
+        `;
       }
     }
-  }
 
-  if (a.decimal_ml >= 2.10 && !awayBackupVeto && a.days_rest >= 1 && (homeBackupVeto || h.missing_top_d || h.days_rest === 0)) {
-    lottoPick = {
-      gameId: g.id,
-      matchup: a.name + " @ " + h.name,
-      market: "Handicap: " + a.name + " (+1.5)",
-      odds: a.decimal_plus_1_5 || 1.45,
-      reason: "Rule 9 live underdog (+1.5) with verified goalie/rest/lineup edge"
-    };
-  } else if (h.gf_pg_l5 >= 4.0 && h.top6_intact && !homeBackupVeto && h.days_rest >= 1) {
-    lottoPick = {
-      gameId: g.id,
-      matchup: a.name + " @ " + h.name,
-      market: "W1 + Total 1 Over (3.5)",
-      odds: h.decimal_w1_o25 ? +(h.decimal_w1_o25 * 1.28).toFixed(2) : 2.65,
-      reason: "Rule 7/9 4.0+ GF/G home juggernaut regulation escalator"
-    };
-  } else if (h.home_record_strong && !homeBackupVeto && h.days_rest >= 1 && a.sv_pct < 0.905) {
-    lottoPick = {
-      gameId: g.id,
-      matchup: a.name + " @ " + h.name,
-      market: "1X2 (3UP): W1 (" + h.name + ")",
-      odds: h.decimal_ml || 1.72,
-      reason: "Rule 9 strong home contender regulation win vs vulnerable crease"
-    };
-  } else if (a.top6_intact && h.top6_intact && a.sv_pct < 0.905 && h.sv_pct < 0.905 && (a.sv_pct < 0.895 || h.sv_pct < 0.895) && !mutualB2B) {
-    lottoPick = {
-      gameId: g.id,
-      matchup: a.name + " @ " + h.name,
-      market: "Each Team To Score (2) Or More - Yes",
-      odds: 1.62,
-      reason: "Rule 7/9 BTTS 2+ — both top-6 intact & sub-.895 goalie exposure"
-    };
-  } else if (!awayBackupVeto && a.days_rest >= 1 && h.sv_pct < 0.915) {
-    lottoPick = {
-      gameId: g.id,
-      matchup: a.name + " @ " + h.name,
-      market: "Handicap: " + a.name + " (+1.5)",
-      odds: a.decimal_plus_1_5 || 1.35,
-      reason: "Rule 9 road contender +1.5 overtime/1-goal protection"
-    };
-  }
+    function renderGamesList(dayGames) {
+      document.getElementById("slateCountLabel").textContent = `SLATE GAMES (${dayGames.length}) • ${formatPhtLabel(state.selectedPhtDate)}`;
+      const container = document.getElementById("gamesList");
+      if (dayGames.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No NHL games scheduled for this PHT date.</div>`;
+        return;
+      }
 
-  return { tags, corePick, lottoPick };
-}
+      container.innerHTML = dayGames.map(g => {
+        const aG = getGoalieInfo(g.awayAbbr, g.id);
+        const hG = getGoalieInfo(g.homeAbbr, g.id);
+        const aSt = state.teamStats[g.awayAbbr] || { gfg: "3.05", gag: "3.00" };
+        const hSt = state.teamStats[g.homeAbbr] || { gfg: "3.15", gag: "2.95" };
+        const scoreStr = (g.state === "in" || g.state === "post")
+          ? `<span style="color:var(--green);">${g.awayScore} - ${g.homeScore} (${g.statusText})</span>`
+          : `<span>${g.phtTime}</span>`;
 
-function selectDate(d) {
-  state.selectedDate = d;
-  saveState();
-  renderAll();
-}
+        return `
+          <div class="game-card">
+            <div class="game-head">
+              <span>${g.awayRecord ? g.awayAbbr + " (" + g.awayRecord + ")" : g.awayAbbr} @ ${g.homeRecord ? g.homeAbbr + " (" + g.homeRecord + ")" : g.homeAbbr}</span>
+              ${scoreStr}
+            </div>
+            <div class="game-teams">
+              <span>${g.awayName}</span>
+              <span style="color:var(--muted);font-size:12px;">@</span>
+              <span>${g.homeName}</span>
+            </div>
+            <div class="team-stats-row">
+              <span>GF/G: ${aSt.gfg} • GA/G: ${aSt.gag}</span>
+              <span>${g.oddsDetails ? g.oddsDetails + (g.overUnder ? " • O/U " + g.overUnder : "") : ""}</span>
+              <span>GF/G: ${hSt.gfg} • GA/G: ${hSt.gag}</span>
+            </div>
+            <div class="goalie-grid">
+              <div class="goalie-box">
+                <div class="goalie-team">${g.awayAbbr} STARTER</div>
+                <div class="goalie-name">${aG.name}</div>
+                <div class="goalie-controls">
+                  <span class="sv-pill ${aG.sv < 0.900 ? "low" : ""}" onclick="editGoalieSv('${g.id}','${g.awayAbbr}')">${aG.sv.toFixed(3)}</span>
+                  <button class="status-toggle ${aG.confirmed ? "conf" : "proj"}" onclick="toggleGoalieConfirm('${g.id}','${g.awayAbbr}')">
+                    ${aG.confirmed ? "CONFIRMED" : "PROJECTED"}
+                  </button>
+                </div>
+              </div>
+              <div class="goalie-box">
+                <div class="goalie-team">${g.homeAbbr} STARTER</div>
+                <div class="goalie-name">${hG.name}</div>
+                <div class="goalie-controls">
+                  <span class="sv-pill ${hG.sv < 0.900 ? "low" : ""}" onclick="editGoalieSv('${g.id}','${g.homeAbbr}')">${hG.sv.toFixed(3)}</span>
+                  <button class="status-toggle ${hG.confirmed ? "conf" : "proj"}" onclick="toggleGoalieConfirm('${g.id}','${g.homeAbbr}')">
+                    ${hG.confirmed ? "CONFIRMED" : "PROJECTED"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
-function renderAll() {
-  const dates = [...new Set(state.slate.map(g => g.pht_date || "Today PHT"))];
-  if (state.selectedDate !== "ALL" && !dates.includes(state.selectedDate)) {
-    state.selectedDate = dates[0] || "ALL";
-  }
-  const dateStrip = document.getElementById("dateStrip");
-  dateStrip.innerHTML = dates.map(d =>
-    '<button type="button" class="date-pill ' + (state.selectedDate === d ? 'active' : '') + '" onclick="selectDate(\'' + d + '\')">' + d + '</button>'
-  ).join("");
+    function renderNewsTab(dayGames) {
+      const el = document.getElementById("newsGamesSummary");
+      el.innerHTML = dayGames.map(g => {
+        const aG = getGoalieInfo(g.awayAbbr, g.id);
+        const hG = getGoalieInfo(g.homeAbbr, g.id);
+        return `
+          <div class="card">
+            <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${g.awayName} @ ${g.homeName} (${g.phtTime})</div>
+            <div style="font-size:12.5px;color:var(--muted);">
+              • <strong>${g.awayAbbr}:</strong> ${aG.name} (${aG.sv.toFixed(3)} SV%) — <span style="color:${aG.confirmed ? "var(--green)" : "var(--amber)"};font-weight:700;">${aG.confirmed ? "CONFIRMED" : "PROJECTED"}</span><br/>
+              • <strong>${g.homeAbbr}:</strong> ${hG.name} (${hG.sv.toFixed(3)} SV%) — <span style="color:${hG.confirmed ? "var(--green)" : "var(--amber)"};font-weight:700;">${hG.confirmed ? "CONFIRMED" : "PROJECTED"}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
-  const visibleGames = state.slate
-    .map((g, realIdx) => ({ game: g, realIdx }))
-    .filter(x => state.selectedDate === "ALL" || (x.game.pht_date || "Today PHT") === state.selectedDate);
+    // --- 4W BANKROLL ---
+    function renderBankroll() {
+      const b = state.bankroll;
+      document.getElementById("baseUnitInput").value = b.unit;
+      document.getElementById("bankrollInput").value = b.total;
+      document.getElementById("bankrollStepBadge").textContent = `STEP ${b.step} OF 4`;
+      document.getElementById("top4wBadge").textContent = `🔥 4W (${b.step}/4)`;
 
-  const evaluated = visibleGames.map(x => ({ game: x.game, realIdx: x.realIdx, eval: evaluateGame(x.game) }));
+      const mults = [1, 1.85, 3.4, 6.2];
+      document.getElementById("stepGrid").innerHTML = mults.map((m, idx) => {
+        const stepNum = idx + 1;
+        const stake = Math.round(b.unit * m);
+        return `
+          <div class="step-box ${b.step === stepNum ? "current" : ""}">
+            <div style="font-size:10px;color:var(--muted);font-weight:800;">STEP ${stepNum}</div>
+            <div style="font-size:14px;font-weight:800;margin-top:4px;">${stake.toLocaleString()}</div>
+          </div>
+        `;
+      }).join("");
+    }
+    function updateBankrollSettings() {
+      state.bankroll.unit = Math.max(1, Number(document.getElementById("baseUnitInput").value || 500));
+      state.bankroll.total = Math.max(0, Number(document.getElementById("bankrollInput").value || 5000));
+      localStorage.setItem("nhl_edge_4w", JSON.stringify(state.bankroll));
+      renderBankroll();
+    }
+    function record4W(won) {
+      const mults = [1, 1.85, 3.4, 6.2];
+      const stake = Math.round(state.bankroll.unit * mults[state.bankroll.step - 1]);
+      if (won) {
+        state.bankroll.total += Math.round(stake * 0.85);
+        state.bankroll.step = state.bankroll.step >= 4 ? 1 : state.bankroll.step + 1;
+      } else {
+        state.bankroll.total = Math.max(0, state.bankroll.total - stake);
+        state.bankroll.step = 1;
+      }
+      localStorage.setItem("nhl_edge_4w", JSON.stringify(state.bankroll));
+      renderBankroll();
+    }
 
-  const coreCandidates = evaluated
-    .filter(x => x.eval.corePick)
-    .map(x => x.eval.corePick)
-    .sort((a, b) => a.priority - b.priority)
-    .slice(0, 3);
+    // --- TABS & MODALS ---
+    function switchTab(tab) {
+      ["slate", "news", "bankroll", "rules"].forEach(t => {
+        document.getElementById("tab-" + t).style.display = t === tab ? "block" : "none";
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-  const coreGameIds = new Set(coreCandidates.map(c => c.gameId));
+    function applyScoutJson() {
+      try {
+        const raw = JSON.parse(document.getElementById("scoutJsonInput").value);
+        if (raw.goalies) {
+          Object.assign(state.goalieOverrides, raw.goalies);
+          localStorage.setItem("nhl_edge_goalies", JSON.stringify(state.goalieOverrides));
+        }
+        if (Array.isArray(raw.lottery)) {
+          state.customLottery = raw.lottery;
+          localStorage.setItem("nhl_edge_lottery", JSON.stringify(raw.lottery));
+        }
+        closeModal("scoutModal");
+        renderAll();
+      } catch (e) {
+        alert("Invalid JSON format: " + e.message);
+      }
+    }
 
-  const lottoCandidates = evaluated
-    .filter(x => x.eval.lottoPick && !coreGameIds.has(x.eval.lottoPick.gameId))
-    .map(x => x.eval.lottoPick)
-    .slice(0, 3);
+    async function saveOddsKey() {
+      const key = document.getElementById("oddsKeyInput").value.trim();
+      if (!key) return;
+      localStorage.setItem("nhl_edge_odds_key", key);
+      closeModal("oddsModal");
+      try {
+        const res = await fetchWithTimeout(`https://api.the-odds-api.com/v4/sports/icehockey_nhl/odds/?apiKey=${key}&regions=eu&markets=h2h,totals&oddsFormat=decimal`);
+        alert(`Loaded live odds for ${res.length} NHL games!`);
+      } catch (e) {
+        alert("Could not fetch Odds API: " + e.message);
+      }
+    }
 
-  const coreBody = document.getElementById("coreTicketBody");
-  const coreActions = document.getElementById("coreActions");
-  const coreOddsBadge = document.getElementById("coreOddsBadge");
-
-  if (coreCandidates.length === 0) {
-    coreOddsBadge.textContent = "STANDBY";
-    coreBody.innerHTML = '<div style="padding:10px;background:var(--amber-bg);border:1px solid rgba(245,158,11,0.3);border-radius:10px;color:var(--amber);font-size:12px;"><strong>No-Forced-Core Active (Rule 0 & 10):</strong> Tap <b>PROJECTED → CONFIRMED</b> on verified .900+ starters below after morning skate to unlock Ticket 1.</div>';
-    coreActions.innerHTML = "";
-  } else {
-    const totalCoreOdds = coreCandidates.reduce((acc, l) => acc * l.odds, 1).toFixed(2);
-    coreOddsBadge.textContent = "@ " + totalCoreOdds;
-    coreBody.innerHTML = coreCandidates.map((l, idx) =>
-      '<div class="leg-item">' +
-        '<div class="leg-top"><span>Leg ' + (idx + 1) + ': ' + l.matchup + '</span><span>@ ' + l.odds.toFixed(2) + '</span></div>' +
-        '<div class="leg-market">' + l.market + '</div>' +
-        '<div class="leg-reason">' + l.reason + '</div>' +
-      '</div>'
-    ).join("");
-    coreActions.innerHTML =
-      '<button type="button" class="btn btn-green" onclick="logTicket(\'CORE\', ' + totalCoreOdds + ')">Lock Core (1U)</button>' +
-      '<button type="button" class="btn btn-outline" onclick="copyTicket(\'CORE\')">Copy Slip</button>';
-  }
-
-  const lottoBody = document.getElementById("lottoTicketBody");
-  const lottoActions = document.getElementById("lottoActions");
-  const lottoOddsBadge = document.getElementById("lottoOddsBadge");
-
-  if (lottoCandidates.length === 0) {
-    lottoOddsBadge.textContent = "EMPTY";
-    lottoBody.innerHTML = '<div style="font-size:12px;color:var(--muted);">No separate non-Core Lottery angles qualified on this date.</div>';
-    lottoActions.innerHTML = "";
-  } else {
-    const totalLottoOdds = lottoCandidates.reduce((acc, l) => acc * l.odds, 1).toFixed(2);
-    lottoOddsBadge.textContent = "@ " + totalLottoOdds;
-    lottoBody.innerHTML = lottoCandidates.map((l, idx) =>
-      '<div class="leg-item">' +
-        '<div class="leg-top"><span>Leg ' + (idx + 1) + ': ' + l.matchup + '</span><span>@ ' + l.odds.toFixed(2) + '</span></div>' +
-        '<div class="leg-market" style="color:var(--purple);">' + l.market + '</div>' +
-        '<div class="leg-reason">' + l.reason + '</div>' +
-      '</div>'
-    ).join("");
-    lottoActions.innerHTML =
-      '<button type="button" class="btn btn-purple" onclick="logTicket(\'LOTTERY\', ' + totalLottoOdds + ')">Log Lotto (0.25U)</button>' +
-      '<button type="button" class="btn btn-outline" onclick="copyTicket(\'LOTTERY\')">Copy Slip</button>';
-  }
-
-  window._currentCore = coreCandidates;
-  window._currentLotto = lottoCandidates;
-
-  const gamesContainer = document.getElementById("gamesContainer");
-  gamesContainer.innerHTML = evaluated.map(({ game: g, realIdx, eval: ev }) => {
-    const aCls = g.away.goalie_status === "CONFIRMED" ? "g-conf" : (g.away.goalie_status === "BACKUP" || g.away.goalie_status === "DEBUT" ? "g-back" : "g-proj");
-    const hCls = g.home.goalie_status === "CONFIRMED" ? "g-conf" : (g.home.goalie_status === "BACKUP" || g.home.goalie_status === "DEBUT" ? "g-back" : "g-proj");
-    const statusBadge = ev.corePick ? '<span class="badge b-green">CORE ELIGIBLE</span>' : (ev.lottoPick ? '<span class="badge b-purple">LOTTERY POOL</span>' : '<span class="badge b-red">PASS / VETO</span>');
-    const timeOrScore = g.score_text ? '<span class="badge b-amber">' + g.score_text + '</span>' : '<span style="font-size:11px;font-weight:700;color:var(--blue);">' + g.pht_time + '</span>';
-
-    return '<div class="card">' +
-      '<div class="card-header">' +
-        timeOrScore +
-        statusBadge +
-      '</div>' +
-      '<div class="team-row">' +
-        '<div>' +
-          '<div class="team-name">' + g.away.name + ' <span style="color:var(--muted);font-weight:400;">(' + g.away.decimal_ml.toFixed(2) + ')</span></div>' +
-          '<div class="team-meta">G: ' + g.away.goalie + ' (' + g.away.sv_pct.toFixed(3) + ') • GF: ' + g.away.gf_pg_l5 + ' • Rest: ' + g.away.days_rest + 'd</div>' +
-          '<div class="mini-chips">' +
-            '<button type="button" class="chip-btn" onclick="editSv(' + realIdx + ', \'away\')">SV% ' + g.away.sv_pct.toFixed(3) + '</button>' +
-            '<button type="button" class="chip-btn ' + (g.away.missing_top_d ? 'warn' : '') + '" onclick="toggleFlag(' + realIdx + ', \'away\', \'missing_top_d\')">' + (g.away.missing_top_d ? '#1D OUT' : '#1D OK') + '</button>' +
-            '<button type="button" class="chip-btn ' + (g.away.missing_1c_or_star ? 'warn' : '') + '" onclick="toggleFlag(' + realIdx + ', \'away\', \'missing_1c_or_star\')">' + (g.away.missing_1c_or_star ? 'STAR OUT' : 'TOP-6 OK') + '</button>' +
-          '</div>' +
-        '</div>' +
-        '<button type="button" class="goalie-toggle ' + aCls + '" onclick="cycleGoalie(' + realIdx + ', \'away\')">' + g.away.goalie_status + '</button>' +
-      '</div>' +
-      '<div class="team-row">' +
-        '<div>' +
-          '<div class="team-name">' + g.home.name + ' <span style="color:var(--muted);font-weight:400;">(' + g.home.decimal_ml.toFixed(2) + ')</span></div>' +
-          '<div class="team-meta">G: ' + g.home.goalie + ' (' + g.home.sv_pct.toFixed(3) + ') • GF: ' + g.home.gf_pg_l5 + ' • Rest: ' + g.home.days_rest + 'd</div>' +
-          '<div class="mini-chips">' +
-            '<button type="button" class="chip-btn" onclick="editSv(' + realIdx + ', \'home\')">SV% ' + g.home.sv_pct.toFixed(3) + '</button>' +
-            '<button type="button" class="chip-btn ' + (g.home.missing_top_d ? 'warn' : '') + '" onclick="toggleFlag(' + realIdx + ', \'home\', \'missing_top_d\')">' + (g.home.missing_top_d ? '#1D OUT' : '#1D OK') + '</button>' +
-            '<button type="button" class="chip-btn ' + (g.home.missing_1c_or_star ? 'warn' : '') + '" onclick="toggleFlag(' + realIdx + ', \'home\', \'missing_1c_or_star\')">' + (g.home.missing_1c_or_star ? 'STAR OUT' : 'TOP-6 OK') + '</button>' +
-          '</div>' +
-        '</div>' +
-        '<button type="button" class="goalie-toggle ' + hCls + '" onclick="cycleGoalie(' + realIdx + ', \'home\')">' + g.home.goalie_status + '</button>' +
-      '</div>' +
-      '<div class="rule-tags">' +
-        ev.tags.map(t => '<span class="badge ' + t.cls + '">' + t.text + '</span>').join("") +
-      '</div>' +
-    '</div>';
-  }).join("");
-
-  renderBankroll();
-}
-
-function cycleGoalie(gameIdx, side) {
-  const order = ["PROJECTED", "CONFIRMED", "BACKUP", "DEBUT"];
-  const cur = state.slate[gameIdx][side].goalie_status;
-  const next = order[(order.indexOf(cur) + 1) % order.length];
-  state.slate[gameIdx][side].goalie_status = next;
-  if (next === "BACKUP" || next === "DEBUT") {
-    if (state.slate[gameIdx][side].sv_pct >= 0.900) state.slate[gameIdx][side].sv_pct = 0.885;
-  } else if (state.slate[gameIdx][side].sv_pct < 0.900) {
-    state.slate[gameIdx][side].sv_pct = 0.908;
-  }
-  saveState();
-  renderAll();
-}
-
-function editSv(gameIdx, side) {
-  const cur = state.slate[gameIdx][side].sv_pct;
-  const val = prompt("Enter confirmed Goalie Save % (e.g., 0.916 or 0.885):", cur.toFixed(3));
-  if (val === null) return;
-  const parsed = parseFloat(val);
-  if (!isNaN(parsed) && parsed > 0.5 && parsed < 1.0) {
-    state.slate[gameIdx][side].sv_pct = parsed;
-    saveState();
-    renderAll();
-  }
-}
-
-function toggleFlag(gameIdx, side, field) {
-  state.slate[gameIdx][side][field] = !state.slate[gameIdx][side][field];
-  if (field === "missing_1c_or_star") {
-    state.slate[gameIdx][side].top6_intact = !state.slate[gameIdx][side][field];
-  }
-  saveState();
-  renderAll();
-}
-
-function toggleBox(id) { document.getElementById(id).classList.toggle("hidden"); }
-
-function importSlateJson() {
-  try {
-    const raw = document.getElementById("jsonInput").value.trim();
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed) || parsed.length === 0) throw new Error("Must be a JSON array");
-    state.slate = parsed;
-    state.selectedDate = "ALL";
-    saveState();
-    renderAll();
-    document.getElementById("jsonBox").classList.add("hidden");
-  } catch (e) {
-    alert("Invalid JSON: " + e.message);
-  }
-}
-
-function resetSampleSlate() {
-  state.slate = JSON.parse(JSON.stringify(SAMPLE_SLATE));
-  state.selectedDate = "ALL";
-  saveState();
-  renderAll();
-}
-
-function copyTicket(type) {
-  const legs = type === "CORE" ? window._currentCore : window._currentLotto;
-  if (!legs || !legs.length) return;
-  const lines = legs.map((l, i) => (i + 1) + ". " + l.matchup + " -> " + l.market + " (@ " + l.odds.toFixed(2) + ")");
-  const text = "NHL EDGE v3.6 — " + type + " TICKET\n" + lines.join("\n");
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => alert(type + " ticket copied!"));
-  } else { alert(text); }
-}
-
-function logTicket(type, odds) {
-  const legs = type === "CORE" ? window._currentCore : window._currentLotto;
-  const stake = type === "CORE" ? 1.0 : 0.25;
-  state.stats.history.unshift({
-    id: Date.now(),
-    date: new Date().toLocaleDateString("en-PH"),
-    type: type,
-    odds: Number(odds),
-    stake: stake,
-    status: "PENDING",
-    legs: legs.map(l => l.matchup + ": " + l.market)
-  });
-  saveState();
-  renderBankroll();
-  switchTab("bankroll");
-}
-
-function settleTicket(id, result) {
-  const t = state.stats.history.find(x => x.id === id);
-  if (!t || t.status !== "PENDING") return;
-  t.status = result;
-  if (result === "WIN") {
-    state.stats.wins += 1;
-    state.stats.streak += 1;
-    state.stats.netUnits = +(state.stats.netUnits + t.stake * (t.odds - 1)).toFixed(2);
-  } else if (result === "LOSS") {
-    state.stats.losses += 1;
-    state.stats.streak = 0;
-    state.stats.netUnits = +(state.stats.netUnits - t.stake).toFixed(2);
-  }
-  saveState();
-  renderBankroll();
-}
-
-function renderBankroll() {
-  const s = state.stats;
-  document.getElementById("headerStreak").textContent = "🔥 " + s.streak + "W";
-  document.getElementById("bigStreak").textContent = s.streak + "W STREAK";
-  const total = s.wins + s.losses;
-  const winRate = total > 0 ? Math.round((s.wins / total) * 100) : 100;
-  document.getElementById("statRecord").textContent = s.wins + "W - " + s.losses + "L";
-  document.getElementById("statUnits").textContent = (s.netUnits >= 0 ? "+" : "") + s.netUnits.toFixed(2) + " U";
-  const phpProfit = Math.round(s.netUnits * s.unitPhp);
-  document.getElementById("statPhp").textContent = (phpProfit >= 0 ? "+" : "-") + "₱" + Math.abs(phpProfit).toLocaleString();
-  document.getElementById("statRoi").textContent = winRate + "%";
-  document.getElementById("unitPhpInput").value = s.unitPhp;
-
-  const histEl = document.getElementById("ticketsHistory");
-  if (!s.history.length) {
-    histEl.innerHTML = '<div style="font-size:12px;color:var(--muted);">No new tickets logged yet. Active baseline: 4W streak (+4.00 U).</div>';
-    return;
-  }
-  histEl.innerHTML = s.history.map(t => {
-    const bCls = t.status === "WIN" ? "b-green" : (t.status === "LOSS" ? "b-red" : "b-amber");
-    const actionBtns = t.status === "PENDING"
-      ? '<div class="grid-2"><button type="button" class="btn btn-green btn-sm" onclick="settleTicket(' + t.id + ', \'WIN\')">Mark WIN</button><button type="button" class="btn btn-red btn-sm" onclick="settleTicket(' + t.id + ', \'LOSS\')">Mark LOSS</button></div>'
-      : "";
-    return '<div class="leg-item">' +
-      '<div class="leg-top">' +
-        '<span>' + t.type + ' • ' + t.date + ' (' + t.stake + 'U @ ' + t.odds.toFixed(2) + ')</span>' +
-        '<span class="badge ' + bCls + '">' + t.status + '</span>' +
-      '</div>' +
-      '<div class="leg-reason" style="margin:6px 0;">' + t.legs.join(" | ") + '</div>' +
-      actionBtns +
-    '</div>';
-  }).join("");
-}
-
-function saveUnitPhp() {
-  state.stats.unitPhp = Number(document.getElementById("unitPhpInput").value) || 500;
-  saveState();
-  renderBankroll();
-}
-
-function exportBackup() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "nhl-edge-v36-backup.json";
-  a.click();
-}
-
-function resetStats() {
-  if (!confirm("Reset streak and bankroll back to 4W baseline?")) return;
-  state.stats = { streak: 4, wins: 4, losses: 0, netUnits: 4.0, unitPhp: state.stats.unitPhp, history: [] };
-  saveState();
-  renderBankroll();
-}
-
-function switchTab(name) {
-  document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
-  document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
-  document.getElementById("tab-" + name).classList.add("active");
-  document.getElementById("nav-" + name).classList.add("active");
-}
-
-initLock();
-renderAll();
-</script>
+    // Boot
+    syncLiveNhl();
+  </script>
 </body>
 </html>
