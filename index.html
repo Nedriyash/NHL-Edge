@@ -322,7 +322,7 @@
         <div class="status-dot" id="liveDot"></div>
         <div>
           <h1>NHL EDGE v3.6</h1>
-          <div class="subline" id="headerSub">PHT (UTC+8) • Ready</div>
+          <div class="subline" id="headerSub">PHT (UTC+8) • Direct Build</div>
         </div>
       </div>
       <div class="top-actions">
@@ -360,7 +360,7 @@
           </div>
           <div class="t1-right">
             <div class="t1-state" id="t1Status">STANDBY</div>
-            <div class="stake-tag" id="t1StakeTag">Stake: ₱500</div>
+            <div class="stake-tag" id="t1StakeTag">Step 1: ₱500</div>
           </div>
         </div>
         <div id="t1Body"></div>
@@ -1073,8 +1073,7 @@
         `Date: ${formatPhtLabel(state.selectedPhtDate)} | Stake: ₱${stake.toLocaleString()}`,
         ...legs.map((l, i) => `${i + 1}. ${l.match} — ${l.pick} (@ ${Number(l.odds).toFixed(2)})`)
       ];
-      navigator.clipboard?.writeText(lines.join("
-")).then(() => showToast(`Ticket ${num} copied`));
+      navigator.clipboard?.writeText(lines.join("\n")).then(() => showToast(`Ticket ${num} copied`));
     }
 
     function renderGamesList(dayGames) {
