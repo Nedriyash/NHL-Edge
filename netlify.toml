@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/api/nhl/*"
+  to = "https://api-web.nhle.com/:splat"
+  status = 200
+  force = true
