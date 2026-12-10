@@ -1,0 +1,367 @@
+{
+  "version": "v3.6",
+  "appVersion": "v4.2",
+  "thresholds": {
+    "minCoreSv": 0.9,
+    "dualGoalieSv": 0.905,
+    "eliteSuppressionSv": 0.915,
+    "chaosMaxGoalieSv": 0.89,
+    "bttsMaxSv": 0.905,
+    "bttsMinWeakSv": 0.895,
+    "hotOffenseGfg": 4,
+    "weakDefGag": 3.2,
+    "top5DefGag": 2.65,
+    "teamTotalFloorProj": 3.25,
+    "dualUnderMaxTotal": 5.45,
+    "dualUnderMinProb": 0.72,
+    "regHomeMinProb": 0.56,
+    "roadPlus15MinOtProb": 0.53,
+    "homeDogPlus15MinOtProb": 0.45,
+    "homeDogPlus15MaxOtProb": 0.55
+  },
+  "bankroll": {
+    "stepMultipliers": [
+      1,
+      1.85,
+      3.4,
+      6.2
+    ],
+    "lotteryUnitMult": 0.25
+  },
+  "debutOrEmergencyGoalies": [
+    "nabokov",
+    "murashov",
+    "commesso",
+    "kokko",
+    "cossa",
+    "tolopilo",
+    "stevenson",
+    "black",
+    "kolosov",
+    "garand"
+  ],
+  "baseTeamStats": {
+    "NJD": {
+      "gfg": "4.03",
+      "gag": "2.90"
+    },
+    "COL": {
+      "gfg": "4.00",
+      "gag": "2.67"
+    },
+    "CAR": {
+      "gfg": "4.03",
+      "gag": "2.17"
+    },
+    "ANA": {
+      "gfg": "3.81",
+      "gag": "3.77"
+    },
+    "WSH": {
+      "gfg": "3.71",
+      "gag": "3.54"
+    },
+    "EDM": {
+      "gfg": "3.69",
+      "gag": "2.84"
+    },
+    "MIN": {
+      "gfg": "3.59",
+      "gag": "2.34"
+    },
+    "BOS": {
+      "gfg": "3.50",
+      "gag": "2.86"
+    },
+    "VGK": {
+      "gfg": "3.45",
+      "gag": "2.81"
+    },
+    "STL": {
+      "gfg": "3.27",
+      "gag": "3.10"
+    },
+    "UTA": {
+      "gfg": "3.22",
+      "gag": "3.53"
+    },
+    "SEA": {
+      "gfg": "3.21",
+      "gag": "3.50"
+    },
+    "TBL": {
+      "gfg": "3.21",
+      "gag": "2.90"
+    },
+    "BUF": {
+      "gfg": "3.20",
+      "gag": "3.33"
+    },
+    "FLA": {
+      "gfg": "3.17",
+      "gag": "2.87"
+    },
+    "OTT": {
+      "gfg": "3.13",
+      "gag": "2.78"
+    },
+    "NSH": {
+      "gfg": "3.10",
+      "gag": "2.80"
+    },
+    "WPG": {
+      "gfg": "3.06",
+      "gag": "3.22"
+    },
+    "TOR": {
+      "gfg": "3.03",
+      "gag": "3.29"
+    },
+    "PIT": {
+      "gfg": "3.00",
+      "gag": "3.57"
+    },
+    "DAL": {
+      "gfg": "2.97",
+      "gag": "2.55"
+    },
+    "LAK": {
+      "gfg": "2.93",
+      "gag": "3.22"
+    },
+    "NYR": {
+      "gfg": "2.90",
+      "gag": "3.03"
+    },
+    "NYI": {
+      "gfg": "2.87",
+      "gag": "2.77"
+    },
+    "MTL": {
+      "gfg": "2.71",
+      "gag": "2.97"
+    },
+    "VAN": {
+      "gfg": "2.64",
+      "gag": "4.42"
+    },
+    "SJS": {
+      "gfg": "2.58",
+      "gag": "3.82"
+    },
+    "PHI": {
+      "gfg": "2.53",
+      "gag": "3.31"
+    },
+    "CHI": {
+      "gfg": "2.48",
+      "gag": "3.68"
+    },
+    "CGY": {
+      "gfg": "2.45",
+      "gag": "3.55"
+    },
+    "DET": {
+      "gfg": "2.45",
+      "gag": "2.97"
+    },
+    "CBJ": {
+      "gfg": "2.43",
+      "gag": "2.96"
+    }
+  },
+  "starterDb": {
+    "CAR": {
+      "name": "P. Kochetkov",
+      "sv": 0.913,
+      "backup": "B. Bussi",
+      "bSv": 0.901
+    },
+    "NYI": {
+      "name": "I. Sorokin",
+      "sv": 0.918,
+      "backup": "S. Varlamov",
+      "bSv": 0.895
+    },
+    "LAK": {
+      "name": "D. Kuemper",
+      "sv": 0.889,
+      "backup": "A. Forsberg",
+      "bSv": 0.904
+    },
+    "SJS": {
+      "name": "Y. Askarov",
+      "sv": 0.887,
+      "backup": "A. Nedeljkovic",
+      "bSv": 0.873
+    },
+    "FLA": {
+      "name": "J. Markstrom",
+      "sv": 0.899,
+      "backup": "A. Schmid",
+      "bSv": 0.888
+    },
+    "TBL": {
+      "name": "A. Vasilevskiy",
+      "sv": 0.899,
+      "backup": "D. Hildeby",
+      "bSv": 0.864
+    },
+    "BOS": {
+      "name": "J. Swayman",
+      "sv": 0.894,
+      "backup": "M. DiPietro",
+      "bSv": 0.917
+    },
+    "TOR": {
+      "name": "A. Stolarz",
+      "sv": 0.906,
+      "backup": "S. Bobrovsky",
+      "bSv": 0.881
+    },
+    "EDM": {
+      "name": "D. Levi",
+      "sv": 0.902,
+      "backup": "T. Jarry",
+      "bSv": 0.907
+    },
+    "VGK": {
+      "name": "A. Hill",
+      "sv": 0.905,
+      "backup": "C. Hart",
+      "bSv": 0.888
+    },
+    "COL": {
+      "name": "S. Wedgewood",
+      "sv": 0.896,
+      "backup": "I. Nabokov",
+      "bSv": 0.886
+    },
+    "DAL": {
+      "name": "J. Oettinger",
+      "sv": 0.908,
+      "backup": "C. DeSmith",
+      "bSv": 0.875
+    },
+    "WPG": {
+      "name": "S. Skinner",
+      "sv": 0.886,
+      "backup": "N. Daws",
+      "bSv": 0.903
+    },
+    "NYR": {
+      "name": "D. Garand",
+      "sv": 0.901,
+      "backup": "J. Korpisalo",
+      "bSv": 0.894
+    },
+    "NJD": {
+      "name": "C. Hellebuyck",
+      "sv": 0.911,
+      "backup": "J. Allen",
+      "bSv": 0.875
+    },
+    "VAN": {
+      "name": "L. Merilainen",
+      "sv": 0.879,
+      "backup": "K. Lankinen",
+      "bSv": 0.826
+    },
+    "MIN": {
+      "name": "J. Wallstedt",
+      "sv": 0.911,
+      "backup": "F. Gustavsson",
+      "bSv": 0.905
+    },
+    "OTT": {
+      "name": "L. Ullmark",
+      "sv": 0.932,
+      "backup": "S. Ersson",
+      "bSv": 0.886
+    },
+    "MTL": {
+      "name": "J. Fowler",
+      "sv": 0.91,
+      "backup": "J. Dobes",
+      "bSv": 0.861
+    },
+    "DET": {
+      "name": "D. Tarasov",
+      "sv": 0.921,
+      "backup": "J. Gibson",
+      "bSv": 0.862
+    },
+    "BUF": {
+      "name": "U. Luukkonen",
+      "sv": 0.884,
+      "backup": "A. Lyon",
+      "bSv": 0.897
+    },
+    "PIT": {
+      "name": "S. Murashov",
+      "sv": 0.889,
+      "backup": "A. Silovs",
+      "bSv": 0.874
+    },
+    "PHI": {
+      "name": "J. Woll",
+      "sv": 0.885,
+      "backup": "A. Kolosov",
+      "bSv": 0.888
+    },
+    "WSH": {
+      "name": "L. Thompson",
+      "sv": 0.886,
+      "backup": "C. Lindgren",
+      "bSv": 0.849
+    },
+    "CBJ": {
+      "name": "C. Talbot",
+      "sv": 0.908,
+      "backup": "J. Greaves",
+      "bSv": 0.893
+    },
+    "CHI": {
+      "name": "S. Knight",
+      "sv": 0.889,
+      "backup": "D. Commesso",
+      "bSv": 0.92
+    },
+    "STL": {
+      "name": "J. Hofer",
+      "sv": 0.922,
+      "backup": "J. Binnington",
+      "bSv": 0.855
+    },
+    "NSH": {
+      "name": "J. Saros",
+      "sv": 0.91,
+      "backup": "J. Annunen",
+      "bSv": 0.871
+    },
+    "CGY": {
+      "name": "D. Cooley",
+      "sv": 0.899,
+      "backup": "D. Wolf",
+      "bSv": 0.873
+    },
+    "ANA": {
+      "name": "L. Dostal",
+      "sv": 0.847,
+      "backup": "V. Husso",
+      "bSv": 0.857
+    },
+    "SEA": {
+      "name": "N. Kokko",
+      "sv": 0.89,
+      "backup": "J. Daccord",
+      "bSv": 0.876
+    },
+    "UTA": {
+      "name": "K. Vejmelka",
+      "sv": 0.875,
+      "backup": "S. Cossa",
+      "bSv": 0.868
+    }
+  }
+  }
