@@ -116,12 +116,7 @@ function parseEspnProbableGoalie(compObj) {
   if (!name) return null;
 
   const statusText = extractStatusText(goalieProb.status).toLowerCase();
-  const isOfficiallyConfirmed =
-    statusText.includes('confirm') ||
-    statusText.includes('official') ||
-    statusText.includes('verified') ||
-    statusText.includes('starting') ||
-    goalieProb.starter === true;
+  const isOfficiallyConfirmed = /\bconfirmed\b/.test(statusText) && !statusText.includes('not confirmed');
 
   let sv = null;
   const statsArr = Array.isArray(goalieProb.statistics)
@@ -144,7 +139,7 @@ function parseEspnProbableGoalie(compObj) {
     name,
     sv,
     confirmed: isOfficiallyConfirmed,
-    source: isOfficiallyConfirmed ? 'ESPN-OFFICIAL' : 'UNVERIFIED-PROB',
+    source: isOfficiallyConfirmed ? 'ESPN-STRICT' : 'UNVERIFIED-PROB',
   };
 }
 
