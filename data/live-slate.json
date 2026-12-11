@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T09:16:09.335Z",
+  "updatedAt": "2026-12-11T12:54:28.861Z",
   "feedSource": "ESPN",
   "gameCount": 103,
   "verifiedStarterCount": 165,
@@ -2130,985 +2130,985 @@
       "name": "F. Gustavsson",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892823_CHI": {
       "name": "S. Knight",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892824_VAN": {
       "name": "L. Merilainen",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892824_BOS": {
       "name": "M. DiPietro",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892825_OTT": {
       "name": "L. Ullmark",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892825_NSH": {
       "name": "J. Saros",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892826_CAR": {
       "name": "B. Bussi",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892826_NYR": {
       "name": "J. Korpisalo",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892827_CBJ": {
       "name": "C. Talbot",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892827_PIT": {
       "name": "S. Murashov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892828_PHI": {
       "name": "D. Vladar",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892828_TOR": {
       "name": "A. Stolarz",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892829_CHI": {
       "name": "D. Commesso",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892829_WPG": {
       "name": "S. Skinner",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892830_MTL": {
       "name": "J. Fowler",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892830_UTA": {
       "name": "K. Vejmelka",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892831_CGY": {
       "name": "D. Cooley",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892831_DET": {
       "name": "D. Tarasov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892833_FLA": {
       "name": "J. Markstrom",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892833_NYI": {
       "name": "I. Sorokin",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892834_VAN": {
       "name": "K. Lankinen",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892834_WSH": {
       "name": "L. Thompson",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892832_SJS": {
       "name": "Y. Askarov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892832_NJD": {
       "name": "C. Hellebuyck",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892835_COL": {
       "name": "M. Blackwood",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892835_BOS": {
       "name": "J. Swayman",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892836_BUF": {
       "name": "C. Ellis",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892836_EDM": {
       "name": "D. Levi",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892837_DAL": {
       "name": "J. Oettinger",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892837_SEA": {
       "name": "J. Daccord",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892838_MIN": {
       "name": "J. Wallstedt",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892838_ANA": {
       "name": "L. Brossoit",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892839_VGK": {
       "name": "C. Hart",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892839_LAK": {
       "name": "D. Kuemper",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892840_TBL": {
       "name": "A. Vasilevskiy",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892840_MTL": {
       "name": "J. Fowler",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892841_PIT": {
       "name": "A. Silovs",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892841_STL": {
       "name": "J. Hofer",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892842_WPG": {
       "name": "S. Skinner",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892842_UTA": {
       "name": "K. Vejmelka",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892843_FLA": {
       "name": "J. Markstrom",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892843_TOR": {
       "name": "S. Bobrovsky",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892844_NJD": {
       "name": "C. Hellebuyck",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892844_OTT": {
       "name": "L. Ullmark",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892845_COL": {
       "name": "S. Wedgewood",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892845_DET": {
       "name": "D. Tarasov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892846_SJS": {
       "name": "A. Nedeljkovic",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892846_NYR": {
       "name": "D. Garand",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892848_CBJ": {
       "name": "J. Greaves",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892848_CAR": {
       "name": "P. Kochetkov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892847_NYI": {
       "name": "I. Sorokin",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892847_PHI": {
       "name": "J. Woll",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892849_CHI": {
       "name": "S. Knight",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892849_NSH": {
       "name": "J. Saros",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892850_BUF": {
       "name": "U. Luukkonen",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892850_CGY": {
       "name": "D. Wolf",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892851_WSH": {
       "name": "L. Thompson",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892851_EDM": {
       "name": "D. Levi",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892852_DAL": {
       "name": "C. DeSmith",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892852_SEA": {
       "name": "N. Kokko",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892853_UTA": {
       "name": "S. Cossa",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892853_VGK": {
       "name": "A. Hill",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892854_MIN": {
       "name": "J. Wallstedt",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892854_LAK": {
       "name": "D. Kuemper",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892855_SJS": {
       "name": "Y. Askarov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892855_NYI": {
       "name": "S. Varlamov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892856_CHI": {
       "name": "D. Commesso",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892856_STL": {
       "name": "J. Hofer",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892857_BUF": {
       "name": "C. Ellis",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892857_VAN": {
       "name": "L. Merilainen",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892858_SEA": {
       "name": "J. Daccord",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892858_ANA": {
       "name": "L. Dostal",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892859_DET": {
       "name": "J. Gibson",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892859_BOS": {
       "name": "J. Swayman",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892860_FLA": {
       "name": "A. Schmid",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892860_MTL": {
       "name": "J. Fowler",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892861_CBJ": {
       "name": "C. Talbot",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892861_NSH": {
       "name": "J. Saros",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892862_NJD": {
       "name": "J. Allen",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892862_PIT": {
       "name": "A. Silovs",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892863_WSH": {
       "name": "L. Thompson",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892863_CGY": {
       "name": "D. Cooley",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892864_TBL": {
       "name": "A. Vasilevskiy",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892864_OTT": {
       "name": "L. Ullmark",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892865_COL": {
       "name": "S. Wedgewood",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892865_NYR": {
       "name": "J. Korpisalo",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892866_TOR": {
       "name": "A. Stolarz",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892866_CAR": {
       "name": "B. Bussi",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892867_WPG": {
       "name": "N. Daws",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892867_VGK": {
       "name": "C. Hart",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892868_PHI": {
       "name": "J. Woll",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892868_MIN": {
       "name": "F. Gustavsson",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892869_UTA": {
       "name": "K. Vejmelka",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892869_LAK": {
       "name": "A. Forsberg",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892870_DAL": {
       "name": "J. Oettinger",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892870_VAN": {
       "name": "K. Lankinen",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892871_SJS": {
       "name": "Y. Askarov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892871_PIT": {
       "name": "S. Murashov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892872_NSH": {
       "name": "J. Annunen",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892872_STL": {
       "name": "J. Binnington",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892873_OTT": {
       "name": "S. Ersson",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892873_MTL": {
       "name": "J. Dobes",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892874_EDM": {
       "name": "D. Levi",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892874_CHI": {
       "name": "S. Knight",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892875_WPG": {
       "name": "S. Skinner",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892875_ANA": {
       "name": "L. Dostal",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892876_BUF": {
       "name": "U. Luukkonen",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892876_SEA": {
       "name": "N. Kokko",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892877_COL": {
       "name": "I. Nabokov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892877_NYI": {
       "name": "I. Sorokin",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892878_CBJ": {
       "name": "J. Greaves",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892878_TBL": {
       "name": "A. Vasilevskiy",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892879_NJD": {
       "name": "C. Hellebuyck",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892879_NYR": {
       "name": "J. Korpisalo",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892880_WSH": {
       "name": "L. Thompson",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892880_VAN": {
       "name": "L. Merilainen",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892881_VGK": {
       "name": "A. Hill",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892881_MTL": {
       "name": "J. Fowler",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892882_ANA": {
       "name": "L. Dostal",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892882_OTT": {
       "name": "L. Ullmark",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892883_BOS": {
       "name": "J. Swayman",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892883_FLA": {
       "name": "J. Markstrom",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892885_NYR": {
       "name": "D. Garand",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892885_CAR": {
       "name": "P. Kochetkov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892887_PHI": {
       "name": "J. Woll",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892887_WPG": {
       "name": "N. Daws",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892884_CHI": {
       "name": "S. Knight",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892884_PIT": {
       "name": "S. Murashov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892886_COL": {
       "name": "I. Nabokov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892886_STL": {
       "name": "J. Hofer",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892888_NSH": {
       "name": "J. Saros",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892888_CGY": {
       "name": "D. Cooley",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892889_EDM": {
       "name": "D. Levi",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892889_MIN": {
       "name": "J. Wallstedt",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892890_SEA": {
       "name": "N. Kokko",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892890_SJS": {
       "name": "Y. Askarov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892891_DET": {
       "name": "D. Tarasov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892891_NJD": {
       "name": "C. Hellebuyck",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892892_TOR": {
       "name": "S. Bobrovsky",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892892_DAL": {
       "name": "J. Oettinger",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892893_SJS": {
       "name": "Y. Askarov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892893_LAK": {
       "name": "D. Kuemper",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892894_EDM": {
       "name": "T. Jarry",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892894_BUF": {
       "name": "C. Ellis",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892895_ANA": {
       "name": "V. Husso",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892895_MTL": {
       "name": "J. Fowler",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892896_VGK": {
       "name": "C. Hart",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892896_OTT": {
       "name": "L. Ullmark",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892897_BOS": {
       "name": "M. DiPietro",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892897_TBL": {
       "name": "A. Vasilevskiy",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892898_PIT": {
       "name": "A. Silovs",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892898_FLA": {
       "name": "J. Markstrom",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892899_CGY": {
       "name": "D. Wolf",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892899_NYI": {
       "name": "I. Sorokin",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892900_MIN": {
       "name": "F. Gustavsson",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892900_CBJ": {
       "name": "J. Greaves",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892901_CHI": {
       "name": "D. Commesso",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892901_WPG": {
       "name": "N. Daws",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892902_STL": {
       "name": "J. Hofer",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892902_UTA": {
       "name": "K. Vejmelka",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892903_NSH": {
       "name": "J. Saros",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892903_VAN": {
       "name": "L. Merilainen",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892904_WSH": {
       "name": "L. Thompson",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892904_SEA": {
       "name": "J. Daccord",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892905_NYR": {
       "name": "J. Korpisalo",
@@ -3120,7 +3120,7 @@
       "name": "D. Tarasov",
       "sv": null,
       "confirmed": true,
-      "source": "ESPN-OFFICIAL"
+      "source": "ESPN-STRICT"
     },
     "401892906_CGY": {
       "name": "D. Cooley",
@@ -3374,10 +3374,10 @@
       },
       "home": {
         "missingTop6": true,
-        "missingTopD": false,
+        "missingTopD": true,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 1
+        "outDefense": 2
       }
     },
     "401892895": {
@@ -3434,13 +3434,13 @@
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 0
+        "outDefense": 1
       },
       "home": {
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 3,
         "outDefense": 0
       }
     },
@@ -3454,10 +3454,10 @@
       },
       "home": {
         "missingTop6": true,
-        "missingTopD": false,
+        "missingTopD": true,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 1
+        "outDefense": 2
       }
     },
     "401892900": {
@@ -3485,20 +3485,20 @@
         "outDefense": 2
       },
       "home": {
-        "missingTop6": false,
+        "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 2,
         "outDefense": 1
       }
     },
     "401892902": {
       "away": {
         "missingTop6": false,
-        "missingTopD": false,
+        "missingTopD": true,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 1
+        "outDefense": 2
       },
       "home": {
         "missingTop6": false,
@@ -3536,7 +3536,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 3,
         "outDefense": 0
       }
     },
@@ -3568,17 +3568,17 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 0,
+        "outForwards": 1,
         "outDefense": 0
       }
     },
     "401892907": {
       "away": {
         "missingTop6": true,
-        "missingTopD": false,
+        "missingTopD": true,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 1
+        "outDefense": 2
       },
       "home": {
         "missingTop6": false,
@@ -3642,7 +3642,7 @@
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 0
+        "outDefense": 1
       },
       "home": {
         "missingTop6": true,
@@ -3654,10 +3654,10 @@
     },
     "401892912": {
       "away": {
-        "missingTop6": false,
+        "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 2,
         "outDefense": 1
       },
       "home": {
@@ -3678,10 +3678,10 @@
       },
       "home": {
         "missingTop6": true,
-        "missingTopD": false,
+        "missingTopD": true,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 1
+        "outDefense": 2
       }
     },
     "401892914": {
@@ -3693,11 +3693,11 @@
         "outDefense": 0
       },
       "home": {
-        "missingTop6": false,
+        "missingTop6": true,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 3
+        "outForwards": 2,
+        "outDefense": 2
       }
     },
     "401892915": {
@@ -3721,7 +3721,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 3,
         "outDefense": 0
       },
       "home": {
@@ -3751,10 +3751,10 @@
     "401892918": {
       "away": {
         "missingTop6": false,
-        "missingTopD": false,
+        "missingTopD": true,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 1
+        "outDefense": 2
       },
       "home": {
         "missingTop6": true,
@@ -3808,7 +3808,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 3,
         "outDefense": 0
       }
     },
@@ -3853,11 +3853,11 @@
         "outDefense": 0
       },
       "home": {
-        "missingTop6": false,
+        "missingTop6": true,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 3
+        "outForwards": 2,
+        "outDefense": 2
       }
     },
     "401892925": {
@@ -3870,10 +3870,10 @@
       },
       "home": {
         "missingTop6": false,
-        "missingTopD": false,
+        "missingTopD": true,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 1
+        "outDefense": 2
       }
     }
   },
