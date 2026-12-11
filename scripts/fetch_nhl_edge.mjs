@@ -27,31 +27,38 @@ const STARTER_DB = {
   CGY: 'D. Cooley', ANA: 'L. Dostal', SEA: 'N. Kokko', UTA: 'K. Vejmelka',
 };
 
-const normTeam = (abbr) => {
+function normTeam(abbr) {
   const up = String(abbr || '').toUpperCase().trim();
   return TEAM_MAP[up] || up;
-};
+}
 
-const lastNameOf = (fullName) => {
+function lastNameOf(fullName) {
   const parts = String(fullName || '').trim().split(/\s+/);
   return (parts[parts.length - 1] || '').toLowerCase().replace(/[^a-z]/g, '');
-};
+}
 
-const sameGoalieName = (a, b) => {
+function sameGoalieName(a, b) {
   const la = lastNameOf(a);
   const lb = lastNameOf(b);
   return Boolean(la && lb && la === lb);
-};
+}
 
-const toPhtDateStr = (isoDate) => new Date(new Date(isoDate).getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
-const toEtDateStr = (isoDate) => new Date(isoDate).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-const formatPhtTime = (isoDate) =>
-  new Date(isoDate).toLocaleTimeString('en-US', {
+function toPhtDateStr(isoDate) {
+  return new Date(new Date(isoDate).getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+function toEtDateStr(isoDate) {
+  return new Date(isoDate).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+}
+
+function formatPhtTime(isoDate) {
+  return new Date(isoDate).toLocaleTimeString('en-US', {
     hour: '2-digit',
     minute: '2-digit',
     hour12: true,
     timeZone: 'Asia/Manila',
   });
+}
 
 function getUsEasternSingleDates() {
   const now = Date.now();
@@ -64,7 +71,7 @@ function getUsEasternSingleDates() {
 
 async function fetchJson(url, timeoutMs = 10000) {
   const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(timeoutMs) });
-  if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
+  if (!res.ok) throw new Error('HTTP ' + res.status + ' from ' + url);
   return res.json();
 }
 
@@ -251,11 +258,11 @@ async function fetchFromOfficialNhlApi() {
         state,
         statusText: state === 'post' ? 'Final' : state === 'in' ? 'Live' : formatPhtTime(g.startTimeUTC),
         awayAbbr,
-        awayName: `${awayPlace} ${awayCommon}`.trim(),
+        awayName: (awayPlace + ' ' + awayCommon).trim(),
         awayScore: g.awayTeam?.score ?? '',
         awayRecord: '',
         homeAbbr,
-        homeName: `${homePlace} ${homeCommon}`.trim(),
+        homeName: (homePlace + ' ' + homeCommon).trim(),
         homeScore: g.homeTeam?.score ?? '',
         homeRecord: '',
         oddsDetails: '',
@@ -269,7 +276,7 @@ async function fetchFromOfficialNhlApi() {
   const detectedGoalies = {};
   const boxResults = await Promise.allSettled(
     games.slice(0, 16).map((g) =>
-      fetchJson(`https://api-web.nhle.com/v1/gamecenter/${encodeURIComponent(g.id)}/boxscore`, 8000).then((data) => ({
+      fetchJson('https://api-web.nhle.com/v1/gamecenter/' + encodeURIComponent(g.id) + '/boxscore', 8000).then((data) => ({
         game: g,
         data,
       }))
@@ -284,7 +291,7 @@ async function fetchFromOfficialNhlApi() {
     const awayStarter = awayGoalies.find((x) => x?.starter === true);
     const homeStarter = homeGoalies.find((x) => x?.starter === true);
     if (awayStarter?.name?.default) {
-      detectedGoalies[`${game.id}_${game.awayAbbr}`] = {
+      detectedGoalies[game.id + '_' + game.awayAbbr] = {
         name: awayStarter.name.default,
         sv: null,
         confirmed: true,
@@ -292,7 +299,7 @@ async function fetchFromOfficialNhlApi() {
       };
     }
     if (homeStarter?.name?.default) {
-      detectedGoalies[`${game.id}_${game.homeAbbr}`] = {
+      detectedGoalies[game.id + '_' + game.homeAbbr] = {
         name: homeStarter.name.default,
         sv: null,
         confirmed: true,
@@ -309,7 +316,9 @@ async function fetchLiveOddsMap(games) {
   if (!key) return {};
   try {
     const data = await fetchJson(
-      `https://api.the-odds-api.com/v4/sports/icehockey_nhl/odds/?apiKey=${encodeURIComponent(key)}&regions=eu&markets=h2h,totals&oddsFormat=decimal`,
+      'https://api.the-odds-api.com/v4/sports/icehockey_nhl/odds/?apiKey=' +
+        encodeURIComponent(key) +
+        '&regions=eu&markets=h2h,totals&oddsFormat=decimal',
       10000
     );
     if (!Array.isArray(data)) return {};
@@ -330,7 +339,7 @@ async function fetchLiveOddsMap(games) {
       const fairH = pH / (pH + pA);
       const fairA = pA / (pH + pA);
       const estDraw = 0.22;
-      map[`${g.awayAbbr}_${g.homeAbbr}`] = {
+      map[g.awayAbbr + '_' + g.homeAbbr] = {
         dc1x: Number(Math.max(1.08, 1 / ((fairH * (1 - estDraw) + estDraw) * 1.045)).toFixed(2)),
         dcx2: Number(Math.max(1.10, 1 / ((fairA * (1 - estDraw) + estDraw) * 1.045)).toFixed(2)),
         w1: Number(Math.max(1.35, 1 / (fairH * (1 - estDraw) * 1.045)).toFixed(2)),
@@ -339,7 +348,7 @@ async function fetchLiveOddsMap(games) {
     }
     return map;
   } catch (err) {
-    console.warn(`[NHL-Edge] Odds API skipped: ${err.message}`);
+    console.warn('[NHL-Edge] Odds API skipped:', err.message);
     return {};
   }
 }
@@ -348,7 +357,7 @@ async function main() {
   const dates = getUsEasternSingleDates();
   const [sbSettled, stData] = await Promise.all([
     Promise.allSettled(
-      dates.map((d) => fetchJson(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=${d}`, 10000))
+      dates.map((d) => fetchJson('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=' + d, 10000))
     ),
     fetchJson('https://site.web.api.espn.com/apis/v2/sports/hockey/nhl/standings?level=3', 10000)
       .catch(() => fetchJson('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/standings', 10000))
@@ -417,10 +426,76 @@ async function main() {
 
       const awayProb = parseEspnProbableGoalie(away);
       const homeProb = parseEspnProbableGoalie(home);
-      if (awayProb) detectedGoalies[`${gameObj.id}_${awayAbbr}`] = awayProb;
-      if (homeProb) detectedGoalies[`${gameObj.id}_${homeAbbr}`] = homeProb;
+      if (awayProb) detectedGoalies[gameObj.id + '_' + awayAbbr] = awayProb;
+      if (homeProb) detectedGoalies[gameObj.id + '_' + homeAbbr] = homeProb;
 
       return gameObj;
     });
 
-  
+  if (games.length === 0) {
+    console.warn('[NHL-Edge] ESPN returned 0 events; falling back to api-web.nhle.com...');
+    usedEspn = false;
+    const nhlFallback = await fetchFromOfficialNhlApi();
+    games = nhlFallback.games;
+    teamStats = { ...teamStats, ...nhlFallback.teamStats };
+    detectedGoalies = { ...detectedGoalies, ...nhlFallback.detectedGoalies };
+  }
+
+  if (games.length === 0) {
+    throw new Error('Both ESPN and official NHL API returned 0 games');
+  }
+
+  const todayPht = toPhtDateStr(new Date().toISOString());
+  const activeGames = games.filter((g) => g.phtDate >= todayPht);
+  const autoInjuries = {};
+
+  if (usedEspn) {
+    const summaryResults = await Promise.allSettled(
+      activeGames.map((g) =>
+        fetchJson('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=' + encodeURIComponent(g.id), 9000).then(
+          (data) => ({ game: g, data })
+        )
+      )
+    );
+
+    for (const res of summaryResults) {
+      if (res.status !== 'fulfilled') continue;
+      const { game, data } = res.value;
+      const starters = parseSummaryStarters(data);
+      if (starters[game.awayAbbr]) detectedGoalies[game.id + '_' + game.awayAbbr] = starters[game.awayAbbr];
+      if (starters[game.homeAbbr]) detectedGoalies[game.id + '_' + game.homeAbbr] = starters[game.homeAbbr];
+      autoInjuries[game.id] = parseSummaryInjuries(data, game);
+    }
+  }
+
+  const liveOddsMap = await fetchLiveOddsMap(games);
+  const verifiedCount = Object.values(detectedGoalies).filter((g) => g.confirmed).length;
+
+  await mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
+  await writeFile(
+    OUTPUT_PATH,
+    JSON.stringify(
+      {
+        updatedAt: new Date().toISOString(),
+        feedSource: usedEspn ? 'ESPN' : 'NHL-API',
+        gameCount: games.length,
+        verifiedStarterCount: verifiedCount,
+        games,
+        teamStats,
+        detectedGoalies,
+        autoInjuries,
+        liveOddsMap,
+      },
+      null,
+      2
+    ) + '\n',
+    'utf8'
+  );
+
+  console.log('[NHL-Edge] Synced ' + games.length + ' games via ' + (usedEspn ? 'ESPN' : 'NHL-API') + ' (' + verifiedCount + ' verified starters)');
+}
+
+main().catch((err) => {
+  console.error('[NHL-Edge] Fatal sync error:', err);
+  process.exit(1);
+});
