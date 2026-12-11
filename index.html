@@ -878,6 +878,13 @@
   </style>
 </head>
 <body>
+  <div id="diag" style="display:none;padding:12px;background:#7f1d1d;color:#fff;font:13px monospace;word-break:break-word"></div>
+  <noscript><div style="padding:12px;background:#7f1d1d;color:#fff">JavaScript is blocked. Allow scripts for this site.</div></noscript>
+  <script>
+    function showDiag(m) { var d = document.getElementById("diag"); d.style.display = "block"; d.textContent += m + " "; }
+    window.addEventListener("error", function (e) { if (e.message) showDiag("Error: " + e.message + " (line " + e.lineno + ")"); });
+    window.addEventListener("load", function () { if (typeof syncLiveNhl !== "function") showDiag("App code did not load. File may be incomplete."); });
+  </script>
 
   <div id="toast">Copied</div>
 
@@ -2389,24 +2396,4 @@
       }
       state.goalieOverrides[`${gameId}_${teamAbbr}`] = {
         name,
-        sv: Number(val.toFixed(3)),
-        confirmed: true,
-        source: "MANUAL-VERIFIED",
-        scratchedFrom: "",
-        isDebut,
-        manual: true
-      };
-      localStorage.setItem("nhl_edge_goalies_v41", JSON.stringify(state.goalieOverrides));
-      closeModal("goalieModal");
-      renderAll();
-      if (val < 0.900) {
-        showToast(`Saved (${val.toFixed(3)}) · Rule 3 blocks MANUAL < .900 on Core`);
-      } else {
-        showToast(`${teamAbbr} starter verified & confirmed`);
-      }
-    }
-
-    function resetSingleGoalie() {
-      if (!state.editingTarget) return;
-      const { gameId, teamAbbr, phtDate } = state.editingTarget;
-      delete state.goalieOverrides[`${gameId}_${teamAbbr}
+        sv: Num
