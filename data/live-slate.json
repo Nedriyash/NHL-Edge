@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T08:17:42.953Z",
+  "updatedAt": "2026-12-11T09:16:09.335Z",
   "feedSource": "ESPN",
   "gameCount": 103,
   "verifiedStarterCount": 165,
@@ -1579,7 +1579,7 @@
       "homeScore": "0",
       "homeRecord": "10-17-3",
       "oddsDetails": "DET -118",
-      "overUnder": 6.5
+      "overUnder": 5.5
     },
     {
       "id": "401892906",
@@ -1597,7 +1597,7 @@
       "homeName": "Philadelphia Flyers",
       "homeScore": "0",
       "homeRecord": "10-17-6",
-      "oddsDetails": "PHI -185",
+      "oddsDetails": "PHI -192",
       "overUnder": 5.5
     },
     {
@@ -1635,7 +1635,7 @@
       "homeName": "San Jose Sharks",
       "homeScore": "0",
       "homeRecord": "14-18-3",
-      "oddsDetails": "LA -130",
+      "oddsDetails": "LA -135",
       "overUnder": 6.5
     },
     {
@@ -3374,10 +3374,10 @@
       },
       "home": {
         "missingTop6": true,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 2
+        "outDefense": 1
       }
     },
     "401892895": {
@@ -3434,13 +3434,13 @@
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 1
+        "outDefense": 0
       },
       "home": {
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 0
       }
     },
@@ -3454,10 +3454,10 @@
       },
       "home": {
         "missingTop6": true,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 2
+        "outDefense": 1
       }
     },
     "401892900": {
@@ -3485,20 +3485,20 @@
         "outDefense": 2
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 1
       }
     },
     "401892902": {
       "away": {
         "missingTop6": false,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 2
+        "outDefense": 1
       },
       "home": {
         "missingTop6": false,
@@ -3536,7 +3536,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 0
       }
     },
@@ -3568,17 +3568,17 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       }
     },
     "401892907": {
       "away": {
         "missingTop6": true,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 2
+        "outDefense": 1
       },
       "home": {
         "missingTop6": false,
@@ -3642,7 +3642,7 @@
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 1
+        "outDefense": 0
       },
       "home": {
         "missingTop6": true,
@@ -3654,10 +3654,10 @@
     },
     "401892912": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 1
       },
       "home": {
@@ -3678,10 +3678,10 @@
       },
       "home": {
         "missingTop6": true,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 2
+        "outDefense": 1
       }
     },
     "401892914": {
@@ -3693,11 +3693,11 @@
         "outDefense": 0
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 2
+        "outForwards": 1,
+        "outDefense": 3
       }
     },
     "401892915": {
@@ -3721,7 +3721,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 0
       },
       "home": {
@@ -3751,10 +3751,10 @@
     "401892918": {
       "away": {
         "missingTop6": false,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 2
+        "outDefense": 1
       },
       "home": {
         "missingTop6": true,
@@ -3808,7 +3808,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 0
       }
     },
@@ -3853,11 +3853,11 @@
         "outDefense": 0
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 2
+        "outForwards": 1,
+        "outDefense": 3
       }
     },
     "401892925": {
@@ -3870,10 +3870,10 @@
       },
       "home": {
         "missingTop6": false,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 2
+        "outDefense": 1
       }
     }
   },
