@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#07090e" />
-  <title>NHL Edge v4.1 · Framework v3.6</title>
+  <title>NHL Edge v4.2 · Framework v3.6</title>
   <style>
     :root {
       --bg: #07090e;
@@ -833,4 +833,19 @@
       font-size: 11px;
       min-height: 32px;
       padding: 0 9px;
-     
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .preset-chip:active { color: var(--text); border-color: var(--accent); }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .chk-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--
