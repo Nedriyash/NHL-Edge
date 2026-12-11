@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#07090e" />
-  <title>NHL Edge v4.2 · Framework v3.6</title>
+  <title>NHL Edge v4.3 · Framework v3.7</title>
   <style>
     :root {
       --bg: #07090e;
@@ -992,7 +992,7 @@
       <div class="brand">
         <span class="live-dot" id="liveDot"></span>
         <span class="brand-name">NHL EDGE</span>
-        <span class="brand-ver">v4.2 · Rules v3.6</span>
+        <span class="brand-ver">v4.3 · Rules v3.7</span>
       </div>
       <div class="top-right">
         <button class="chip-4w" id="top4wBadge" onclick="switchTab('bankroll')">4W 1/4</button>
@@ -1028,7 +1028,7 @@
         </div>
 
         <div class="verified-strip">
-          <span><strong>VERIFIED GATE:</strong> Only official ESPN/NHL/Warmup/Beat confirmations auto-lock</span>
+          <span><strong>VERIFIED GATE:</strong> No Home 3+ Skid · No Top-Line Debutant · No MANUAL &lt;.900</span>
           <span id="verifiedCountTag">0 VER</span>
         </div>
       </div>
@@ -1042,7 +1042,7 @@
           <span class="t-label green" id="t1TitleLabel">Ticket 1 · Core (Low-Variance)</span>
           <span class="t-metric" id="t1Status">STANDBY · ₱500</span>
         </div>
-        <div class="t-sub">Min 2 legs · No max · Verified .900+ starters · Never W1/W2 · No-Forced-Core active</div>
+        <div class="t-sub">2–3 legs max · Verified .900+ starters · No Home 3+ Skid · Never W1/W2</div>
         <div class="t-ev-strip" id="t1EvStrip" style="display:none;"></div>
         <div id="t1Body"></div>
         <div class="t-foot" id="t1Foot" style="display:none;">
@@ -1060,7 +1060,7 @@
           <span class="t-label violet" id="t2TitleLabel">Ticket 2 · Separate Lottery</span>
           <span class="t-metric" id="t2Odds">STANDBY · ₱125</span>
         </div>
-        <div class="t-sub">Min 3 legs · No max · W1/W2, Handicap +1.5, BTTS 2+ &amp; Escalators · 0.25u</div>
+        <div class="t-sub">3–5 legs max · 1X2 (3UP), Handicap +1.5, BTTS 2+ &amp; Escalators · 0.25u</div>
         <div class="t-ev-strip" id="t2EvStrip" style="display:none;"></div>
         <div id="t2Body"></div>
         <div class="t-foot" id="t2Foot" style="display:none;">
@@ -1148,34 +1148,30 @@
       </div>
     </section>
 
-    <!-- TAB 4: RULES (10-Point Low-Variance NHL Betting Framework v3.6) -->
+    <!-- TAB 4: RULES (10-Point Low-Variance NHL Betting Framework v3.7) -->
     <section id="tab-rules" style="display:none;">
       <div class="section-block">
         <div class="t-head">
-          <h2 class="sec-h">10-Point Low-Variance NHL Framework (v3.6)</h2>
+          <h2 class="sec-h">10-Point Low-Variance NHL Framework (v3.7)</h2>
           <button class="text-btn" onclick="openModal('pinModal')">Change PIN</button>
         </div>
-        <p class="sec-p">Post-Dec 10 Edition · Strict Verified-Source Automated Ingestion · Bivariate Poisson Engine.</p>
-      </div>
-
-      <div class="section-block">
-        <h3 class="sec-h">Verified Automated Ingestion Policy</h3>
-        <ul class="rule-list">
-          <li><strong>Verified Sources Only:</strong> Automated updates only mark a player/starter <strong>CONFIRMED</strong> when sourced from official NHL/ESPN confirmation status, official warmup rosters (<code>starter: true</code>), puck-drop boxscores, or beat-writer verified Scout JSON. Unverified probables stay <code>UNVERIFIED</code> and never unlock Core legs.</li>
-        </ul>
+        <p class="sec-p">Post-Dec 11 Edition · Home-Ice Skid Veto, Top-Line Debutant Gate &amp; 2–3 / 3–5 Leg Caps.</p>
       </div>
 
       <div class="section-block">
         <h3 class="sec-h">Core Filter (Must Pass Before Any Core Analysis)</h3>
         <ul class="rule-list">
-          <li><strong>Strict Same-Lineup Rule:</strong> Only compare results from games played with the exact same core lineup. If key stars, top-6 forwards, top-4 defensemen, or starting goalies changed drastically, void that game/H2H and exclude it from Core comparisons.</li>
-          <li><strong>No-Forced-Core Rule:</strong> If a slate has zero healthy, rested contenders with a confirmed <code>.900+</code> starting goalie, skip the Core Ticket for the day rather than forcing standalone Team Totals on tired teams.</li>
+          <li><strong>Strict Same-Lineup Rule:</strong> Only compare results from games played with the exact same core lineup. If key stars, top-6 forwards, top-4 defensemen, or starting goalies changed drastically (or if an opponent simultaneously activates <code>2+</code> core starters off IR, like Utah on Dec 11), void prior blowout trends.</li>
+          <li><strong>No-Forced-Core Rule:</strong> If a slate has zero healthy, rested contenders with a confirmed <code>.900+</code> starting goalie and intact top-6 scoring, skip the Core Ticket for the day rather than forcing a thin Core leg.</li>
         </ul>
       </div>
 
       <div class="section-block">
-        <h3 class="sec-h">1. Last 10 Games &amp; Offensive Momentum Window</h3>
-        <p class="sec-p">Evaluate each team's last 10 games plus its active 4–5 game identical-lineup momentum stretch, filtering out any games prior to major injuries, trades, or goalie switches.</p>
+        <h3 class="sec-h">1. Last 10 Games, Home/Road Skid Veto &amp; Momentum Window (v3.7)</h3>
+        <ul class="rule-list">
+          <li>Evaluate each team's last 10 games plus its active 4–5 game identical-lineup momentum stretch.</li>
+          <li><strong>Home-Ice Skid Veto (Dec 11 Learning):</strong> Never use a home favorite on a Core Ticket (<code>1X</code> or <code>1X + Over 2.5</code>) if that team has lost <strong>3 or more consecutive home games</strong> (<code>0-3-0</code> or <code>0-4-1</code>, like Tampa Bay and NY Islanders on Dec 11), regardless of goalie save percentage or opponent fatigue.</li>
+        </ul>
       </div>
 
       <div class="section-block">
@@ -1184,24 +1180,25 @@
       </div>
 
       <div class="section-block">
-        <h3 class="sec-h">3. Key Player, Confirmed Starter &amp; NHL-Debut Veto</h3>
+        <h3 class="sec-h">3. Key Player, Confirmed Starter &amp; NHL-Debut Veto (v3.7)</h3>
         <ul class="rule-list">
           <li>Track confirmed starting goalies and top-line/star availability before locking Core tickets.</li>
-          <li><strong>Backup &amp; NHL-Debut Veto on 1X/2X:</strong> Never attach <code>1X</code> or <code>2X</code>—and never trust a favorite's Team Total Over 2.5—when a contender rests its <code>.905+</code> starter for a sub-<code>.900</code> backup (e.g., DeSmith .875, Allen .876, Annunen .871, Dobeš .859) OR starts an NHL debutant / AHL emergency call-up (e.g., Ilya Nabokov). Wait for morning-skate starter upgrades before locking.</li>
+          <li><strong>Backup &amp; NHL-Debut Veto on Core:</strong> Never attach <code>1X</code> or <code>2X</code>—and never trust a favorite's Team Total Over 2.5—when a contender rests its <code>.905+</code> starter for a sub-<code>.900</code> backup (DeSmith, Allen, Annunen, Schmid), starts an NHL debutant in net, or elevates an NHL/AHL debutant onto its top scoring line to cover missing top-6 wingers (e.g., NYI missing Palmieri &amp; Duclair with debutant Quinn Finley on Line 1 on Dec 11).</li>
+          <li><strong>No MANUAL Dashboard Overrides on Core:</strong> Never override an unconfirmed goalie (<code>MANUAL</code> tag) with career vs. opponent numbers when current season SV% sits below <code>.900</code> (e.g., Vasilevskiy <code>.899</code> on Dec 11).</li>
         </ul>
       </div>
 
       <div class="section-block">
-        <h3 class="sec-h">4. Environment, Fatigue, Mutual B2B &amp; Road-Trip Finale</h3>
+        <h3 class="sec-h">4. Environment, Fatigue, Mutual B2B &amp; Road-Trip Finale Rule</h3>
         <ul class="rule-list">
-          <li><strong>Compounded Road Fatigue:</strong> When a struggling road team plays on 0–1 days' rest immediately after surrendering 5+ goals in a blowout loss, prioritize <code>1X + Team 1 Total Over (2.5)</code>—or escalate to <code>1X + Team 1 Total Over (3.5)</code> if the home offense meets Rule 7.</li>
+          <li><strong>Compounded Road Fatigue:</strong> When a struggling road team plays on 0–1 days' rest immediately after surrendering 5+ goals in a blowout loss, prioritize <code>1X + Team 1 Total Over (2.5)</code>—or escalate to <code>Over 3.5</code> if the home offense meets Rule 7—provided the home team passes the Rule 1 Home-Ice Skid Veto and Rule 7 Top-6 Health Check.</li>
           <li><strong>Mutual Back-to-Back Veto:</strong> Never play a Team Total Over 2.5 / 3.5 or Full-Game Over on Core when both teams are on a back-to-back (0 days' rest).</li>
           <li><strong>Road-Trip Finale Guardrail:</strong> Never back a road team's Team Total Over 2.5 / 3.5 on the 3rd or 4th straight road game of a multi-city road trip.</li>
         </ul>
       </div>
 
       <div class="section-block">
-        <h3 class="sec-h">5. Scoring, Save % &amp; Elite Goalie Suppression</h3>
+        <h3 class="sec-h">5. Scoring, Save Percentage &amp; Elite Goalie Suppression</h3>
         <ul class="rule-list">
           <li><strong>.915+ Goalie Suppression:</strong> When a road contender—or a contender missing a #1 center/top-line scorer—faces a <code>.915+ SV%</code> starter, drop Team Total Over 2.5 and use Double Chance (<code>1X</code> or <code>2X Straight</code>) on Core (and never play <code>W2</code> on Lottery).</li>
           <li><strong>Home Juggernaut Override:</strong> When an intact, rested home powerhouse averaging <code>4.0+ GF/G</code> over its last 4–5 games faces a <code>.915+</code> goalie on a bottom-10 defensive team, keep <code>1X + Team 1 Total Over (2.5 / 3.5)</code> active.</li>
@@ -1211,17 +1208,17 @@
       <div class="section-block">
         <h3 class="sec-h">6. Chaos Games Veto &amp; Dual-Core Depletion Trigger</h3>
         <ul class="rule-list">
-          <li><strong>Skip Chaos Games:</strong> Skip completely on Core if both teams are missing #1 scorers or starting sub-<code>.890</code> goalies.</li>
+          <li><strong>Skip Chaos Games:</strong> Skip the game completely on Core tickets if both teams are missing #1 scorers (e.g., Boston missing Pastrnak vs. Tampa Bay missing Kucherov/Hagel on Dec 11) or starting sub-<code>.890</code> goalies.</li>
           <li><strong>Dual-Core Depletion Blowout Trigger:</strong> Whenever a healthy, rested contender with a confirmed <code>.905+</code> starter faces an opponent missing <strong>both</strong> its #1 starting goalie AND its #1 top-pair defenseman, elevate to Tier-1 Core Priority (<code>1X/2X + Team Total Over 2.5 / 3.5</code>).</li>
         </ul>
       </div>
 
       <div class="section-block">
-        <h3 class="sec-h">7. Two-Way Scoring, BTTS 2+ &amp; Juggernaut Escalator</h3>
+        <h3 class="sec-h">7. Two-Way Scoring, BTTS 2+ &amp; Juggernaut Escalator (v3.7)</h3>
         <ul class="rule-list">
-          <li><strong>Full-Game Overs (Over 4.5 / 5.5):</strong> Only play when both teams have intact scoring punch and rest, or a rested favorite can carry the total against a depleted defense/backup.</li>
-          <li><strong>BTTS 2+ (Lottery Only):</strong> Never on Core. On Lottery, only when both teams have healthy top-6 scorers, neither faces a <code>.905+</code> starter, and at least one goalie is below <code>.895 SV%</code>.</li>
-          <li><strong>Contender Team Total Floor (Over 2.5):</strong> Standard Core scoring play (<code>1X/2X + Team Total Over 2.5</code>) when a healthy, rested contender projects for <code>3.25+</code> goals; otherwise fall back to <code>1X/2X Straight</code>.</li>
+          <li><strong>Full-Game Overs (Over 4.5 / Over 5.5):</strong> Only play when both teams have intact scoring punch and rest, or a rested favorite can carry the total against a depleted defense/backup goalie.</li>
+          <li><strong>BTTS 2+ (Lottery Only):</strong> Never on Core. On Lottery, only when both teams have healthy top-six scorers, neither faces a <code>.905+</code> starter, and at least one goalie sits below <code>.895 SV%</code> (e.g., WSH @ SEA 6–3 on Dec 11).</li>
+          <li><strong>Contender Team Total Floor (Over 2.5 — Top-6 Health Gate):</strong> Never attach <code>Over 2.5</code> to <code>1X / 2X</code> if the favorite is missing 2 or more top-6 forwards (e.g., NYI missing Palmieri &amp; Duclair scored 2 goals on 41 shots on Dec 11)—when a contender has a <code>.910+</code> goalie but missing top-6 wingers, downgrade to <code>Double Chance: 1X</code> (or <code>2X</code>) Straight.</li>
           <li><strong>Momentum Escalator (Over 3.5):</strong> Upgrade to <code>Over 3.5</code> ONLY when: (A) Rested contender averages <code>4.0+ GF/G</code> over last 4–5 identical-lineup games; (B) Top-6 &amp; PP1 100% intact; (C) Opponent is not a top-5 defense with a <code>.915+</code> starter; (D) Opponent is bottom-10 GA/G (<code>3.20+</code>), missing a top-pair D, or on 0 days' rest.</li>
         </ul>
       </div>
@@ -1229,23 +1226,23 @@
       <div class="section-block">
         <h3 class="sec-h">8. No "Missing Stars = Automatic Under" &amp; Goalie Floor</h3>
         <ul class="rule-list">
-          <li>Never assume missing top scorers guarantees an Under—missing top-line forwards or defensemen often breaks defensive structure into sloppy 6–3 games.</li>
-          <li><strong>Hard Goalie Floor:</strong> Never bet any Under (<code>6.5 / 7.5</code>) when either starter is below <code>.905 SV%</code>, unconfirmed, a backup/debutant, or when a team is missing its #1 top-pair defenseman.</li>
+          <li>Never assume missing top scorers guarantees an Under—missing top-line forwards or defensemen often breaks defensive structure into sloppy 6–3 or 7–4 games.</li>
+          <li><strong>Hard Goalie Floor:</strong> Never bet any Under (<code>Under 6.5 / 7.5</code>) when either starter is below <code>.900 SV%</code> (or unconfirmed), when a backup/debutant goalie is named, or when a team is missing its #1 top-pair defenseman. Only bet an Under when both teams have confirmed <code>.905+</code> starters and intact defensive pairings.</li>
         </ul>
       </div>
 
       <div class="section-block">
-        <h3 class="sec-h">9. Two-Ticket Architecture &amp; Zero-Overlap Firewall</h3>
+        <h3 class="sec-h">9. Two-Ticket Architecture &amp; Zero-Overlap Firewall (v3.7)</h3>
         <ul class="rule-list">
-          <li><strong>Ticket 1 — Core (2 Legs min, no max):</strong> Never use <code>W1 / W2</code>. Approved menu: <code>1X/2X + Team Total Over 2.5/3.5</code>, <code>1X/2X + Over 4.5 / Under 6.5</code> (both <code>.905+</code> &amp; intact D), or <code>1X/2X Straight</code>.</li>
-          <li><strong>Ticket 2 — Separate Lottery (3 Legs min, no max, 0.25u):</strong> Approved menu: <code>1X2: W1/W2</code> (dominant home favorites or <code>4.0+ GF/G</code> streak), <code>Handicap: +1.5</code> (road favorites pre-confirmation or live underdogs with edge), <code>BTTS (2+) - Yes</code>, and <code>W1/W2 + Team Total Over 2.5/3.5</code>.</li>
-          <li><strong>Zero-Overlap Firewall &amp; Disqualified Exotics:</strong> 100% separate from Core. Never touch Period Scoring, Correct Score, Brace, Hat-Trick, Win To Nil, Exact Goals, or Come From Behind.</li>
+          <li><strong>Ticket 1 — Core (2 Legs, Max 3 — Confirmed Lineups, No Home Skids &amp; .900+ Starters Only):</strong> Never use <code>W1 / W2</code>. Menu: <code>1X/2X + Team Total Over 2.5/3.5</code> (intact top-6, zero 3+ game home losing streak, confirmed <code>.900+</code> starter), <code>1X/2X + Over 4.5 / Under 6.5</code> (both <code>.905+</code> &amp; intact D), or <code>1X/2X Straight</code> (default fallback when <code>.910+</code> starter is confirmed on a team missing 2+ top-6 wingers).</li>
+          <li><strong>Ticket 2 — Separate Lottery (3–5 Legs Max, 0.25u — Zero Core Overlap):</strong> Prioritize <code>1X2 (3UP): W1 / W2</code>, <code>Handicap: +1.5</code> (road favorites with unconfirmed/rusty goalies or live underdogs with edge), <code>Each Team To Score (2) Or More - Yes</code>, and <code>W1/W2 + Team Total Over 2.5/3.5</code>. Never exceed 5 legs and never repeat Core games.</li>
+          <li><strong>Disqualified Exotic Markets:</strong> Never touch To Score In Each Period, Correct Score, Brace, Hat-Trick, Win To Nil, Exact Number Of Goals, or Come From Behind.</li>
         </ul>
       </div>
 
       <div class="section-block">
-        <h3 class="sec-h">10. No Odds-Chasing ("Analysis Over Payout" Rule)</h3>
-        <p class="sec-p">Never flip a high-scoring read into an Under 6.5/7.5—or force contradictory totals—just for higher sportsbook odds. Always verify final morning-skate goalie confirmations before locking Core.</p>
+        <h3 class="sec-h">10. No Odds-Chasing on Totals ("Analysis Over Payout" Rule)</h3>
+        <p class="sec-p">Never flip a high-scoring read into an Under 6.5/7.5—or force contradictory totals—just for higher sportsbook odds. Always verify final morning-skate goalie confirmations and active injury activations before locking 1X/2X combos.</p>
       </div>
     </section>
   </div>
@@ -1300,10 +1297,10 @@
     </div>
   </div>
 
-  <!-- MATCHUP LINEUP & FATIGUE CONTEXT MODAL (Rules 1-8) -->
+  <!-- MATCHUP LINEUP & FATIGUE CONTEXT MODAL (Rules 1-8 · v3.7) -->
   <div class="modal-bg" id="contextModal">
     <div class="modal-card">
-      <h3 id="ctxModalTitle">Matchup Lineup &amp; Fatigue Flags</h3>
+      <h3 id="ctxModalTitle">Matchup Lineup &amp; Fatigue Flags (v3.7)</h3>
       <p id="ctxModalSub">Auto-detected from schedule &amp; injury reports; toggle overrides below.</p>
 
       <div class="field-lbl" id="ctxAwayHeader" style="margin-top:8px;">AWAY TEAM</div>
@@ -1315,6 +1312,8 @@
         <label class="chk-box"><input type="checkbox" id="ctxAwayBlowout" /><span>0-1d Rest + Gave Up 5+</span></label>
         <label class="chk-box"><input type="checkbox" id="ctxAwayMissD" /><span>Missing #1 Top-Pair D</span></label>
         <label class="chk-box"><input type="checkbox" id="ctxAwayMissG1" /><span>Missing #1 Starter (IR)</span></label>
+        <label class="chk-box"><input type="checkbox" id="ctxAwayDebutL1" /><span>Top-Line Debutant (R3 Veto)</span></label>
+        <label class="chk-box"><input type="checkbox" id="ctxAwayIrAct" /><span>2+ Core Activated Off IR</span></label>
         <label class="chk-box"><input type="checkbox" id="ctxAwayVoid" /><span>Lineup Changed (Void H2H)</span></label>
       </div>
 
@@ -1322,9 +1321,12 @@
       <div class="toggle-grid">
         <label class="chk-box"><input type="checkbox" id="ctxHomeTop6" /><span>Top-6 &amp; PP1 Intact</span></label>
         <label class="chk-box"><input type="checkbox" id="ctxHomeHot" /><span>4.0+ GF/G (L4-5 Same)</span></label>
+        <label class="chk-box"><input type="checkbox" id="ctxHomeSkid" /><span>3+ Home Skid (R1 Veto)</span></label>
         <label class="chk-box"><input type="checkbox" id="ctxHomeB2b" /><span>Back-to-Back (0d Rest)</span></label>
         <label class="chk-box"><input type="checkbox" id="ctxHomeMissD" /><span>Missing #1 Top-Pair D</span></label>
         <label class="chk-box"><input type="checkbox" id="ctxHomeMissG1" /><span>Missing #1 Starter (IR)</span></label>
+        <label class="chk-box"><input type="checkbox" id="ctxHomeDebutL1" /><span>Top-Line Debutant (R3 Veto)</span></label>
+        <label class="chk-box"><input type="checkbox" id="ctxHomeIrAct" /><span>2+ Core Activated Off IR</span></label>
         <label class="chk-box"><input type="checkbox" id="ctxHomeVoid" /><span>Lineup Changed (Void H2H)</span></label>
       </div>
 
@@ -1359,7 +1361,7 @@
     <div class="modal-card">
       <h3>Verified Morning-Skate Scout JSON</h3>
       <p>Only entries with <code>"confirmed": true</code> and a verified source will unlock Core legs.</p>
-      <textarea id="scoutJsonInput" rows="5" placeholder='{"goalies":{"MTL":{"name":"J. Fowler","sv":0.910,"confirmed":true,"source":"Eric Engels"}}}'></textarea>
+      <textarea id="scoutJsonInput" rows="5" placeholder='{"goalies":{"CAR":{"name":"P. Kochetkov","sv":0.913,"confirmed":true,"source":"Walt Ruff"}}}'></textarea>
       <div class="modal-actions">
         <button class="link-action" onclick="copyScoutPrompt()">Copy AI prompt</button>
         <div style="display:flex;gap:8px;">
@@ -1506,24 +1508,24 @@
       return TEAM_MAP[up] || up;
     }
 
-    // --- VERIFIED DECEMBER 2026 (2026-27 NHL SEASON) BASELINES & GOALIE TANDEMS ---
+    // --- VERIFIED DECEMBER 11, 2026 (2026-27 NHL SEASON) BASELINES & GOALIE TANDEMS ---
     const BASE_TEAM_STATS = {
-      "NJD": { gfg: "4.03", gag: "2.90" }, "COL": { gfg: "4.00", gag: "2.67" },
-      "CAR": { gfg: "4.03", gag: "2.17" }, "ANA": { gfg: "3.81", gag: "3.77" },
-      "WSH": { gfg: "3.71", gag: "3.54" }, "EDM": { gfg: "3.69", gag: "2.84" },
-      "MIN": { gfg: "3.59", gag: "2.34" }, "BOS": { gfg: "3.50", gag: "2.86" },
-      "VGK": { gfg: "3.45", gag: "2.81" }, "STL": { gfg: "3.27", gag: "3.10" },
-      "UTA": { gfg: "3.22", gag: "3.53" }, "SEA": { gfg: "3.21", gag: "3.50" },
-      "TBL": { gfg: "3.21", gag: "2.90" }, "BUF": { gfg: "3.20", gag: "3.33" },
-      "FLA": { gfg: "3.17", gag: "2.87" }, "OTT": { gfg: "3.13", gag: "2.78" },
-      "NSH": { gfg: "3.10", gag: "2.80" }, "WPG": { gfg: "3.06", gag: "3.22" },
-      "TOR": { gfg: "3.03", gag: "3.29" }, "PIT": { gfg: "3.00", gag: "3.57" },
-      "DAL": { gfg: "2.97", gag: "2.55" }, "LAK": { gfg: "2.93", gag: "3.22" },
-      "NYR": { gfg: "2.90", gag: "3.03" }, "NYI": { gfg: "2.87", gag: "2.77" },
-      "MTL": { gfg: "2.71", gag: "2.97" }, "VAN": { gfg: "2.64", gag: "4.42" },
-      "SJS": { gfg: "2.58", gag: "3.82" }, "PHI": { gfg: "2.53", gag: "3.31" },
-      "CHI": { gfg: "2.48", gag: "3.68" }, "CGY": { gfg: "2.45", gag: "3.55" },
-      "DET": { gfg: "2.45", gag: "2.97" }, "CBJ": { gfg: "2.43", gag: "2.96" }
+      "NJD": { gfg: "4.19", gag: "2.84" }, "COL": { gfg: "4.00", gag: "2.77" },
+      "CAR": { gfg: "4.10", gag: "2.13" }, "ANA": { gfg: "3.73", gag: "3.82" },
+      "WSH": { gfg: "3.79", gag: "3.52" }, "EDM": { gfg: "3.76", gag: "2.82" },
+      "MIN": { gfg: "3.53", gag: "2.62" }, "BOS": { gfg: "3.57", gag: "2.93" },
+      "VGK": { gfg: "3.52", gag: "3.00" }, "STL": { gfg: "3.31", gag: "3.09" },
+      "UTA": { gfg: "3.27", gag: "3.52" }, "SEA": { gfg: "3.30", gag: "3.63" },
+      "TBL": { gfg: "3.13", gag: "3.03" }, "BUF": { gfg: "3.13", gag: "3.39" },
+      "FLA": { gfg: "3.25", gag: "2.78" }, "OTT": { gfg: "3.32", gag: "2.71" },
+      "NSH": { gfg: "3.28", gag: "2.97" }, "WPG": { gfg: "3.18", gag: "3.24" },
+      "TOR": { gfg: "2.94", gag: "3.34" }, "PIT": { gfg: "3.03", gag: "3.53" },
+      "DAL": { gfg: "3.03", gag: "2.53" }, "LAK": { gfg: "3.11", gag: "3.21" },
+      "NYR": { gfg: "2.81", gag: "3.13" }, "NYI": { gfg: "2.90", gag: "2.87" },
+      "MTL": { gfg: "2.79", gag: "3.06" }, "VAN": { gfg: "2.62", gag: "4.44" },
+      "SJS": { gfg: "2.74", gag: "3.94" }, "PHI": { gfg: "2.55", gag: "3.36" },
+      "CHI": { gfg: "2.48", gag: "3.79" }, "CGY": { gfg: "2.58", gag: "3.55" },
+      "DET": { gfg: "2.47", gag: "3.17" }, "CBJ": { gfg: "2.69", gag: "3.03" }
     };
 
     const STARTER_DB = {
@@ -1532,7 +1534,7 @@
       "LAK": { name: "D. Kuemper", sv: 0.889, backup: "A. Forsberg", bSv: 0.904 },
       "SJS": { name: "Y. Askarov", sv: 0.887, backup: "A. Nedeljkovic", bSv: 0.873 },
       "FLA": { name: "J. Markstrom", sv: 0.904, backup: "A. Schmid", bSv: 0.888 },
-      "TBL": { name: "A. Vasilevskiy", sv: 0.905, backup: "D. Hildeby", bSv: 0.864 },
+      "TBL": { name: "A. Vasilevskiy", sv: 0.899, backup: "D. Hildeby", bSv: 0.864 },
       "BOS": { name: "J. Swayman", sv: 0.901, backup: "M. DiPietro", bSv: 0.917 },
       "TOR": { name: "A. Stolarz", sv: 0.906, backup: "S. Bobrovsky", bSv: 0.881 },
       "EDM": { name: "D. Levi", sv: 0.902, backup: "T. Jarry", bSv: 0.907 },
@@ -1546,29 +1548,29 @@
       "MIN": { name: "J. Wallstedt", sv: 0.911, backup: "F. Gustavsson", bSv: 0.905 },
       "OTT": { name: "L. Ullmark", sv: 0.932, backup: "S. Ersson", bSv: 0.886 },
       "MTL": { name: "J. Fowler", sv: 0.910, backup: "J. Dobes", bSv: 0.861 },
-      "DET": { name: "D. Tarasov", sv: 0.921, backup: "J. Gibson", bSv: 0.862 },
+      "DET": { name: "D. Tarasov", sv: 0.909, backup: "J. Gibson", bSv: 0.861 },
       "BUF": { name: "U. Luukkonen", sv: 0.884, backup: "A. Lyon", bSv: 0.897 },
       "PIT": { name: "S. Murashov", sv: 0.889, backup: "A. Silovs", bSv: 0.874 },
-      "PHI": { name: "J. Woll", sv: 0.885, backup: "A. Kolosov", bSv: 0.888 },
+      "PHI": { name: "D. Vladar", sv: 0.895, backup: "J. Woll", bSv: 0.885 },
       "WSH": { name: "L. Thompson", sv: 0.892, backup: "C. Lindgren", bSv: 0.849 },
       "CBJ": { name: "C. Talbot", sv: 0.908, backup: "J. Greaves", bSv: 0.893 },
       "CHI": { name: "S. Knight", sv: 0.889, backup: "D. Commesso", bSv: 0.920 },
       "STL": { name: "J. Hofer", sv: 0.922, backup: "J. Binnington", bSv: 0.855 },
       "NSH": { name: "J. Saros", sv: 0.910, backup: "J. Annunen", bSv: 0.871 },
-      "CGY": { name: "D. Cooley", sv: 0.900, backup: "D. Wolf", bSv: 0.873 },
+      "CGY": { name: "D. Wolf", sv: 0.888, backup: "D. Cooley", bSv: 0.900 },
       "ANA": { name: "L. Dostal", sv: 0.847, backup: "V. Husso", bSv: 0.857 },
       "SEA": { name: "N. Kokko", sv: 0.890, backup: "J. Daccord", bSv: 0.876 },
       "UTA": { name: "K. Vejmelka", sv: 0.875, backup: "S. Cossa", bSv: 0.868 }
     };
 
     const DEBUT_OR_EMERGENCY_GOALIES = new Set([
-      "nabokov", "murashov", "commesso", "kokko", "cossa", "tolopilo", "stevenson", "black", "kolosov", "garand"
+      "nabokov", "murashov", "commesso", "kokko", "cossa", "tolopilo", "stevenson", "black", "kolosov"
     ]);
 
     const GOALIE_SV_LOOKUP = {
       "kochetkov": 0.913, "bussi": 0.901, "sorokin": 0.918, "varlamov": 0.895,
       "kuemper": 0.889, "forsberg": 0.904, "askarov": 0.887, "nedeljkovic": 0.873,
-      "markstrom": 0.904, "schmid": 0.888, "vasilevskiy": 0.905, "hildeby": 0.864,
+      "markstrom": 0.904, "schmid": 0.888, "vasilevskiy": 0.899, "hildeby": 0.864,
       "swayman": 0.901, "dipietro": 0.917, "stolarz": 0.906, "bobrovsky": 0.881,
       "levi": 0.902, "jarry": 0.907, "hill": 0.905, "hart": 0.888,
       "wedgewood": 0.901, "nabokov": 0.886, "blackwood": 0.905, "oettinger": 0.908, "desmith": 0.875,
@@ -1576,12 +1578,12 @@
       "garand": 0.901, "korpisalo": 0.894, "shesterkin": 0.912,
       "merilainen": 0.879, "lankinen": 0.826, "demko": 0.905,
       "wallstedt": 0.911, "gustavsson": 0.905, "ullmark": 0.932, "ersson": 0.886,
-      "fowler": 0.910, "dobes": 0.861, "tarasov": 0.921, "gibson": 0.862,
+      "fowler": 0.910, "dobes": 0.861, "tarasov": 0.909, "gibson": 0.861,
       "luukkonen": 0.884, "lyon": 0.897, "ellis": 0.890,
-      "murashov": 0.889, "silovs": 0.874, "woll": 0.885, "kolosov": 0.888,
+      "murashov": 0.889, "silovs": 0.874, "woll": 0.885, "vladar": 0.895, "kolosov": 0.888,
       "thompson": 0.892, "lindgren": 0.849, "talbot": 0.908, "greaves": 0.893,
       "knight": 0.889, "commesso": 0.920, "hofer": 0.922, "binnington": 0.855,
-      "saros": 0.910, "annunen": 0.871, "cooley": 0.900, "wolf": 0.873,
+      "saros": 0.910, "annunen": 0.871, "cooley": 0.900, "wolf": 0.888,
       "dostal": 0.847, "husso": 0.857, "kokko": 0.890, "daccord": 0.876,
       "vejmelka": 0.875, "cossa": 0.868
     };
@@ -1597,6 +1599,7 @@
       slateFilter: "all",
       games: [],
       teamStats: { ...BASE_TEAM_STATS },
+      homeLossStreaks: {},
       goalieOverrides: JSON.parse(localStorage.getItem("nhl_edge_goalies_v41") || "{}"),
       contextOverrides: JSON.parse(localStorage.getItem("nhl_edge_ctx_v41") || "{}"),
       autoInjuries: {},
@@ -1660,8 +1663,24 @@
         confirmed: Boolean(ov?.confirmed),
         source: ov?.source || "",
         scratchedFrom: ov?.scratchedFrom || "",
+        isManual: Boolean(ov?.manual || ov?.source === "MANUAL-VERIFIED"),
         isBackupOrDebut: Boolean(isBackup || isDebut)
       };
+    }
+
+    function computeLocalHomeSkid(abbr, beforeUtc) {
+      if (typeof state.homeLossStreaks[abbr] === "number" && state.homeLossStreaks[abbr] >= 3) {
+        return true;
+      }
+      const homeDone = state.games
+        .filter(x => x.homeAbbr === abbr && x.state === "post" && x.homeScore !== "" && x.awayScore !== "" && new Date(x.utcDate) < new Date(beforeUtc))
+        .sort((a, b) => new Date(b.utcDate) - new Date(a.utcDate));
+      let skid = 0;
+      for (const m of homeDone) {
+        if (Number(m.homeScore) < Number(m.awayScore)) skid++;
+        else break;
+      }
+      return skid >= 3;
     }
 
     function getMatchupContext(g) {
@@ -1694,6 +1713,8 @@
         awayPrior[0].awayAbbr === g.awayAbbr &&
         awayPrior[1].awayAbbr === g.awayAbbr;
 
+      const autoHomeSkid = computeLocalHomeSkid(g.homeAbbr, g.utcDate);
+
       const inj = state.autoInjuries[g.id] || { away: {}, home: {} };
       const ov = state.contextOverrides[g.id] || {};
 
@@ -1709,14 +1730,19 @@
           blowoutFatigue: ov.away?.blowoutFatigue !== undefined ? ov.away.blowoutFatigue : autoAwayBlowout,
           missingTopD: ov.away?.missingTopD !== undefined ? ov.away.missingTopD : Boolean(inj.away.missingTopD),
           missingG1: ov.away?.missingG1 !== undefined ? ov.away.missingG1 : Boolean(inj.away.missingG1),
+          topLineDebutant: Boolean(ov.away?.topLineDebutant),
+          activated2Plus: Boolean(ov.away?.activated2Plus),
           lineupVoid: Boolean(ov.away?.lineupVoid)
         },
         home: {
           top6Intact: ov.home?.top6Intact !== undefined ? ov.home.top6Intact : !inj.home.missingTop6,
           hotOffense: ov.home?.hotOffense !== undefined ? ov.home.hotOffense : parseFloat(hSt.gfg) >= 4.00,
+          homeSkid3Plus: ov.home?.homeSkid3Plus !== undefined ? ov.home.homeSkid3Plus : autoHomeSkid,
           b2b: ov.home?.b2b !== undefined ? ov.home.b2b : autoHomeB2b,
           missingTopD: ov.home?.missingTopD !== undefined ? ov.home.missingTopD : Boolean(inj.home.missingTopD),
           missingG1: ov.home?.missingG1 !== undefined ? ov.home.missingG1 : Boolean(inj.home.missingG1),
+          topLineDebutant: Boolean(ov.home?.topLineDebutant),
+          activated2Plus: Boolean(ov.home?.activated2Plus),
           lineupVoid: Boolean(ov.home?.lineupVoid)
         }
       };
@@ -1745,13 +1771,18 @@
 
       if (ctx.home.hotOffense && ctx.home.top6Intact) lambdaHome += 0.35;
       if (ctx.away.hotOffense && ctx.away.top6Intact) lambdaAway += 0.30;
-      if (!ctx.home.top6Intact) lambdaHome -= 0.32;
-      if (!ctx.away.top6Intact) lambdaAway -= 0.32;
+      if (!ctx.home.top6Intact) lambdaHome -= 0.34;
+      if (!ctx.away.top6Intact) lambdaAway -= 0.34;
+      if (ctx.home.topLineDebutant) lambdaHome -= 0.25;
+      if (ctx.away.topLineDebutant) lambdaAway -= 0.25;
+      if (ctx.home.homeSkid3Plus) lambdaHome -= 0.30;
+      if (ctx.away.activated2Plus) lambdaAway += 0.28;
+      if (ctx.home.activated2Plus) lambdaHome += 0.28;
       if (ctx.away.missingTopD) lambdaHome += 0.30;
       if (ctx.home.missingTopD) lambdaAway += 0.30;
       if (ctx.away.b2b) { lambdaAway -= 0.22; lambdaHome += 0.15; }
       if (ctx.home.b2b) { lambdaHome -= 0.22; lambdaAway += 0.15; }
-      if (ctx.away.blowoutFatigue) lambdaHome += 0.25;
+      if (ctx.away.blowoutFatigue && !ctx.away.activated2Plus) lambdaHome += 0.25;
       if (ctx.away.roadTrip3Plus) lambdaAway -= 0.18;
 
       if (g.overUnder && Number(g.overUnder) > 4) {
@@ -1973,7 +2004,7 @@
             if (res[side].outDefense >= 2) res[side].missingTopD = true;
           } else if (pos === "C" || pos === "LW" || pos === "RW" || pos === "F") {
             res[side].outForwards += 1;
-            if (res[side].outForwards >= 3) res[side].missingTop6 = true;
+            if (res[side].outForwards >= 2) res[side].missingTop6 = true;
           }
         }
       }
@@ -2122,6 +2153,9 @@
 
       if (repoJson.teamStats && typeof repoJson.teamStats === "object") {
         state.teamStats = { ...BASE_TEAM_STATS, ...repoJson.teamStats };
+      }
+      if (repoJson.homeLossStreaks && typeof repoJson.homeLossStreaks === "object") {
+        state.homeLossStreaks = repoJson.homeLossStreaks;
       }
       if (repoJson.autoInjuries && typeof repoJson.autoInjuries === "object") {
         state.autoInjuries = { ...state.autoInjuries, ...repoJson.autoInjuries };
@@ -2400,26 +2434,27 @@
       `;
     }
 
-    // Complete verified Dec 11 & Dec 12, 2026 PHT fallback slate
+    // Verified Dec 11 & Dec 12, 2026 PHT fallback slate
     function loadDefault2026Slate() {
+      state.homeLossStreaks = { TBL: 3, NYI: 3, DET: 4, PHI: 3 };
       state.games = [
-        { id: "26-101", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "ANA", awayName: "Anaheim Ducks", awayScore: "", awayRecord: "14-16-2", homeAbbr: "MTL", homeName: "Montreal Canadiens", homeScore: "", homeRecord: "15-12-5", oddsDetails: "MTL -120", overUnder: 6.5 },
-        { id: "26-102", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "CGY", awayName: "Calgary Flames", awayScore: "", awayRecord: "12-16-3", homeAbbr: "NYI", homeName: "New York Islanders", homeScore: "", homeRecord: "16-11-3", oddsDetails: "NYI -155", overUnder: 5.5 },
-        { id: "26-103", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "BOS", awayName: "Boston Bruins", awayScore: "", awayRecord: "17-11-1", homeAbbr: "TBL", homeName: "Tampa Bay Lightning", homeScore: "", homeRecord: "17-9-3", oddsDetails: "TBL -130", overUnder: 6.0 },
-        { id: "26-104", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "CHI", awayName: "Chicago Blackhawks", awayScore: "", awayRecord: "12-18-2", homeAbbr: "WPG", homeName: "Winnipeg Jets", homeScore: "", homeRecord: "15-13-5", oddsDetails: "WPG -195", overUnder: 6.0 },
-        { id: "26-105", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "PIT", awayName: "Pittsburgh Penguins", awayScore: "", awayRecord: "12-17-2", homeAbbr: "FLA", homeName: "Florida Panthers", homeScore: "", homeRecord: "18-10-3", oddsDetails: "FLA -180", overUnder: 6.0 },
-        { id: "26-106", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "VGK", awayName: "Vegas Golden Knights", awayScore: "", awayRecord: "19-7-6", homeAbbr: "OTT", homeName: "Ottawa Senators", homeScore: "", homeRecord: "21-9-3", oddsDetails: "VGK -115", overUnder: 6.0 },
-        { id: "26-107", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "EDM", awayName: "Edmonton Oilers", awayScore: "", awayRecord: "22-7-4", homeAbbr: "BUF", homeName: "Buffalo Sabres", homeScore: "", homeRecord: "13-12-5", oddsDetails: "EDM -150", overUnder: 6.5 },
-        { id: "26-108", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "MIN", awayName: "Minnesota Wild", awayScore: "", awayRecord: "21-6-6", homeAbbr: "CBJ", homeName: "Columbus Blue Jackets", homeScore: "", homeRecord: "13-14-1", oddsDetails: "MIN -165", overUnder: 5.5 },
-        { id: "26-109", utcDate: "2026-12-11T02:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "10:00 AM", state: "pre", statusText: "10:00 AM", awayAbbr: "STL", awayName: "St. Louis Blues", awayScore: "", awayRecord: "17-11-3", homeAbbr: "UTA", homeName: "Utah Mammoth", homeScore: "", homeRecord: "16-13-3", oddsDetails: "UTA -120", overUnder: 6.5 },
-        { id: "26-110", utcDate: "2026-12-11T02:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "10:00 AM", state: "pre", statusText: "10:00 AM", awayAbbr: "NSH", awayName: "Nashville Predators", awayScore: "", awayRecord: "15-9-7", homeAbbr: "VAN", homeName: "Vancouver Canucks", homeScore: "", homeRecord: "6-25-2", oddsDetails: "NSH -135", overUnder: 6.5 },
-        { id: "26-111", utcDate: "2026-12-11T02:30:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "10:30 AM", state: "pre", statusText: "10:30 AM", awayAbbr: "WSH", awayName: "Washington Capitals", awayScore: "", awayRecord: "15-13-0", homeAbbr: "SEA", homeName: "Seattle Kraken", homeScore: "", homeRecord: "14-12-3", oddsDetails: "WSH -125", overUnder: 6.5 },
-        { id: "26-201", utcDate: "2026-12-12T00:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "NYI", awayName: "New York Islanders", awayScore: "", awayRecord: "16-11-3", homeAbbr: "CAR", homeName: "Carolina Hurricanes", homeScore: "", homeRecord: "22-4-3", oddsDetails: "CAR -215", overUnder: 5.5 },
-        { id: "26-202", utcDate: "2026-12-12T00:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "NYR", awayName: "New York Rangers", awayScore: "", awayRecord: "14-14-2", homeAbbr: "DET", homeName: "Detroit Red Wings", homeScore: "", homeRecord: "10-17-3", oddsDetails: "NYR -130", overUnder: 6.0 },
-        { id: "26-203", utcDate: "2026-12-12T00:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "CGY", awayName: "Calgary Flames", awayScore: "", awayRecord: "12-16-3", homeAbbr: "PHI", homeName: "Philadelphia Flyers", homeScore: "", homeRecord: "11-18-3", oddsDetails: "PHI -115", overUnder: 5.5 },
-        { id: "26-204", utcDate: "2026-12-12T03:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "11:00 AM", state: "pre", statusText: "11:00 AM", awayAbbr: "LAK", awayName: "Los Angeles Kings", awayScore: "", awayRecord: "13-13-2", homeAbbr: "SJS", homeName: "San Jose Sharks", homeScore: "", homeRecord: "13-17-3", oddsDetails: "LAK -155", overUnder: 6.0 }
+        { id: "26-101", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "post", statusText: "Final", awayAbbr: "ANA", awayName: "Anaheim Ducks", awayScore: "4", awayRecord: "15-16-2", homeAbbr: "MTL", homeName: "Montreal Canadiens", homeScore: "3", homeRecord: "15-12-6", oddsDetails: "MTL -120", overUnder: 6.5 },
+        { id: "26-102", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "post", statusText: "Final", awayAbbr: "CGY", awayName: "Calgary Flames", awayScore: "3", awayRecord: "13-17-2", homeAbbr: "NYI", homeName: "New York Islanders", homeScore: "2", homeRecord: "14-11-6", oddsDetails: "NYI -155", overUnder: 5.5 },
+        { id: "26-103", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "post", statusText: "Final", awayAbbr: "BOS", awayName: "Boston Bruins", awayScore: "5", awayRecord: "18-11-1", homeAbbr: "TBL", homeName: "Tampa Bay Lightning", homeScore: "1", homeRecord: "17-10-3", oddsDetails: "TBL -130", overUnder: 6.0 },
+        { id: "26-104", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "post", statusText: "Final", awayAbbr: "CHI", awayName: "Chicago Blackhawks", awayScore: "2", awayRecord: "12-19-2", homeAbbr: "WPG", homeName: "Winnipeg Jets", homeScore: "5", homeRecord: "16-13-5", oddsDetails: "WPG -195", overUnder: 6.0 },
+        { id: "26-105", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "post", statusText: "Final", awayAbbr: "PIT", awayName: "Pittsburgh Penguins", awayScore: "0", awayRecord: "12-18-2", homeAbbr: "FLA", homeName: "Florida Panthers", homeScore: "2", homeRecord: "19-10-3", oddsDetails: "FLA -180", overUnder: 6.0 },
+        { id: "26-106", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "post", statusText: "Final", awayAbbr: "VGK", awayName: "Vegas Golden Knights", awayScore: "2", awayRecord: "19-8-6", homeAbbr: "OTT", homeName: "Ottawa Senators", homeScore: "5", homeRecord: "22-9-3", oddsDetails: "VGK -115", overUnder: 6.0 },
+        { id: "26-107", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "post", statusText: "Final", awayAbbr: "EDM", awayName: "Edmonton Oilers", awayScore: "3", awayRecord: "23-7-4", homeAbbr: "BUF", homeName: "Buffalo Sabres", homeScore: "1", homeRecord: "13-13-5", oddsDetails: "EDM -150", overUnder: 6.5 },
+        { id: "26-108", utcDate: "2026-12-11T00:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "08:00 AM", state: "post", statusText: "Final", awayAbbr: "MIN", awayName: "Minnesota Wild", awayScore: "4", awayRecord: "21-7-6", homeAbbr: "CBJ", homeName: "Columbus Blue Jackets", homeScore: "7", homeRecord: "14-14-1", oddsDetails: "MIN -165", overUnder: 5.5 },
+        { id: "26-109", utcDate: "2026-12-11T02:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "10:00 AM", state: "post", statusText: "Final", awayAbbr: "STL", awayName: "St. Louis Blues", awayScore: "1", awayRecord: "17-12-3", homeAbbr: "UTA", homeName: "Utah Mammoth", homeScore: "3", homeRecord: "17-13-3", oddsDetails: "UTA -120", overUnder: 6.5 },
+        { id: "26-110", utcDate: "2026-12-11T02:00:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "10:00 AM", state: "post", statusText: "Final", awayAbbr: "NSH", awayName: "Nashville Predators", awayScore: "5", awayRecord: "16-9-7", homeAbbr: "VAN", homeName: "Vancouver Canucks", homeScore: "1", homeRecord: "6-26-2", oddsDetails: "NSH -135", overUnder: 6.5 },
+        { id: "26-111", utcDate: "2026-12-11T02:30:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "10:30 AM", state: "post", statusText: "Final", awayAbbr: "WSH", awayName: "Washington Capitals", awayScore: "6", awayRecord: "16-13-0", homeAbbr: "SEA", homeName: "Seattle Kraken", homeScore: "3", homeRecord: "14-13-3", oddsDetails: "WSH -125", overUnder: 6.5 },
+        { id: "26-201", utcDate: "2026-12-12T00:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "NYR", awayName: "New York Rangers", awayScore: "", awayRecord: "15-14-2", homeAbbr: "DET", homeName: "Detroit Red Wings", homeScore: "", homeRecord: "10-17-3", oddsDetails: "NYR -130", overUnder: 6.0 },
+        { id: "26-202", utcDate: "2026-12-12T00:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "CGY", awayName: "Calgary Flames", awayScore: "", awayRecord: "13-17-2", homeAbbr: "PHI", homeName: "Philadelphia Flyers", homeScore: "", homeRecord: "10-17-6", oddsDetails: "PHI -115", overUnder: 5.5 },
+        { id: "26-203", utcDate: "2026-12-12T00:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "NYI", awayName: "New York Islanders", awayScore: "", awayRecord: "14-11-6", homeAbbr: "CAR", homeName: "Carolina Hurricanes", homeScore: "", homeRecord: "23-4-3", oddsDetails: "CAR -215", overUnder: 5.5 },
+        { id: "26-204", utcDate: "2026-12-12T03:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "11:00 AM", state: "pre", statusText: "11:00 AM", awayAbbr: "LAK", awayName: "Los Angeles Kings", awayScore: "", awayRecord: "13-13-2", homeAbbr: "SJS", homeName: "San Jose Sharks", homeScore: "", homeRecord: "14-18-3", oddsDetails: "LAK -155", overUnder: 6.0 }
       ];
-      state.selectedPhtDate = "2026-12-11";
+      state.selectedPhtDate = "2026-12-12";
     }
 
     // --- RENDER PIPELINE ---
@@ -2469,17 +2504,21 @@
     function toggleGoalieConfirm(gameId, teamAbbr) {
       const key = `${gameId}_${teamAbbr}`;
       const cur = getGoalieInfo(teamAbbr, gameId, state.selectedPhtDate);
+      const nextConf = !cur.confirmed;
       state.goalieOverrides[key] = {
         name: cur.name,
         sv: cur.sv,
-        confirmed: !cur.confirmed,
-        source: !cur.confirmed ? "MANUAL-VERIFIED" : "",
+        confirmed: nextConf,
+        source: nextConf ? "MANUAL-VERIFIED" : "",
         scratchedFrom: cur.scratchedFrom,
         isDebut: cur.isBackupOrDebut,
         manual: true
       };
       localStorage.setItem("nhl_edge_goalies_v41", JSON.stringify(state.goalieOverrides));
       renderAll();
+      if (nextConf && cur.sv < 0.900) {
+        showToast(`Rule 3: MANUAL < .900 (${cur.sv.toFixed(3)}) blocked from Core`);
+      }
     }
 
     function openGoalieModal(gameId, teamAbbr) {
@@ -2536,7 +2575,11 @@
       localStorage.setItem("nhl_edge_goalies_v41", JSON.stringify(state.goalieOverrides));
       closeModal("goalieModal");
       renderAll();
-      showToast(`${teamAbbr} starter verified & confirmed`);
+      if (val < 0.900) {
+        showToast(`Saved (${val.toFixed(3)}) · Rule 3 blocks MANUAL < .900 on Core`);
+      } else {
+        showToast(`${teamAbbr} starter verified & confirmed`);
+      }
     }
 
     function resetSingleGoalie() {
@@ -2556,7 +2599,7 @@
       state.editingCtxGameId = g.id;
       const ctx = getMatchupContext(g);
 
-      document.getElementById("ctxModalTitle").textContent = `${g.awayAbbr} @ ${g.homeAbbr} · Lineup & Fatigue Gate`;
+      document.getElementById("ctxModalTitle").textContent = `${g.awayAbbr} @ ${g.homeAbbr} · Lineup & Fatigue Gate (v3.7)`;
       document.getElementById("ctxAwayHeader").textContent = `${g.awayName.toUpperCase()} (AWAY)`;
       document.getElementById("ctxHomeHeader").textContent = `${g.homeName.toUpperCase()} (HOME)`;
 
@@ -2567,13 +2610,18 @@
       document.getElementById("ctxAwayBlowout").checked = ctx.away.blowoutFatigue;
       document.getElementById("ctxAwayMissD").checked = ctx.away.missingTopD;
       document.getElementById("ctxAwayMissG1").checked = ctx.away.missingG1;
+      document.getElementById("ctxAwayDebutL1").checked = ctx.away.topLineDebutant;
+      document.getElementById("ctxAwayIrAct").checked = ctx.away.activated2Plus;
       document.getElementById("ctxAwayVoid").checked = ctx.away.lineupVoid;
 
       document.getElementById("ctxHomeTop6").checked = ctx.home.top6Intact;
       document.getElementById("ctxHomeHot").checked = ctx.home.hotOffense;
+      document.getElementById("ctxHomeSkid").checked = ctx.home.homeSkid3Plus;
       document.getElementById("ctxHomeB2b").checked = ctx.home.b2b;
       document.getElementById("ctxHomeMissD").checked = ctx.home.missingTopD;
       document.getElementById("ctxHomeMissG1").checked = ctx.home.missingG1;
+      document.getElementById("ctxHomeDebutL1").checked = ctx.home.topLineDebutant;
+      document.getElementById("ctxHomeIrAct").checked = ctx.home.activated2Plus;
       document.getElementById("ctxHomeVoid").checked = ctx.home.lineupVoid;
 
       openModal("contextModal");
@@ -2591,14 +2639,19 @@
           blowoutFatigue: document.getElementById("ctxAwayBlowout").checked,
           missingTopD: document.getElementById("ctxAwayMissD").checked,
           missingG1: document.getElementById("ctxAwayMissG1").checked,
+          topLineDebutant: document.getElementById("ctxAwayDebutL1").checked,
+          activated2Plus: document.getElementById("ctxAwayIrAct").checked,
           lineupVoid: document.getElementById("ctxAwayVoid").checked
         },
         home: {
           top6Intact: document.getElementById("ctxHomeTop6").checked,
           hotOffense: document.getElementById("ctxHomeHot").checked,
+          homeSkid3Plus: document.getElementById("ctxHomeSkid").checked,
           b2b: document.getElementById("ctxHomeB2b").checked,
           missingTopD: document.getElementById("ctxHomeMissD").checked,
           missingG1: document.getElementById("ctxHomeMissG1").checked,
+          topLineDebutant: document.getElementById("ctxHomeDebutL1").checked,
+          activated2Plus: document.getElementById("ctxHomeIrAct").checked,
           lineupVoid: document.getElementById("ctxHomeVoid").checked
         }
       };
@@ -2666,7 +2719,7 @@
       return Math.round(state.bankroll.unit * mults[state.bankroll.step - 1]);
     }
 
-    // --- STRICT 10-POINT FRAMEWORK v3.6 EVALUATION ENGINE ---
+    // --- STRICT 10-POINT FRAMEWORK v3.7 EVALUATION ENGINE ---
     function evaluateCoreCandidate(g) {
       const hG = getGoalieInfo(g.homeAbbr, g.id, g.phtDate);
       const aG = getGoalieInfo(g.awayAbbr, g.id, g.phtDate);
@@ -2675,45 +2728,61 @@
       const ctx = getMatchupContext(g);
       const mdl = computeMatchupModel(g);
 
+      // Core Filter: Same-Lineup Void
       if (ctx.away.lineupVoid || ctx.home.lineupVoid) return null;
 
+      // Rule 6: Chaos Games Veto (both missing #1 scorers OR both sub-.890 goalies)
       if ((!ctx.away.top6Intact && !ctx.home.top6Intact) || (hG.sv < 0.890 && aG.sv < 0.890)) {
         return null;
       }
 
       const mutualB2b = ctx.away.b2b && ctx.home.b2b;
 
+      // Rule 3: No MANUAL dashboard overrides on Core when SV% < .900
+      const homeGoalieEligible = hG.confirmed && hG.sv >= 0.900 && !hG.isBackupOrDebut && !(hG.isManual && hG.sv < 0.900);
+      const awayGoalieEligible = aG.confirmed && aG.sv >= 0.900 && !aG.isBackupOrDebut && !(aG.isManual && aG.sv < 0.900);
+
+      // Rule 8: Dual .905+ Confirmed Starters + Intact D -> Double Chance + Under 6.5
       if (
-        hG.confirmed && aG.confirmed &&
+        homeGoalieEligible && awayGoalieEligible &&
         hG.sv >= 0.905 && aG.sv >= 0.905 &&
-        !hG.isBackupOrDebut && !aG.isBackupOrDebut &&
         !ctx.home.missingTopD && !ctx.away.missingTopD &&
         !mutualB2b &&
         mdl.projTotal <= 5.45 && mdl.pUnder65 >= 0.72
       ) {
-        const homeFav = mdl.p1X >= mdl.pX2;
-        return {
-          gameId: g.id,
-          match: `${g.awayName} @ ${g.homeName}`,
-          pick: `${homeFav ? "1X" : "2X"} + Total Under 6.5`,
-          odds: homeFav ? mdl.bookU65 : Number((mdl.bookU65 * 1.03).toFixed(2)),
-          prob: mdl.pUnder65 * 0.93,
-          note: `Rule 8 Dual .905+ (${aG.name} ${aG.sv.toFixed(3)} vs ${hG.name} ${hG.sv.toFixed(3)}) · Intact D`
-        };
+        const homeFav = mdl.p1X >= mdl.pX2 && !ctx.home.homeSkid3Plus && !ctx.home.topLineDebutant;
+        const awayFav = !homeFav && !ctx.away.topLineDebutant;
+        if (homeFav || awayFav) {
+          return {
+            gameId: g.id,
+            match: `${g.awayName} @ ${g.homeName}`,
+            pick: `${homeFav ? "1X" : "2X"} + Total Under 6.5`,
+            odds: homeFav ? mdl.bookU65 : Number((mdl.bookU65 * 1.03).toFixed(2)),
+            prob: mdl.pUnder65 * 0.93,
+            priority: 3,
+            note: `Rule 8 Dual .905+ (${aG.name} ${aG.sv.toFixed(3)} vs ${hG.name} ${hG.sv.toFixed(3)}) · Intact D`
+          };
+        }
       }
 
+      // HOME SIDE EVALUATION (v3.7)
+      // Rule 1: Home-Ice Skid Veto (3+ consecutive home losses blocks Core 1X / 1X+Over)
+      // Rule 3: Top-Line Debutant Veto blocks Core 1X / 1X+Over
+      // Rule 7: Top-6 Health Gate: if missing 2+ top-6 wingers, require .910+ goalie and downgrade to 1X Straight
+      const homeTop6Or910 = ctx.home.top6Intact || hG.sv >= 0.910;
       let homeCandidate = null;
       if (
-        hG.confirmed &&
-        hG.sv >= 0.900 &&
-        !hG.isBackupOrDebut &&
+        homeGoalieEligible &&
+        !ctx.home.homeSkid3Plus &&
+        !ctx.home.topLineDebutant &&
         !ctx.home.b2b &&
-        ctx.home.top6Intact &&
+        homeTop6Or910 &&
         mdl.p1X >= 0.65 &&
         hG.sv >= (aG.sv - 0.015)
       ) {
         const oppGaG = parseFloat(aSt.gag);
-        const dualDepletion = hG.sv >= 0.905 && ctx.away.missingG1 && ctx.away.missingTopD;
+        const validRoadFatigue = ctx.away.blowoutFatigue && !ctx.away.activated2Plus;
+        const dualDepletion = hG.sv >= 0.905 && ctx.away.missingG1 && ctx.away.missingTopD && !ctx.away.activated2Plus;
         const eliteOppGoalie = aG.sv >= 0.915;
         const top5OppDef = oppGaG <= 2.65 && eliteOppGoalie;
 
@@ -2729,7 +2798,17 @@
           eliteOppGoalie &&
           oppGaG >= 3.20;
 
-        if (mutualB2b) {
+        if (!ctx.home.top6Intact) {
+          homeCandidate = {
+            gameId: g.id,
+            match: `${g.awayName} @ ${g.homeName}`,
+            pick: `Double Chance 1X (${g.homeAbbr} or Draw)`,
+            odds: mdl.book1X,
+            prob: mdl.p1X,
+            priority: 2,
+            note: `Rule 7 .910+ Top-6 Downgrade -> 1X Straight · ${hG.name} (${hG.sv.toFixed(3)}) [${hG.source}]`
+          };
+        } else if (mutualB2b) {
           homeCandidate = {
             gameId: g.id,
             match: `${g.awayName} @ ${g.homeName}`,
@@ -2759,10 +2838,10 @@
             priority: 5,
             note: `Rule 7 Escalator (4.0+ GF/G) · ${hG.name} (${hG.sv.toFixed(3)}) [${hG.source}]`
           };
-        } else if (dualDepletion || ctx.away.blowoutFatigue || (mdl.lambdaHome >= 3.25 && (aG.sv < 0.898 || ctx.away.b2b || ctx.away.missingTopD))) {
+        } else if (dualDepletion || validRoadFatigue || (mdl.lambdaHome >= 3.25 && (aG.sv < 0.898 || ctx.away.b2b || ctx.away.missingTopD))) {
           const reason = dualDepletion
             ? "Rule 6 Dual-Core Depletion"
-            : (ctx.away.blowoutFatigue ? "Rule 4 Compounded Road Fatigue" : "Rule 7 Team Total Floor");
+            : (validRoadFatigue ? "Rule 4 Compounded Road Fatigue" : "Rule 7 Team Total Floor");
           homeCandidate = {
             gameId: g.id,
             match: `${g.awayName} @ ${g.homeName}`,
@@ -2785,20 +2864,31 @@
         }
       }
 
+      // AWAY SIDE EVALUATION (v3.7)
+      const awayTop6Or910 = ctx.away.top6Intact || aG.sv >= 0.910;
       let awayCandidate = null;
       if (
-        aG.confirmed &&
-        aG.sv >= 0.900 &&
-        !aG.isBackupOrDebut &&
+        awayGoalieEligible &&
+        !ctx.away.topLineDebutant &&
         !ctx.away.b2b &&
-        ctx.away.top6Intact &&
+        awayTop6Or910 &&
         mdl.pX2 >= 0.63 &&
         aG.sv >= (hG.sv - 0.015)
       ) {
-        const dualDepletion = aG.sv >= 0.905 && ctx.home.missingG1 && ctx.home.missingTopD;
+        const dualDepletion = aG.sv >= 0.905 && ctx.home.missingG1 && ctx.home.missingTopD && !ctx.home.activated2Plus;
         const eliteOppGoalie = hG.sv >= 0.915;
 
-        if (ctx.away.roadTrip3Plus || eliteOppGoalie || mutualB2b) {
+        if (!ctx.away.top6Intact) {
+          awayCandidate = {
+            gameId: g.id,
+            match: `${g.awayName} @ ${g.homeName}`,
+            pick: `Double Chance 2X (${g.awayAbbr} or Draw)`,
+            odds: mdl.bookX2,
+            prob: mdl.pX2,
+            priority: 2,
+            note: `Rule 7 .910+ Top-6 Downgrade -> 2X Straight · ${aG.name} (${aG.sv.toFixed(3)}) [${aG.source}]`
+          };
+        } else if (ctx.away.roadTrip3Plus || eliteOppGoalie || mutualB2b) {
           const capReason = ctx.away.roadTrip3Plus
             ? "Rule 4 Road-Trip Finale Cap"
             : (eliteOppGoalie ? `Rule 5 Road vs .915+ (${hG.name})` : "Rule 4 Mutual B2B Cap");
@@ -2855,9 +2945,11 @@
       const oppGaG = parseFloat(aSt.gag);
       const top5OppDef = oppGaG <= 2.65 && aG.sv >= 0.915;
 
+      // Rule 7/9: W1 + Total 1 Over (3.5) on Juggernaut Escalator
       if (
         ctx.home.hotOffense &&
         ctx.home.top6Intact &&
+        !ctx.home.homeSkid3Plus &&
         !ctx.home.b2b &&
         !top5OppDef &&
         (oppGaG >= 3.20 || ctx.away.missingTopD || ctx.away.b2b)
@@ -2868,15 +2960,18 @@
           pick: `W1 + Total 1 Over (3.5)`,
           odds: mdl.bookW1H35,
           prob: mdl.pW1AndH35,
+          priority: 5,
           note: `Rule 7/9 Home Juggernaut (${hSt.gfg} GF/G) · Model ${(mdl.pW1AndH35 * 100).toFixed(1)}%`
         };
       }
 
+      // Rule 9: 1X2 (3UP): W1 (early 3-goal payout protection)
       if (
         mdl.pRegHome >= 0.56 &&
         ctx.home.top6Intact &&
+        !ctx.home.homeSkid3Plus &&
         !ctx.home.b2b &&
-        (aG.sv < 0.895 || ctx.away.b2b || ctx.away.blowoutFatigue || oppGaG >= 3.30)
+        (aG.sv < 0.895 || ctx.away.b2b || (ctx.away.blowoutFatigue && !ctx.away.activated2Plus) || oppGaG >= 3.30)
       ) {
         return {
           gameId: g.id,
@@ -2884,10 +2979,12 @@
           pick: `1X2 (3UP): W1 (${g.homeAbbr})`,
           odds: mdl.bookW1,
           prob: mdl.pRegHome,
-          note: `Rule 9 Home Regulation Win · Reg ${(mdl.pRegHome * 100).toFixed(1)}%`
+          priority: 4,
+          note: `Rule 9 Home Regulation Win (3UP) · Reg ${(mdl.pRegHome * 100).toFixed(1)}%`
         };
       }
 
+      // Rule 9: Handicap +1.5 on strong road favorites with unconfirmed/rusty goalies
       if (
         mdl.pOtAway >= 0.53 &&
         ctx.away.top6Intact &&
@@ -2900,9 +2997,12 @@
           pick: `Handicap: ${g.awayAbbr} (+1.5)`,
           odds: mdl.bookAwayPlus15,
           prob: mdl.pAwayPlus15,
-          note: `Rule 9 Road / Puck-Line Protection (+1.5) · Cover ${(mdl.pAwayPlus15 * 100).toFixed(1)}%`
+          priority: 3,
+          note: `Rule 9 Road Contender Protection (+1.5) · Cover ${(mdl.pAwayPlus15 * 100).toFixed(1)}%`
         };
       }
+
+      // Rule 9: Handicap +1.5 on live underdogs (2.10+ ML) holding verified lineup/rest edge
       if (
         mdl.pOtHome >= 0.45 &&
         mdl.pOtHome < 0.55 &&
@@ -2916,10 +3016,12 @@
           pick: `Handicap: ${g.homeAbbr} (+1.5)`,
           odds: mdl.bookHomePlus15,
           prob: mdl.pHomePlus15,
+          priority: 3,
           note: `Rule 9 Live Home Underdog Edge (+1.5) · Cover ${(mdl.pHomePlus15 * 100).toFixed(1)}%`
         };
       }
 
+      // Rule 7: BTTS (2+) — Lottery Only (healthy top-6, neither >= .905, >= 1 < .895)
       if (
         ctx.home.top6Intact &&
         ctx.away.top6Intact &&
@@ -2933,6 +3035,7 @@
           pick: `Each Team To Score (2) Or More - Yes`,
           odds: mdl.bookBtts2,
           prob: mdl.pBtts2,
+          priority: 2,
           note: `Rule 7 BTTS 2+ (Both < .905, ≥1 < .895) · Model ${(mdl.pBtts2 * 100).toFixed(1)}%`
         };
       }
@@ -2949,16 +3052,18 @@
       const coreGameIds = new Set();
 
       if (Array.isArray(lockedT1) && lockedT1.length >= 2) {
-        coreLegs = lockedT1;
+        coreLegs = lockedT1.slice(0, 3);
         for (const l of coreLegs) if (l.gameId) coreGameIds.add(l.gameId);
       } else {
+        const rawCore = [];
         for (const g of preGames) {
           const leg = evaluateCoreCandidate(g);
-          if (leg) {
-            coreLegs.push(leg);
-            coreGameIds.add(g.id);
-          }
+          if (leg) rawCore.push(leg);
         }
+        // Rule 9 v3.7: 2 Legs, Max 3
+        rawCore.sort((a, b) => (b.priority - a.priority) || (b.prob - a.prob));
+        coreLegs = rawCore.slice(0, 3);
+        for (const l of coreLegs) coreGameIds.add(l.gameId);
       }
 
       state.activeTicket1 = coreLegs;
@@ -2980,7 +3085,7 @@
         const corePayout = Math.round(coreStake * coreCombined);
         const coreNet = corePayout - coreStake;
 
-        t1Status.textContent = `${coreLegs.length} LEGS · @ ${coreCombined.toFixed(2)} · ₱${coreStake.toLocaleString()}`;
+        t1Status.textContent = `${coreLegs.length}/3 LEGS · @ ${coreCombined.toFixed(2)} · ₱${coreStake.toLocaleString()}`;
         t1EvStrip.style.display = "flex";
         t1EvStrip.innerHTML = `
           <span>Hit Prob: <strong>${(coreProb * 100).toFixed(1)}%</strong></span>
@@ -3025,7 +3130,7 @@
         t1Foot.style.display = "none";
         t1Body.innerHTML = `
           <div class="standby-note">
-            <strong>No-Forced-Core Gate (0/2):</strong> Requires unstarted, rested contenders with <strong>VERIFIED</strong> .900+ starting goalies (no max cap).
+            <strong>No-Forced-Core Gate (0/2):</strong> Requires 2–3 unstarted, rested contenders with <strong>VERIFIED</strong> .900+ starters, intact Top-6 &amp; zero 3+ game home losing streaks.
           </div>
         `;
       }
@@ -3035,15 +3140,19 @@
       let candidateLottery = [];
 
       if (Array.isArray(lockedT2) && lockedT2.length >= 3) {
-        candidateLottery = lockedT2;
+        candidateLottery = lockedT2.slice(0, 5);
       } else if (Array.isArray(state.customLottery) && state.customLottery.length > 0) {
-        candidateLottery = state.customLottery.filter(l => !l.gameId || !coreGameIds.has(l.gameId));
+        candidateLottery = state.customLottery.filter(l => !l.gameId || !coreGameIds.has(l.gameId)).slice(0, 5);
       } else {
+        const rawLotto = [];
         for (const g of preGames) {
           if (coreGameIds.has(g.id)) continue;
           const leg = evaluateLotteryCandidate(g);
-          if (leg) candidateLottery.push(leg);
+          if (leg) rawLotto.push(leg);
         }
+        // Rule 9 v3.7: 3-5 Legs Max (5-Leg Cap)
+        rawLotto.sort((a, b) => (b.priority - a.priority) || (b.prob - a.prob));
+        candidateLottery = rawLotto.slice(0, 5);
       }
 
       const t2Stake = Math.max(1, Math.round(state.bankroll.unit * 0.25));
@@ -3064,14 +3173,14 @@
         const t2Prob = candidateLottery.reduce((acc, l) => acc * Number(l.prob || 0.56), 1);
         const t2Payout = Math.round(t2Stake * t2Combined);
 
-        t2OddsEl.textContent = `${candidateLottery.length} LEGS · @ ${t2Combined.toFixed(2)} · ₱${t2Stake.toLocaleString()}`;
+        t2OddsEl.textContent = `${candidateLottery.length}/5 LEGS · @ ${t2Combined.toFixed(2)} · ₱${t2Stake.toLocaleString()}`;
         t2EvStrip.style.display = "flex";
         t2EvStrip.innerHTML = `
           <span>Hit Prob: <strong>${(t2Prob * 100).toFixed(1)}%</strong></span>
           <span>Est Return: <strong class="pos">₱${t2Payout.toLocaleString()}</strong></span>
         `;
         t2Foot.style.display = "flex";
-        document.getElementById("t2CountNote").textContent = `Zero-overlap firewall · ${candidateLottery.length} legs qualified`;
+        document.getElementById("t2CountNote").textContent = `Zero-overlap firewall · ${candidateLottery.length}/5 cap`;
         t2Body.innerHTML = candidateLottery.map((l, idx) => `
           <div class="leg-row">
             <div class="leg-main">
@@ -3089,7 +3198,7 @@
         t2Foot.style.display = "none";
         t2Body.innerHTML = `
           <div class="standby-note">
-            <strong>Lottery Gate (${candidateLottery.length}/3):</strong> Minimum 3 non-Core qualifying escalator/momentum/BTTS matchups required (no max cap).
+            <strong>Lottery Gate (${candidateLottery.length}/3):</strong> 3–5 non-Core qualifying 1X2 (3UP), Handicap +1.5, BTTS 2+, or escalator matchups required.
           </div>
         `;
       }
@@ -3102,7 +3211,7 @@
       const stake = num === 1 ? getStepStake() : Math.max(1, Math.round(state.bankroll.unit * 0.25));
       const title = num === 1 ? `TICKET 1 · CORE (${legs.length} LEGS)` : `TICKET 2 · LOTTERY (${legs.length} LEGS)`;
       const lines = [
-        `NHL EDGE v4.2 (v3.6 Rules) — ${title} (@ ${odds} · ₱${stake.toLocaleString()})`,
+        `NHL EDGE v4.3 (v3.7 Rules) — ${title} (@ ${odds} · ₱${stake.toLocaleString()})`,
         ...legs.map((l, i) => `${i + 1}. ${l.match}: ${l.pick} (@ ${Number(l.odds).toFixed(2)})`)
       ];
       navigator.clipboard?.writeText(lines.join("\n")).then(() => showToast(`Ticket ${num} copied`));
@@ -3113,7 +3222,8 @@
         ? `<span class="src-tag ${info.confirmed ? "" : "unver"}">${escHtml(info.source)}</span>`
         : "";
       const scratchLine = info.scratchedFrom ? ` · Out: ${escHtml(info.scratchedFrom)}` : "";
-      const debutLine = info.isBackupOrDebut ? ` · VETO` : "";
+      const manualLowVeto = info.isManual && info.sv < 0.900;
+      const debutLine = (info.isBackupOrDebut || manualLowVeto) ? ` · VETO` : "";
       return `
         <div class="starter-pill ${info.scratchedFrom ? "scratched" : ""}">
           <div class="starter-info" onclick="openGoalieModal('${escHtml(gameId)}','${escHtml(abbr)}')">
@@ -3155,6 +3265,8 @@
         let badgeHtml = "";
         if (ctx.away.b2b && ctx.home.b2b) {
           badgeHtml = `<span class="edge-pill veto">MUTUAL B2B</span>`;
+        } else if (ctx.home.homeSkid3Plus) {
+          badgeHtml = `<span class="edge-pill veto">HOME SKID 3+</span>`;
         } else if (coreCand) {
           badgeHtml = `<span class="edge-pill aplus">CORE</span>`;
         } else if (lottoCand) {
@@ -3164,6 +3276,11 @@
         }
 
         const tags = [];
+        if (ctx.home.homeSkid3Plus) tags.push(`<span class="ctx-tag danger">${escHtml(g.homeAbbr)} 3+ Home Skid</span>`);
+        if (ctx.home.topLineDebutant) tags.push(`<span class="ctx-tag danger">${escHtml(g.homeAbbr)} L1 Debutant</span>`);
+        if (ctx.away.topLineDebutant) tags.push(`<span class="ctx-tag danger">${escHtml(g.awayAbbr)} L1 Debutant</span>`);
+        if (ctx.away.activated2Plus) tags.push(`<span class="ctx-tag hot">${escHtml(g.awayAbbr)} +2+ IR Act.</span>`);
+        if (ctx.home.activated2Plus) tags.push(`<span class="ctx-tag hot">${escHtml(g.homeAbbr)} +2+ IR Act.</span>`);
         if (ctx.home.hotOffense) tags.push(`<span class="ctx-tag hot">${escHtml(g.homeAbbr)} 4.0+ GF/G</span>`);
         if (ctx.away.hotOffense) tags.push(`<span class="ctx-tag hot">${escHtml(g.awayAbbr)} 4.0+ GF/G</span>`);
         if (ctx.away.b2b) tags.push(`<span class="ctx-tag warn">${escHtml(g.awayAbbr)} B2B</span>`);
