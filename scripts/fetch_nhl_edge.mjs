@@ -60,13 +60,17 @@ function formatPhtTime(isoDate) {
   });
 }
 
-function getUsEasternSingleDates() {
+function getUsEasternRangeDates() {
   const now = Date.now();
-  return [-2, -1, 0, 1, 2].map((offsetDays) =>
-    new Date(now + offsetDays * 86400000)
-      .toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
-      .replace(/-/g, '')
-  );
+  const list = [];
+  for (let offsetDays = -12; offsetDays <= 2; offsetDays++) {
+    list.push(
+      new Date(now + offsetDays * 86400000)
+        .toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+        .replace(/-/g, '')
+    );
+  }
+  return list;
 }
 
 async function fetchJson(url, timeoutMs = 10000) {
@@ -212,11 +216,30 @@ function parseSummaryInjuries(summaryJson, gameObj) {
         if (res[side].outDefense >= 2) res[side].missingTopD = true;
       } else if (['C', 'LW', 'RW', 'F'].includes(pos)) {
         res[side].outForwards += 1;
-        if (res[side].outForwards >= 3) res[side].missingTop6 = true;
+        if (res[side].outForwards >= 2) res[side].missingTop6 = true;
       }
     }
   }
   return res;
+}
+
+function computeHomeLossStreaks(games) {
+  const streaks = {};
+  const completed = games
+    .filter((g) => g.state === 'post' && g.homeScore !== '' && g.awayScore !== '')
+    .sort((a, b) => new Date(a.utcDate) - new Date(b.utcDate));
+
+  for (const g of completed) {
+    const hScore = Number(g.homeScore);
+    const aScore = Number(g.awayScore);
+    if (isNaN(hScore) || isNaN(aScore)) continue;
+    if (hScore < aScore) {
+      streaks[g.homeAbbr] = (streaks[g.homeAbbr] || 0) + 1;
+    } else if (hScore > aScore) {
+      streaks[g.homeAbbr] = 0;
+    }
+  }
+  return streaks;
 }
 
 async function fetchFromOfficialNhlApi() {
@@ -354,7 +377,7 @@ async function fetchLiveOddsMap(games) {
 }
 
 async function main() {
-  const dates = getUsEasternSingleDates();
+  const dates = getUsEasternRangeDates();
   const [sbSettled, stData] = await Promise.all([
     Promise.allSettled(
       dates.map((d) => fetchJson('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=' + d, 10000))
@@ -445,6 +468,7 @@ async function main() {
     throw new Error('Both ESPN and official NHL API returned 0 games');
   }
 
+  const homeLossStreaks = computeHomeLossStreaks(games);
   const todayPht = toPhtDateStr(new Date().toISOString());
   const activeGames = games.filter((g) => g.phtDate >= todayPht);
   const autoInjuries = {};
@@ -482,6 +506,7 @@ async function main() {
         verifiedStarterCount: verifiedCount,
         games,
         teamStats,
+        homeLossStreaks,
         detectedGoalies,
         autoInjuries,
         liveOddsMap,
