@@ -47,85 +47,6 @@
       padding: 0 16px;
     }
 
-    /* PIN GATE */
-    #lockScreen {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .lock-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--line-strong);
-      display: grid;
-      place-items: center;
-      color: var(--text);
-      margin-bottom: 14px;
-    }
-    .lock-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin: 0;
-    }
-    .lock-sub {
-      font-size: 12px;
-      color: var(--dim);
-      margin: 4px 0 0;
-    }
-    .pin-dots {
-      display: flex;
-      gap: 14px;
-      margin: 22px 0 28px;
-    }
-    .pin-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 1.5px solid var(--dim);
-      transition: all 0.15s ease;
-    }
-    .pin-dot.filled {
-      background: var(--text);
-      border-color: var(--text);
-      transform: scale(1.15);
-    }
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 72px);
-      gap: 12px;
-    }
-    .key-btn {
-      height: 56px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 19px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .key-btn:active {
-      background: var(--surface-hover);
-      border-color: var(--line-strong);
-    }
-    .key-btn.fn {
-      font-family: var(--sans);
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      color: var(--sub);
-      background: transparent;
-    }
-
     /* TOP HEADER */
     .topbar {
       position: sticky;
@@ -958,34 +879,6 @@
 </head>
 <body>
 
-  <!-- PIN GATE -->
-  <div id="lockScreen">
-    <div class="lock-mark">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-      </svg>
-    </div>
-    <h2 class="lock-title">NHL Edge</h2>
-    <p class="lock-sub" id="pinHint">PIN required · default 1919</p>
-    <div class="pin-dots" id="pinDots">
-      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-    </div>
-    <div class="keypad">
-      <button class="key-btn" onclick="pressPin('1')">1</button>
-      <button class="key-btn" onclick="pressPin('2')">2</button>
-      <button class="key-btn" onclick="pressPin('3')">3</button>
-      <button class="key-btn" onclick="pressPin('4')">4</button>
-      <button class="key-btn" onclick="pressPin('5')">5</button>
-      <button class="key-btn" onclick="pressPin('6')">6</button>
-      <button class="key-btn" onclick="pressPin('7')">7</button>
-      <button class="key-btn" onclick="pressPin('8')">8</button>
-      <button class="key-btn" onclick="pressPin('9')">9</button>
-      <button class="key-btn fn" onclick="clearPin()">CLEAR</button>
-      <button class="key-btn" onclick="pressPin('0')">0</button>
-      <button class="key-btn fn" onclick="delPin()">DEL</button>
-    </div>
-  </div>
-
   <div id="toast">Copied</div>
 
   <div class="app">
@@ -998,11 +891,6 @@
       </div>
       <div class="top-right">
         <button class="chip-4w" id="top4wBadge" onclick="switchTab('bankroll')">4W 1/4</button>
-        <button class="icon-btn" title="Lock App" onclick="lockApp()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-          </svg>
-        </button>
       </div>
     </header>
 
@@ -1154,7 +1042,6 @@
       <div class="section-block">
         <div class="t-head">
           <h2 class="sec-h">10-Point Low-Variance NHL Framework (v3.7)</h2>
-          <button class="text-btn" onclick="openModal('pinModal')">Change PIN</button>
         </div>
         <p class="sec-p">Post-Dec 11 Edition · Home-Ice Skid Veto, Top-Line Debutant Gate &amp; 2–3 / 3–5 Leg Caps.</p>
       </div>
@@ -1341,22 +1228,6 @@
     </div>
   </div>
 
-  <!-- CHANGE PIN MODAL -->
-  <div class="modal-bg" id="pinModal">
-    <div class="modal-card">
-      <h3>Change 4-Digit PIN</h3>
-      <p>Update your local app lock code.</p>
-      <input type="password" inputmode="numeric" maxlength="4" id="newPinInput" placeholder="Enter 4 digits" />
-      <div class="modal-actions">
-        <span style="font-size:11px;color:var(--dim);">Stored locally on device</span>
-        <div style="display:flex;gap:8px;">
-          <button class="btn-outline" onclick="closeModal('pinModal')">Cancel</button>
-          <button class="btn-solid" onclick="saveNewPin()">Save PIN</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- SCOUT JSON MODAL -->
   <div class="modal-bg" id="scoutModal">
     <div class="modal-card">
@@ -1453,50 +1324,6 @@
         statusObj.abbreviation,
         statusObj.state
       ].filter(Boolean).join(" ");
-    }
-
-    // --- PIN LOCK ---
-    const DEFAULT_PIN = "1919";
-    let enteredPin = "";
-    function getSavedPin() { return localStorage.getItem("nhl_edge_pin") || DEFAULT_PIN; }
-    function renderPinDots() {
-      document.querySelectorAll("#pinDots .pin-dot").forEach((d, i) => d.classList.toggle("filled", i < enteredPin.length));
-    }
-    function pressPin(digit) {
-      if (enteredPin.length >= 4) return;
-      enteredPin += digit;
-      renderPinDots();
-      if (enteredPin.length === 4) {
-        setTimeout(() => {
-          if (enteredPin === getSavedPin()) {
-            document.getElementById("lockScreen").style.display = "none";
-          } else {
-            const hint = document.getElementById("pinHint");
-            hint.textContent = "Incorrect PIN";
-            hint.style.color = "var(--red)";
-          }
-          enteredPin = "";
-          renderPinDots();
-        }, 100);
-      }
-    }
-    function clearPin() { enteredPin = ""; renderPinDots(); }
-    function delPin() { enteredPin = enteredPin.slice(0, -1); renderPinDots(); }
-    function lockApp() {
-      enteredPin = "";
-      renderPinDots();
-      document.getElementById("lockScreen").style.display = "flex";
-    }
-    function saveNewPin() {
-      const next = document.getElementById("newPinInput").value.trim();
-      if (/^\d{4}$/.test(next)) {
-        localStorage.setItem("nhl_edge_pin", next);
-        document.getElementById("newPinInput").value = "";
-        closeModal("pinModal");
-        showToast("PIN updated");
-      } else {
-        showToast("Enter exactly 4 digits");
-      }
     }
 
     // --- TEAM NORMALIZATION ---
@@ -2448,4 +2275,138 @@
         { id: "26-111", utcDate: "2026-12-11T02:30:00Z", etDate: "2026-12-10", phtDate: "2026-12-11", phtTime: "10:30 AM", state: "post", statusText: "Final", awayAbbr: "WSH", awayName: "Washington Capitals", awayScore: "6", awayRecord: "16-13-0", homeAbbr: "SEA", homeName: "Seattle Kraken", homeScore: "3", homeRecord: "14-13-3", oddsDetails: "WSH -125", overUnder: 6.5 },
         { id: "26-201", utcDate: "2026-12-12T00:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "NYR", awayName: "New York Rangers", awayScore: "", awayRecord: "15-14-2", homeAbbr: "DET", homeName: "Detroit Red Wings", homeScore: "", homeRecord: "10-17-3", oddsDetails: "NYR -130", overUnder: 6.0 },
         { id: "26-202", utcDate: "2026-12-12T00:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "CGY", awayName: "Calgary Flames", awayScore: "", awayRecord: "13-17-2", homeAbbr: "PHI", homeName: "Philadelphia Flyers", homeScore: "", homeRecord: "10-17-6", oddsDetails: "PHI -115", overUnder: 5.5 },
-        { id: "26-203", utcDate: "2026-12-12T00:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "NYI", awayName: "New York Islanders", awayScore: "", awayRecord: "14-11-6", homeAbbr: "CAR", homeName: "Carolina Hurricanes", homeScore: "", homeRecord: "23-4-3", oddsDetails: "CAR 
+        { id: "26-203", utcDate: "2026-12-12T00:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "08:00 AM", state: "pre", statusText: "8:00 AM", awayAbbr: "NYI", awayName: "New York Islanders", awayScore: "", awayRecord: "14-11-6", homeAbbr: "CAR", homeName: "Carolina Hurricanes", homeScore: "", homeRecord: "23-4-3", oddsDetails: "CAR -215", overUnder: 5.5 },
+        { id: "26-204", utcDate: "2026-12-12T03:00:00Z", etDate: "2026-12-11", phtDate: "2026-12-12", phtTime: "11:00 AM", state: "pre", statusText: "11:00 AM", awayAbbr: "LAK", awayName: "Los Angeles Kings", awayScore: "", awayRecord: "13-13-2", homeAbbr: "SJS", homeName: "San Jose Sharks", homeScore: "", homeRecord: "14-18-3", oddsDetails: "LAK -155", overUnder: 6.0 }
+      ];
+      state.selectedPhtDate = "2026-12-12";
+    }
+
+    // --- RENDER PIPELINE ---
+    function renderAll() {
+      renderDatePills();
+      renderScratchBanner();
+      const dayGames = state.games.filter(g => g.phtDate === state.selectedPhtDate);
+
+      let verCount = 0;
+      dayGames.forEach(g => {
+        if (getGoalieInfo(g.awayAbbr, g.id, g.phtDate).confirmed) verCount++;
+        if (getGoalieInfo(g.homeAbbr, g.id, g.phtDate).confirmed) verCount++;
+      });
+      document.getElementById("verifiedCountTag").textContent = `${verCount}/${dayGames.length * 2} VER`;
+
+      renderTickets(dayGames);
+      renderGamesList(dayGames);
+      renderNewsTab(dayGames);
+      renderBankroll();
+    }
+
+    function renderDatePills() {
+      const todayPht = toPhtDateStr(new Date().toISOString());
+      const allDates = [...new Set(state.games.map(g => g.phtDate))].sort();
+      const visibleDates = allDates.filter(d => d >= todayPht);
+      const datesToRender = visibleDates.length ? visibleDates : allDates;
+
+      document.getElementById("dateRow").innerHTML = datesToRender.map(d => `
+        <button class="date-tab ${d === state.selectedPhtDate ? "active" : ""}" onclick="selectDate('${escHtml(d)}')">
+          ${escHtml(formatPhtLabel(d))}
+        </button>
+      `).join("");
+    }
+
+    function selectDate(d) {
+      state.selectedPhtDate = d;
+      renderAll();
+      checkGameSummaries(true);
+    }
+
+    function setSlateFilter(flt) {
+      state.slateFilter = flt;
+      ["all", "conf", "edge"].forEach(k => document.getElementById("flt-" + k).classList.toggle("active", k === flt));
+      renderGamesList(state.games.filter(g => g.phtDate === state.selectedPhtDate));
+    }
+
+    function toggleGoalieConfirm(gameId, teamAbbr) {
+      const key = `${gameId}_${teamAbbr}`;
+      const cur = getGoalieInfo(teamAbbr, gameId, state.selectedPhtDate);
+      const nextConf = !cur.confirmed;
+      state.goalieOverrides[key] = {
+        name: cur.name,
+        sv: cur.sv,
+        confirmed: nextConf,
+        source: nextConf ? "MANUAL-VERIFIED" : "",
+        scratchedFrom: cur.scratchedFrom,
+        isDebut: cur.isBackupOrDebut,
+        manual: true
+      };
+      localStorage.setItem("nhl_edge_goalies_v41", JSON.stringify(state.goalieOverrides));
+      renderAll();
+      if (nextConf && cur.sv < 0.900) {
+        showToast(`Rule 3: MANUAL < .900 (${cur.sv.toFixed(3)}) blocked from Core`);
+      }
+    }
+
+    function openGoalieModal(gameId, teamAbbr) {
+      state.editingTarget = { gameId, teamAbbr, phtDate: state.selectedPhtDate };
+      const cur = getGoalieInfo(teamAbbr, gameId, state.selectedPhtDate);
+      const db = STARTER_DB[teamAbbr];
+
+      document.getElementById("goalieModalTitle").textContent = `${teamAbbr} Verified Starter`;
+      document.getElementById("goalieModalSub").textContent = `Current: ${cur.name} (${cur.sv.toFixed(3)})`;
+      document.getElementById("editGoalieName").value = cur.name;
+      document.getElementById("editGoalieSv").value = cur.sv.toFixed(3);
+      document.getElementById("editGoalieDebut").checked = cur.isBackupOrDebut;
+
+      const presets = [];
+      if (db?.name) presets.push({ name: db.name, sv: db.sv, role: "1A" });
+      if (db?.backup) presets.push({ name: db.backup, sv: db.bSv, role: "1B" });
+
+      document.getElementById("goaliePresets").innerHTML = presets.map(p => `
+        <button class="preset-chip" type="button" onclick="applyGoaliePreset('${escHtml(p.name)}', ${p.sv}, '${escHtml(teamAbbr)}')">
+          ${escHtml(p.role)}: ${escHtml(p.name)} (${p.sv.toFixed(3)})
+        </button>
+      `).join("");
+
+      openModal("goalieModal");
+    }
+
+    function applyGoaliePreset(name, sv, teamAbbr) {
+      document.getElementById("editGoalieName").value = name;
+      document.getElementById("editGoalieSv").value = Number(sv).toFixed(3);
+      const db = STARTER_DB[teamAbbr];
+      const ln = lastNameOf(name);
+      const isBackup = db?.backup && sameGoalieName(name, db.backup) && db.sv >= 0.905 && sv < 0.900;
+      document.getElementById("editGoalieDebut").checked = Boolean(isBackup || DEBUT_OR_EMERGENCY_GOALIES.has(ln));
+    }
+
+    function saveGoalieEdit() {
+      if (!state.editingTarget) return;
+      const { gameId, teamAbbr } = state.editingTarget;
+      const name = document.getElementById("editGoalieName").value.trim();
+      const val = parseFloat(document.getElementById("editGoalieSv").value);
+      const isDebut = document.getElementById("editGoalieDebut").checked;
+      if (!name || isNaN(val) || val < 0.700 || val > 0.995) {
+        return showToast("Enter valid name & SV% (0.700–0.995)");
+      }
+      state.goalieOverrides[`${gameId}_${teamAbbr}`] = {
+        name,
+        sv: Number(val.toFixed(3)),
+        confirmed: true,
+        source: "MANUAL-VERIFIED",
+        scratchedFrom: "",
+        isDebut,
+        manual: true
+      };
+      localStorage.setItem("nhl_edge_goalies_v41", JSON.stringify(state.goalieOverrides));
+      closeModal("goalieModal");
+      renderAll();
+      if (val < 0.900) {
+        showToast(`Saved (${val.toFixed(3)}) · Rule 3 blocks MANUAL < .900 on Core`);
+      } else {
+        showToast(`${teamAbbr} starter verified & confirmed`);
+      }
+    }
+
+    function resetSingleGoalie() {
+      if (!state.editingTarget) return;
+      const { gameId, teamAbbr, phtDate } = state.editingTarget;
+      delete state.goalieOverrides[`${gameId}_${teamAbbr}
