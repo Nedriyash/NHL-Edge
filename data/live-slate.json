@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-16T18:57:45.496Z",
+  "updatedAt": "2026-12-17T01:25:51.905Z",
   "feedSource": "ESPN",
   "gameCount": 107,
-  "verifiedStarterCount": 179,
+  "verifiedStarterCount": 182,
   "games": [
     {
       "id": "401892855",
@@ -1663,18 +1663,18 @@
       "etDate": "2026-12-16",
       "phtDate": "2026-12-17",
       "phtTime": "08:30 AM",
-      "state": "pre",
-      "statusText": "12/16 - 7:30 PM EST",
+      "state": "in",
+      "statusText": "End of 1st",
       "awayAbbr": "NYR",
       "awayName": "New York Rangers",
       "awayScore": "0",
       "awayRecord": "18-14-2",
       "homeAbbr": "PHI",
       "homeName": "Philadelphia Flyers",
-      "homeScore": "0",
+      "homeScore": "2",
       "homeRecord": "12-17-6",
-      "oddsDetails": "PHI -148",
-      "overUnder": 5.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892943",
@@ -1692,7 +1692,7 @@
       "homeName": "Colorado Avalanche",
       "homeScore": "0",
       "homeRecord": "20-9-4",
-      "oddsDetails": "COL -265",
+      "oddsDetails": "COL -278",
       "overUnder": 6.5
     },
     {
@@ -1711,7 +1711,7 @@
       "homeName": "Anaheim Ducks",
       "homeScore": "0",
       "homeRecord": "16-16-3",
-      "oddsDetails": "ANA -278",
+      "oddsDetails": "ANA -265",
       "overUnder": 6.5
     },
     {
@@ -1730,7 +1730,7 @@
       "homeName": "Vegas Golden Knights",
       "homeScore": "0",
       "homeRecord": "19-8-7",
-      "oddsDetails": "VGK -238",
+      "oddsDetails": "VGK -250",
       "overUnder": 6.5
     },
     {
@@ -1863,7 +1863,7 @@
       "homeName": "Edmonton Oilers",
       "homeScore": "0",
       "homeRecord": "24-8-4",
-      "oddsDetails": "EDM -118",
+      "oddsDetails": "DAL -105",
       "overUnder": 5.5
     },
     {
@@ -3248,8 +3248,8 @@
     "401892942_NYR": {
       "name": "D. Garand",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892942_PHI": {
       "name": "J. Woll",
@@ -3272,8 +3272,8 @@
     "401892944_VAN": {
       "name": "L. Merilainen",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892944_ANA": {
       "name": "V. Husso",
@@ -3284,11 +3284,11 @@
     "401892945_SJS": {
       "name": "Y. Askarov",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892945_VGK": {
-      "name": "C. Hart",
+      "name": "A. Hill",
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
@@ -3450,7 +3450,7 @@
       "source": "UNVERIFIED-PROB"
     },
     "401892958_ANA": {
-      "name": "L. Dostal",
+      "name": "V. Husso",
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
@@ -3515,17 +3515,17 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       }
     },
     "401892943": {
       "away": {
         "missingTop6": true,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 2
+        "outDefense": 1
       },
       "home": {
         "missingTop6": true,
@@ -3570,10 +3570,10 @@
     "401892946": {
       "away": {
         "missingTop6": false,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 2
+        "outDefense": 1
       },
       "home": {
         "missingTop6": true,
@@ -3601,11 +3601,11 @@
     },
     "401892948": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 3
+        "outForwards": 0,
+        "outDefense": 4
       },
       "home": {
         "missingTop6": false,
@@ -3652,7 +3652,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 0
       },
       "home": {
@@ -3705,10 +3705,10 @@
       },
       "home": {
         "missingTop6": false,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 2
+        "outDefense": 1
       }
     },
     "401892955": {
@@ -3739,7 +3739,7 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       }
     },
@@ -3748,7 +3748,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 0
       },
       "home": {
@@ -3794,10 +3794,10 @@
     "401892960": {
       "away": {
         "missingTop6": true,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 2
+        "outDefense": 1
       },
       "home": {
         "missingTop6": false,
