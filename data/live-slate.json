@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-18T16:16:28.550Z",
+  "updatedAt": "2026-12-18T20:37:24.926Z",
   "feedSource": "ESPN",
   "gameCount": 109,
-  "verifiedStarterCount": 171,
+  "verifiedStarterCount": 181,
   "games": [
     {
       "id": "401892871",
@@ -1587,18 +1587,18 @@
       "etDate": "2026-12-18",
       "phtDate": "2026-12-19",
       "phtTime": "02:00 AM",
-      "state": "pre",
-      "statusText": "12/18 - 1:00 PM EST",
+      "state": "in",
+      "statusText": "9:33 - 3rd",
       "awayAbbr": "CHI",
       "awayName": "Chicago Blackhawks",
-      "awayScore": "0",
+      "awayScore": "2",
       "awayRecord": "12-20-2",
       "homeAbbr": "OTT",
       "homeName": "Ottawa Senators",
       "homeScore": "0",
       "homeRecord": "22-9-5",
-      "oddsDetails": "OTT -375",
-      "overUnder": 5.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892955",
@@ -1616,7 +1616,7 @@
       "homeName": "New York Rangers",
       "homeScore": "0",
       "homeRecord": "18-15-2",
-      "oddsDetails": "NSH -115",
+      "oddsDetails": "NSH -118",
       "overUnder": 6.5
     },
     {
@@ -1749,8 +1749,8 @@
       "homeName": "New Jersey Devils",
       "homeScore": "0",
       "homeRecord": "26-9-0",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "NJ -205",
+      "overUnder": 6.5
     },
     {
       "id": "401892962",
@@ -1769,7 +1769,7 @@
       "homeScore": "0",
       "homeRecord": "20-10-5",
       "oddsDetails": "FLA -238",
-      "overUnder": 6.5
+      "overUnder": 5.5
     },
     {
       "id": "401892963",
@@ -1787,7 +1787,7 @@
       "homeName": "Edmonton Oilers",
       "homeScore": "0",
       "homeRecord": "25-8-4",
-      "oddsDetails": "EDM -135",
+      "oddsDetails": "EDM -125",
       "overUnder": 6.5
     },
     {
@@ -1825,7 +1825,7 @@
       "homeName": "Washington Capitals",
       "homeScore": "0",
       "homeRecord": "18-14-0",
-      "oddsDetails": "WSH -175",
+      "oddsDetails": "WSH -166",
       "overUnder": 6.5
     },
     {
@@ -1844,7 +1844,7 @@
       "homeName": "Columbus Blue Jackets",
       "homeScore": "0",
       "homeRecord": "15-17-1",
-      "oddsDetails": "CBJ -118",
+      "oddsDetails": "CBJ -115",
       "overUnder": 5.5
     },
     {
@@ -1863,8 +1863,8 @@
       "homeName": "Minnesota Wild",
       "homeScore": "0",
       "homeRecord": "23-7-6",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "MIN -148",
+      "overUnder": 5.5
     },
     {
       "id": "401892968",
@@ -1882,7 +1882,7 @@
       "homeName": "Winnipeg Jets",
       "homeScore": "0",
       "homeRecord": "17-14-5",
-      "oddsDetails": "DAL -130",
+      "oddsDetails": "DAL -142",
       "overUnder": 5.5
     },
     {
@@ -1901,8 +1901,8 @@
       "homeName": "Vancouver Canucks",
       "homeScore": "0",
       "homeRecord": "7-28-2",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "SJ -162",
+      "overUnder": 6.5
     },
     {
       "id": "401891811",
@@ -3252,14 +3252,14 @@
     "401892955_NSH": {
       "name": "J. Saros",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892955_NYR": {
       "name": "J. Korpisalo",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892956_DET": {
       "name": "D. Tarasov",
@@ -3286,10 +3286,10 @@
       "source": "UNVERIFIED-PROB"
     },
     "401892954_MTL": {
-      "name": "J. Fowler",
+      "name": "J. Dobes",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892954_BUF": {
       "name": "C. Ellis",
@@ -3300,8 +3300,8 @@
     "401892958_ANA": {
       "name": "V. Husso",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892958_MIN": {
       "name": "F. Gustavsson",
@@ -3310,7 +3310,7 @@
       "source": "ESPN-STRICT"
     },
     "401892959_CAR": {
-      "name": "B. Bussi",
+      "name": "P. Kochetkov",
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
@@ -3318,26 +3318,26 @@
     "401892959_COL": {
       "name": "S. Wedgewood",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892960_NYI": {
       "name": "I. Sorokin",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892960_VGK": {
       "name": "C. Hart",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892961_BOS": {
-      "name": "J. Swayman",
+      "name": "M. DiPietro",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892961_NJD": {
       "name": "C. Hellebuyck",
@@ -3364,10 +3364,10 @@
       "source": "UNVERIFIED-PROB"
     },
     "401892963_EDM": {
-      "name": "D. Levi",
+      "name": "T. Jarry",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892964_TBL": {
       "name": "A. Vasilevskiy",
@@ -3394,7 +3394,7 @@
       "source": "UNVERIFIED-PROB"
     },
     "401892966_LAK": {
-      "name": "D. Kuemper",
+      "name": "A. Forsberg",
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
@@ -3406,10 +3406,10 @@
       "source": "UNVERIFIED-PROB"
     },
     "401892967_MTL": {
-      "name": "J. Dobes",
+      "name": "J. Fowler",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892967_MIN": {
       "name": "J. Wallstedt",
@@ -3448,7 +3448,7 @@
       "source": "UNVERIFIED-PROB"
     },
     "401892970_BOS": {
-      "name": "M. DiPietro",
+      "name": "J. Swayman",
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
@@ -3478,7 +3478,7 @@
       "source": "UNVERIFIED-PROB"
     },
     "401892972_LAK": {
-      "name": "A. Forsberg",
+      "name": "C. George",
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
@@ -3520,7 +3520,7 @@
       "source": "UNVERIFIED-PROB"
     },
     "401892976_EDM": {
-      "name": "T. Jarry",
+      "name": "D. Levi",
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
@@ -3624,14 +3624,14 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 0
       },
       "home": {
-        "missingTop6": false,
+        "missingTop6": true,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 3,
         "outDefense": 2
       }
     },
@@ -3689,7 +3689,7 @@
         "missingTopD": true,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 2
+        "outDefense": 3
       },
       "home": {
         "missingTop6": false,
@@ -3702,10 +3702,10 @@
     "401892962": {
       "away": {
         "missingTop6": false,
-        "missingTopD": false,
+        "missingTopD": true,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 1
+        "outDefense": 2
       },
       "home": {
         "missingTop6": false,
@@ -3767,7 +3767,7 @@
       "away": {
         "missingTop6": false,
         "missingTopD": false,
-        "missingG1": false,
+        "missingG1": true,
         "outForwards": 0,
         "outDefense": 0
       },
@@ -3840,7 +3840,7 @@
         "missingTopD": true,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 2
+        "outDefense": 3
       }
     },
     "401892971": {
@@ -3863,7 +3863,7 @@
       "away": {
         "missingTop6": false,
         "missingTopD": false,
-        "missingG1": false,
+        "missingG1": true,
         "outForwards": 0,
         "outDefense": 0
       },
@@ -3944,7 +3944,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 0
       },
       "home": {
