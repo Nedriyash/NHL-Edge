@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-18T08:20:15.463Z",
+  "updatedAt": "2026-12-18T16:16:28.550Z",
   "feedSource": "ESPN",
   "gameCount": 109,
-  "verifiedStarterCount": 168,
+  "verifiedStarterCount": 171,
   "games": [
     {
       "id": "401892871",
@@ -1597,7 +1597,7 @@
       "homeName": "Ottawa Senators",
       "homeScore": "0",
       "homeRecord": "22-9-5",
-      "oddsDetails": "OTT -355",
+      "oddsDetails": "OTT -375",
       "overUnder": 5.5
     },
     {
@@ -1635,7 +1635,7 @@
       "homeName": "Philadelphia Flyers",
       "homeScore": "0",
       "homeRecord": "13-17-6",
-      "oddsDetails": "PHI -175",
+      "oddsDetails": "PHI -166",
       "overUnder": 5.5
     },
     {
@@ -1654,7 +1654,7 @@
       "homeName": "Pittsburgh Penguins",
       "homeScore": "0",
       "homeRecord": "14-18-3",
-      "oddsDetails": "PIT -185",
+      "oddsDetails": "PIT -192",
       "overUnder": 6.5
     },
     {
@@ -1673,7 +1673,7 @@
       "homeName": "Buffalo Sabres",
       "homeScore": "0",
       "homeRecord": "16-13-5",
-      "oddsDetails": "MTL -118",
+      "oddsDetails": "MTL -122",
       "overUnder": 6.5
     },
     {
@@ -1711,7 +1711,7 @@
       "homeName": "Colorado Avalanche",
       "homeScore": "0",
       "homeRecord": "21-9-4",
-      "oddsDetails": "CAR -125",
+      "oddsDetails": "CAR -120",
       "overUnder": 6.5
     },
     {
@@ -1768,8 +1768,8 @@
       "homeName": "Florida Panthers",
       "homeScore": "0",
       "homeRecord": "20-10-5",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "FLA -238",
+      "overUnder": 6.5
     },
     {
       "id": "401892963",
@@ -1787,8 +1787,8 @@
       "homeName": "Edmonton Oilers",
       "homeScore": "0",
       "homeRecord": "25-8-4",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "EDM -135",
+      "overUnder": 6.5
     },
     {
       "id": "401892964",
@@ -1806,8 +1806,8 @@
       "homeName": "Toronto Maple Leafs",
       "homeScore": "0",
       "homeRecord": "12-18-6",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "TB -135",
+      "overUnder": 6.5
     },
     {
       "id": "401892965",
@@ -1825,8 +1825,8 @@
       "homeName": "Washington Capitals",
       "homeScore": "0",
       "homeRecord": "18-14-0",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "WSH -175",
+      "overUnder": 6.5
     },
     {
       "id": "401892966",
@@ -1844,8 +1844,8 @@
       "homeName": "Columbus Blue Jackets",
       "homeScore": "0",
       "homeRecord": "15-17-1",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "CBJ -118",
+      "overUnder": 5.5
     },
     {
       "id": "401892967",
@@ -1882,8 +1882,8 @@
       "homeName": "Winnipeg Jets",
       "homeScore": "0",
       "homeRecord": "17-14-5",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "DAL -130",
+      "overUnder": 5.5
     },
     {
       "id": "401892969",
@@ -3238,16 +3238,16 @@
       "source": "ESPN-STRICT"
     },
     "401891810_CHI": {
-      "name": "S. Knight",
+      "name": "D. Commesso",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401891810_OTT": {
       "name": "L. Ullmark",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892955_NSH": {
       "name": "J. Saros",
@@ -3270,8 +3270,8 @@
     "401892956_PHI": {
       "name": "J. Woll",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892957_SEA": {
       "name": "J. Daccord",
@@ -3571,134 +3571,6 @@
         "outDefense": 0
       }
     },
-    "401892946": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": true,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 2
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": true,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 2
-      }
-    },
-    "401892947": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 1
-      },
-      "home": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": true,
-        "outForwards": 3,
-        "outDefense": 1
-      }
-    },
-    "401892948": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": true,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 3
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": true,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 2
-      }
-    },
-    "401892949": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 0,
-        "outDefense": 0
-      },
-      "home": {
-        "missingTop6": true,
-        "missingTopD": true,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 2
-      }
-    },
-    "401892950": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 0
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 1
-      }
-    },
-    "401892951": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 0
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 0,
-        "outDefense": 0
-      }
-    },
-    "401892952": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": true,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 2
-      },
-      "home": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 0
-      }
-    },
-    "401892953": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 0,
-        "outDefense": 0
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 1
-      }
-    },
     "401892954": {
       "away": {
         "missingTop6": true,
@@ -3756,10 +3628,10 @@
         "outDefense": 0
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 2
       }
     },
@@ -3863,7 +3735,7 @@
       "away": {
         "missingTop6": true,
         "missingTopD": false,
-        "missingG1": true,
+        "missingG1": false,
         "outForwards": 3,
         "outDefense": 1
       },
@@ -3926,10 +3798,10 @@
     "401892968": {
       "away": {
         "missingTop6": true,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 2
+        "outDefense": 1
       },
       "home": {
         "missingTop6": false,
@@ -3975,7 +3847,7 @@
       "away": {
         "missingTop6": true,
         "missingTopD": false,
-        "missingG1": true,
+        "missingG1": false,
         "outForwards": 3,
         "outDefense": 1
       },
@@ -4006,10 +3878,10 @@
     "401892973": {
       "away": {
         "missingTop6": true,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 2
+        "outDefense": 1
       },
       "home": {
         "missingTop6": false,
