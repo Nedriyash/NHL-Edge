@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-18T20:37:24.926Z",
+  "updatedAt": "2026-12-19T01:20:37.298Z",
   "feedSource": "ESPN",
   "gameCount": 109,
-  "verifiedStarterCount": 181,
+  "verifiedStarterCount": 186,
   "games": [
     {
       "id": "401892871",
@@ -1587,16 +1587,16 @@
       "etDate": "2026-12-18",
       "phtDate": "2026-12-19",
       "phtTime": "02:00 AM",
-      "state": "in",
-      "statusText": "9:33 - 3rd",
+      "state": "post",
+      "statusText": "Final",
       "awayAbbr": "CHI",
       "awayName": "Chicago Blackhawks",
-      "awayScore": "2",
-      "awayRecord": "12-20-2",
+      "awayScore": "5",
+      "awayRecord": "13-20-2",
       "homeAbbr": "OTT",
       "homeName": "Ottawa Senators",
-      "homeScore": "0",
-      "homeRecord": "22-9-5",
+      "homeScore": "1",
+      "homeRecord": "22-10-5",
       "oddsDetails": "",
       "overUnder": null
     },
@@ -1606,18 +1606,18 @@
       "etDate": "2026-12-18",
       "phtDate": "2026-12-19",
       "phtTime": "08:00 AM",
-      "state": "pre",
-      "statusText": "12/18 - 7:00 PM EST",
+      "state": "in",
+      "statusText": "9:29 - 2nd",
       "awayAbbr": "NSH",
       "awayName": "Nashville Predators",
-      "awayScore": "0",
+      "awayScore": "1",
       "awayRecord": "17-10-7",
       "homeAbbr": "NYR",
       "homeName": "New York Rangers",
       "homeScore": "0",
       "homeRecord": "18-15-2",
-      "oddsDetails": "NSH -118",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892956",
@@ -1625,18 +1625,18 @@
       "etDate": "2026-12-18",
       "phtDate": "2026-12-19",
       "phtTime": "08:00 AM",
-      "state": "pre",
-      "statusText": "12/18 - 7:00 PM EST",
+      "state": "in",
+      "statusText": "10:38 - 2nd",
       "awayAbbr": "DET",
       "awayName": "Detroit Red Wings",
-      "awayScore": "0",
+      "awayScore": "1",
       "awayRecord": "12-17-5",
       "homeAbbr": "PHI",
       "homeName": "Philadelphia Flyers",
-      "homeScore": "0",
+      "homeScore": "2",
       "homeRecord": "13-17-6",
-      "oddsDetails": "PHI -166",
-      "overUnder": 5.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892957",
@@ -1644,18 +1644,18 @@
       "etDate": "2026-12-18",
       "phtDate": "2026-12-19",
       "phtTime": "08:00 AM",
-      "state": "pre",
-      "statusText": "12/18 - 7:00 PM EST",
+      "state": "in",
+      "statusText": "11:10 - 2nd",
       "awayAbbr": "SEA",
       "awayName": "Seattle Kraken",
-      "awayScore": "0",
+      "awayScore": "2",
       "awayRecord": "15-13-5",
       "homeAbbr": "PIT",
       "homeName": "Pittsburgh Penguins",
-      "homeScore": "0",
+      "homeScore": "2",
       "homeRecord": "14-18-3",
-      "oddsDetails": "PIT -192",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892954",
@@ -1663,8 +1663,8 @@
       "etDate": "2026-12-18",
       "phtDate": "2026-12-19",
       "phtTime": "08:30 AM",
-      "state": "pre",
-      "statusText": "12/18 - 7:30 PM EST",
+      "state": "in",
+      "statusText": "End of 1st",
       "awayAbbr": "MTL",
       "awayName": "Montreal Canadiens",
       "awayScore": "0",
@@ -1673,8 +1673,8 @@
       "homeName": "Buffalo Sabres",
       "homeScore": "0",
       "homeRecord": "16-13-5",
-      "oddsDetails": "MTL -122",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892958",
@@ -1682,8 +1682,8 @@
       "etDate": "2026-12-18",
       "phtDate": "2026-12-19",
       "phtTime": "09:00 AM",
-      "state": "pre",
-      "statusText": "12/18 - 8:00 PM EST",
+      "state": "in",
+      "statusText": "12:09 - 1st",
       "awayAbbr": "ANA",
       "awayName": "Anaheim Ducks",
       "awayScore": "0",
@@ -1692,8 +1692,8 @@
       "homeName": "Minnesota Wild",
       "homeScore": "0",
       "homeRecord": "23-7-6",
-      "oddsDetails": "MIN -192",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892959",
@@ -1711,7 +1711,7 @@
       "homeName": "Colorado Avalanche",
       "homeScore": "0",
       "homeRecord": "21-9-4",
-      "oddsDetails": "CAR -120",
+      "oddsDetails": "CAR -125",
       "overUnder": 6.5
     },
     {
@@ -1730,7 +1730,7 @@
       "homeName": "Vegas Golden Knights",
       "homeScore": "0",
       "homeRecord": "19-8-8",
-      "oddsDetails": "VGK -185",
+      "oddsDetails": "VGK -175",
       "overUnder": 6.5
     },
     {
@@ -1915,11 +1915,11 @@
       "awayAbbr": "CHI",
       "awayName": "Chicago Blackhawks",
       "awayScore": "0",
-      "awayRecord": "12-20-2",
+      "awayRecord": "13-20-2",
       "homeAbbr": "OTT",
       "homeName": "Ottawa Senators",
       "homeScore": "0",
-      "homeRecord": "22-9-5",
+      "homeRecord": "22-10-5",
       "oddsDetails": "",
       "overUnder": null
     },
@@ -2078,8 +2078,8 @@
   ],
   "teamStats": {
     "OTT": {
-      "gfg": "3.22",
-      "gag": "2.69"
+      "gfg": "3.16",
+      "gag": "2.76"
     },
     "FLA": {
       "gfg": "3.29",
@@ -2170,8 +2170,8 @@
       "gag": "3.17"
     },
     "CHI": {
-      "gfg": "2.44",
-      "gag": "3.88"
+      "gfg": "2.51",
+      "gag": "3.80"
     },
     "EDM": {
       "gfg": "3.65",
@@ -2217,7 +2217,7 @@
     "TBL": 0,
     "NYR": 0,
     "VAN": 2,
-    "OTT": 2,
+    "OTT": 3,
     "FLA": 0,
     "CAR": 0,
     "WPG": 0,
@@ -3262,10 +3262,10 @@
       "source": "ESPN-STRICT"
     },
     "401892956_DET": {
-      "name": "D. Tarasov",
+      "name": "J. Gibson",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892956_PHI": {
       "name": "J. Woll",
@@ -3276,14 +3276,14 @@
     "401892957_SEA": {
       "name": "J. Daccord",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892957_PIT": {
       "name": "A. Silovs",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892954_MTL": {
       "name": "J. Dobes",
@@ -3294,8 +3294,8 @@
     "401892954_BUF": {
       "name": "C. Ellis",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892958_ANA": {
       "name": "V. Husso",
@@ -3312,8 +3312,8 @@
     "401892959_CAR": {
       "name": "P. Kochetkov",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892959_COL": {
       "name": "S. Wedgewood",
@@ -3629,10 +3629,10 @@
       },
       "home": {
         "missingTop6": true,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 2
+        "outForwards": 4,
+        "outDefense": 1
       }
     },
     "401892958": {
