@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T07:57:12.843Z",
+  "updatedAt": "2026-12-19T14:14:22.377Z",
   "feedSource": "ESPN",
   "gameCount": 108,
   "verifiedStarterCount": 174,
@@ -1654,7 +1654,7 @@
       "homeName": "Florida Panthers",
       "homeScore": "0",
       "homeRecord": "20-10-5",
-      "oddsDetails": "FLA -238",
+      "oddsDetails": "FLA -250",
       "overUnder": 5.5
     },
     {
@@ -1673,7 +1673,7 @@
       "homeName": "Edmonton Oilers",
       "homeScore": "0",
       "homeRecord": "25-8-4",
-      "oddsDetails": "EDM -125",
+      "oddsDetails": "EDM -120",
       "overUnder": 6.5
     },
     {
@@ -1692,7 +1692,7 @@
       "homeName": "Toronto Maple Leafs",
       "homeScore": "0",
       "homeRecord": "12-18-6",
-      "oddsDetails": "TB -135",
+      "oddsDetails": "TB -148",
       "overUnder": 6.5
     },
     {
@@ -1711,7 +1711,7 @@
       "homeName": "Washington Capitals",
       "homeScore": "0",
       "homeRecord": "18-14-0",
-      "oddsDetails": "WSH -166",
+      "oddsDetails": "WSH -175",
       "overUnder": 6.5
     },
     {
