@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-19T18:30:59.879Z",
+  "updatedAt": "2026-12-19T23:04:38.582Z",
   "feedSource": "ESPN",
   "gameCount": 108,
-  "verifiedStarterCount": 183,
+  "verifiedStarterCount": 188,
   "games": [
     {
       "id": "401892877",
@@ -1625,16 +1625,16 @@
       "etDate": "2026-12-19",
       "phtDate": "2026-12-20",
       "phtTime": "01:00 AM",
-      "state": "in",
-      "statusText": "8:12 - 2nd",
+      "state": "post",
+      "statusText": "Final",
       "awayAbbr": "BOS",
       "awayName": "Boston Bruins",
-      "awayScore": "1",
-      "awayRecord": "19-14-1",
+      "awayScore": "2",
+      "awayRecord": "19-15-1",
       "homeAbbr": "NJD",
       "homeName": "New Jersey Devils",
-      "homeScore": "3",
-      "homeRecord": "26-9-0",
+      "homeScore": "5",
+      "homeRecord": "27-9-0",
       "oddsDetails": "",
       "overUnder": null
     },
@@ -1644,16 +1644,16 @@
       "etDate": "2026-12-19",
       "phtDate": "2026-12-20",
       "phtTime": "02:00 AM",
-      "state": "in",
-      "statusText": "7:04 - 1st",
+      "state": "post",
+      "statusText": "Final",
       "awayAbbr": "CGY",
       "awayName": "Calgary Flames",
-      "awayScore": "0",
-      "awayRecord": "14-18-4",
+      "awayScore": "1",
+      "awayRecord": "14-19-4",
       "homeAbbr": "FLA",
       "homeName": "Florida Panthers",
-      "homeScore": "1",
-      "homeRecord": "20-10-5",
+      "homeScore": "4",
+      "homeRecord": "21-10-5",
       "oddsDetails": "",
       "overUnder": null
     },
@@ -1663,18 +1663,18 @@
       "etDate": "2026-12-19",
       "phtDate": "2026-12-20",
       "phtTime": "04:30 AM",
-      "state": "pre",
-      "statusText": "12/19 - 3:30 PM EST",
+      "state": "in",
+      "statusText": "4:23 - 3rd",
       "awayAbbr": "UTA",
       "awayName": "Utah Mammoth",
-      "awayScore": "0",
+      "awayScore": "2",
       "awayRecord": "20-13-4",
       "homeAbbr": "EDM",
       "homeName": "Edmonton Oilers",
-      "homeScore": "0",
+      "homeScore": "2",
       "homeRecord": "25-8-4",
-      "oddsDetails": "EDM -120",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892964",
@@ -1711,7 +1711,7 @@
       "homeName": "Washington Capitals",
       "homeScore": "0",
       "homeRecord": "18-14-0",
-      "oddsDetails": "WSH -180",
+      "oddsDetails": "WSH -205",
       "overUnder": 6.5
     },
     {
@@ -1824,8 +1824,8 @@
       "homeAbbr": "BOS",
       "homeName": "Boston Bruins",
       "homeScore": "0",
-      "homeRecord": "19-14-1",
-      "oddsDetails": "BOS -112",
+      "homeRecord": "19-15-1",
+      "oddsDetails": "BOS -105",
       "overUnder": 6.5
     },
     {
@@ -1900,7 +1900,7 @@
       "homeAbbr": "NJD",
       "homeName": "New Jersey Devils",
       "homeScore": "0",
-      "homeRecord": "26-9-0",
+      "homeRecord": "27-9-0",
       "oddsDetails": "NJ -155",
       "overUnder": 6.5
     },
@@ -1920,7 +1920,7 @@
       "homeName": "New York Islanders",
       "homeScore": "0",
       "homeRecord": "16-12-7",
-      "oddsDetails": "NYI -130",
+      "oddsDetails": "NYI -125",
       "overUnder": 5.5
     },
     {
@@ -1958,7 +1958,7 @@
       "homeName": "Colorado Avalanche",
       "homeScore": "0",
       "homeRecord": "21-9-5",
-      "oddsDetails": "COL -310",
+      "oddsDetails": "COL -325",
       "overUnder": 6.5
     },
     {
@@ -1995,7 +1995,7 @@
       "homeAbbr": "FLA",
       "homeName": "Florida Panthers",
       "homeScore": "0",
-      "homeRecord": "20-10-5",
+      "homeRecord": "21-10-5",
       "oddsDetails": "",
       "overUnder": null
     },
@@ -2063,8 +2063,8 @@
       "gag": "2.76"
     },
     "FLA": {
-      "gfg": "3.29",
-      "gag": "2.89"
+      "gfg": "3.31",
+      "gag": "2.83"
     },
     "TBL": {
       "gfg": "3.18",
@@ -2075,8 +2075,8 @@
       "gag": "3.00"
     },
     "BOS": {
-      "gfg": "3.47",
-      "gag": "3.09"
+      "gfg": "3.43",
+      "gag": "3.14"
     },
     "BUF": {
       "gfg": "3.20",
@@ -2095,8 +2095,8 @@
       "gag": "2.09"
     },
     "NJD": {
-      "gfg": "4.09",
-      "gag": "2.80"
+      "gfg": "4.11",
+      "gag": "2.78"
     },
     "NYI": {
       "gfg": "2.89",
@@ -2175,8 +2175,8 @@
       "gag": "3.62"
     },
     "CGY": {
-      "gfg": "2.53",
-      "gag": "3.58"
+      "gfg": "2.49",
+      "gag": "3.59"
     },
     "LAK": {
       "gfg": "2.94",
@@ -3269,8 +3269,8 @@
     "401892963_UTA": {
       "name": "K. Vejmelka",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892963_EDM": {
       "name": "T. Jarry",
@@ -3293,8 +3293,8 @@
     "401892965_STL": {
       "name": "J. Hofer",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892965_WSH": {
       "name": "L. Thompson",
@@ -3335,14 +3335,14 @@
     "401892968_WPG": {
       "name": "S. Skinner",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892969_SJS": {
       "name": "Y. Askarov",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892969_VAN": {
       "name": "L. Merilainen",
@@ -3441,10 +3441,10 @@
       "source": "UNVERIFIED-PROB"
     },
     "401892977_COL": {
-      "name": "S. Wedgewood",
+      "name": "I. Nabokov",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892978_WSH": {
       "name": "L. Thompson",
@@ -3552,16 +3552,16 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       }
     },
     "401892963": {
       "away": {
-        "missingTop6": false,
+        "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 2,
         "outDefense": 1
       },
       "home": {
@@ -3569,7 +3569,7 @@
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 3,
-        "outDefense": 0
+        "outDefense": 1
       }
     },
     "401892964": {
@@ -3581,20 +3581,20 @@
         "outDefense": 1
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 3
+        "outForwards": 0,
+        "outDefense": 4
       }
     },
     "401892965": {
       "away": {
         "missingTop6": false,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 2
+        "outDefense": 1
       },
       "home": {
         "missingTop6": false,
@@ -3648,7 +3648,7 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 1
       }
     },
@@ -3662,10 +3662,10 @@
       },
       "home": {
         "missingTop6": true,
-        "missingTopD": false,
+        "missingTopD": true,
         "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 1
+        "outForwards": 3,
+        "outDefense": 2
       }
     },
     "401892970": {
@@ -3673,7 +3673,7 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       },
       "home": {
@@ -3710,10 +3710,10 @@
       },
       "home": {
         "missingTop6": false,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 2
+        "outDefense": 1
       }
     },
     "401892973": {
@@ -3728,7 +3728,7 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 1
       }
     },
@@ -3753,7 +3753,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 1
       },
       "home": {
@@ -3777,7 +3777,7 @@
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 3,
-        "outDefense": 0
+        "outDefense": 1
       }
     },
     "401892977": {
@@ -3805,26 +3805,26 @@
         "outDefense": 1
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 3
+        "outForwards": 0,
+        "outDefense": 4
       }
     },
     "401892979": {
       "away": {
         "missingTop6": false,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 2
+        "outDefense": 1
       },
       "home": {
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       }
     },
@@ -3840,24 +3840,24 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       }
     },
     "401892981": {
       "away": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 1
-      },
-      "home": {
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
         "outDefense": 1
+      },
+      "home": {
+        "missingTop6": true,
+        "missingTopD": true,
+        "missingG1": false,
+        "outForwards": 3,
+        "outDefense": 2
       }
     },
     "401892982": {
