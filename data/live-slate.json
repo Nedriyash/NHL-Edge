@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-20T18:26:38.895Z",
+  "updatedAt": "2026-12-20T23:36:23.340Z",
   "feedSource": "ESPN",
   "gameCount": 115,
-  "verifiedStarterCount": 190,
+  "verifiedStarterCount": 196,
   "games": [
     {
       "id": "401892881",
@@ -1739,16 +1739,16 @@
       "etDate": "2026-12-20",
       "phtDate": "2026-12-21",
       "phtTime": "02:00 AM",
-      "state": "in",
-      "statusText": "9:56 - 1st",
+      "state": "post",
+      "statusText": "Final",
       "awayAbbr": "PHI",
       "awayName": "Philadelphia Flyers",
-      "awayScore": "1",
-      "awayRecord": "14-17-6",
+      "awayScore": "4",
+      "awayRecord": "15-17-6",
       "homeAbbr": "BOS",
       "homeName": "Boston Bruins",
-      "homeScore": "0",
-      "homeRecord": "19-15-1",
+      "homeScore": "1",
+      "homeRecord": "19-16-1",
       "oddsDetails": "",
       "overUnder": null
     },
@@ -1758,18 +1758,18 @@
       "etDate": "2026-12-20",
       "phtDate": "2026-12-21",
       "phtTime": "06:00 AM",
-      "state": "pre",
-      "statusText": "12/20 - 5:00 PM EST",
+      "state": "in",
+      "statusText": "3:23 - 2nd",
       "awayAbbr": "TBL",
       "awayName": "Tampa Bay Lightning",
-      "awayScore": "0",
+      "awayScore": "1",
       "awayRecord": "20-11-4",
       "homeAbbr": "DET",
       "homeName": "Detroit Red Wings",
-      "homeScore": "0",
+      "homeScore": "2",
       "homeRecord": "12-18-5",
-      "oddsDetails": "TB -112",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892973",
@@ -1777,18 +1777,18 @@
       "etDate": "2026-12-20",
       "phtDate": "2026-12-21",
       "phtTime": "06:00 AM",
-      "state": "pre",
-      "statusText": "12/20 - 5:00 PM EST",
+      "state": "in",
+      "statusText": "5:16 - 2nd",
       "awayAbbr": "DAL",
       "awayName": "Dallas Stars",
-      "awayScore": "0",
+      "awayScore": "3",
       "awayRecord": "20-12-2",
       "homeAbbr": "WPG",
       "homeName": "Winnipeg Jets",
       "homeScore": "0",
       "homeRecord": "18-14-5",
-      "oddsDetails": "DAL -125",
-      "overUnder": 5.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892972",
@@ -1796,18 +1796,18 @@
       "etDate": "2026-12-20",
       "phtDate": "2026-12-21",
       "phtTime": "07:00 AM",
-      "state": "pre",
-      "statusText": "12/20 - 6:00 PM EST",
+      "state": "in",
+      "statusText": "5:21 - 1st",
       "awayAbbr": "LAK",
       "awayName": "Los Angeles Kings",
-      "awayScore": "0",
+      "awayScore": "1",
       "awayRecord": "14-16-3",
       "homeAbbr": "BUF",
       "homeName": "Buffalo Sabres",
-      "homeScore": "0",
+      "homeScore": "1",
       "homeRecord": "17-13-5",
-      "oddsDetails": "BUF -166",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892974",
@@ -1825,7 +1825,7 @@
       "homeName": "New Jersey Devils",
       "homeScore": "0",
       "homeRecord": "27-9-0",
-      "oddsDetails": "NJ -162",
+      "oddsDetails": "NJ -155",
       "overUnder": 6.5
     },
     {
@@ -1844,8 +1844,8 @@
       "homeName": "New York Islanders",
       "homeScore": "0",
       "homeRecord": "16-12-7",
-      "oddsDetails": "NYI -120",
-      "overUnder": 6.5
+      "oddsDetails": "NYI -112",
+      "overUnder": 5.5
     },
     {
       "id": "401892976",
@@ -1882,7 +1882,7 @@
       "homeName": "Colorado Avalanche",
       "homeScore": "0",
       "homeRecord": "21-9-5",
-      "oddsDetails": "COL -325",
+      "oddsDetails": "COL -395",
       "overUnder": 6.5
     },
     {
@@ -1901,7 +1901,7 @@
       "homeName": "Toronto Maple Leafs",
       "homeScore": "0",
       "homeRecord": "12-19-6",
-      "oddsDetails": "WSH -135",
+      "oddsDetails": "WSH -148",
       "overUnder": 6.5
     },
     {
@@ -1920,7 +1920,7 @@
       "homeName": "Florida Panthers",
       "homeScore": "0",
       "homeRecord": "21-10-5",
-      "oddsDetails": "FLA -185",
+      "oddsDetails": "FLA -198",
       "overUnder": 6.5
     },
     {
@@ -1938,7 +1938,7 @@
       "homeAbbr": "PHI",
       "homeName": "Philadelphia Flyers",
       "homeScore": "0",
-      "homeRecord": "14-17-6",
+      "homeRecord": "15-17-6",
       "oddsDetails": "CBJ -115",
       "overUnder": 5.5
     },
@@ -1958,7 +1958,7 @@
       "homeName": "Vancouver Canucks",
       "homeScore": "0",
       "homeRecord": "7-29-2",
-      "oddsDetails": "UTAH -270",
+      "oddsDetails": "UTAH -278",
       "overUnder": 6.5
     },
     {
@@ -2010,7 +2010,7 @@
       "awayAbbr": "BOS",
       "awayName": "Boston Bruins",
       "awayScore": "0",
-      "awayRecord": "19-15-1",
+      "awayRecord": "19-16-1",
       "homeAbbr": "NYI",
       "homeName": "New York Islanders",
       "homeScore": "0",
@@ -2207,13 +2207,13 @@
       "gfg": "2.92",
       "gag": "3.00"
     },
-    "BOS": {
-      "gfg": "3.43",
-      "gag": "3.14"
-    },
     "BUF": {
       "gfg": "3.20",
       "gag": "3.31"
+    },
+    "BOS": {
+      "gfg": "3.36",
+      "gag": "3.17"
     },
     "TOR": {
       "gfg": "2.84",
@@ -2244,8 +2244,8 @@
       "gag": "3.39"
     },
     "PHI": {
-      "gfg": "2.73",
-      "gag": "3.19"
+      "gfg": "2.76",
+      "gag": "3.13"
     },
     "CBJ": {
       "gfg": "2.74",
@@ -2343,7 +2343,7 @@
     "SEA": 2,
     "DET": 0,
     "PHI": 0,
-    "BOS": 1,
+    "BOS": 2,
     "TOR": 2,
     "CHI": 2,
     "COL": 1,
@@ -3462,14 +3462,14 @@
     "401892971_TBL": {
       "name": "M. Sogaard",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892971_DET": {
-      "name": "J. Gibson",
+      "name": "M. Postava",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892973_DAL": {
       "name": "C. DeSmith",
@@ -3478,22 +3478,22 @@
       "source": "ESPN-STRICT"
     },
     "401892973_WPG": {
-      "name": "N. Daws",
+      "name": "S. Skinner",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892972_LAK": {
       "name": "C. George",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892972_BUF": {
       "name": "U. Luukkonen",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892974_NSH": {
       "name": "J. Annunen",
@@ -3516,8 +3516,8 @@
     "401892975_NYI": {
       "name": "I. Sorokin",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892976_ANA": {
       "name": "L. Dostal",
@@ -3574,7 +3574,7 @@
       "source": "UNVERIFIED-PROB"
     },
     "401892980_PHI": {
-      "name": "A. Kolosov",
+      "name": "J. Woll",
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
@@ -3790,8 +3790,8 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 0
+        "outForwards": 4,
+        "outDefense": 1
       },
       "home": {
         "missingTop6": false,
@@ -3813,7 +3813,7 @@
         "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 2
       }
     },
@@ -3829,7 +3829,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 4,
         "outDefense": 1
       }
     },
@@ -3858,10 +3858,10 @@
         "outDefense": 0
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 1
       }
     },
@@ -3973,7 +3973,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 4,
         "outDefense": 1
       }
     },
@@ -3982,7 +3982,7 @@
         "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 2
       },
       "home": {
@@ -4069,8 +4069,8 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 0
+        "outForwards": 4,
+        "outDefense": 1
       }
     },
     "401892991": {
