@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-22T06:46:30.388Z",
+  "updatedAt": "2026-12-22T15:54:19.870Z",
   "feedSource": "ESPN",
   "gameCount": 102,
-  "verifiedStarterCount": 185,
+  "verifiedStarterCount": 186,
   "games": [
     {
       "id": "401892894",
@@ -1768,7 +1768,7 @@
       "homeName": "New York Islanders",
       "homeScore": "0",
       "homeRecord": "17-12-7",
-      "oddsDetails": "BOS -110",
+      "oddsDetails": "BOS -115",
       "overUnder": 6.5
     },
     {
@@ -1806,7 +1806,7 @@
       "homeName": "Pittsburgh Penguins",
       "homeScore": "0",
       "homeRecord": "15-18-3",
-      "oddsDetails": "BUF -118",
+      "oddsDetails": "BUF -122",
       "overUnder": 6.5
     },
     {
@@ -1863,8 +1863,8 @@
       "homeName": "Nashville Predators",
       "homeScore": "0",
       "homeRecord": "19-10-7",
-      "oddsDetails": "NSH -155",
-      "overUnder": 5.5
+      "oddsDetails": "NSH -175",
+      "overUnder": 6.5
     },
     {
       "id": "401892990",
@@ -1902,7 +1902,7 @@
       "homeScore": "0",
       "homeRecord": "24-7-7",
       "oddsDetails": "MIN -192",
-      "overUnder": 5.5
+      "overUnder": 6.5
     },
     {
       "id": "401892993",
@@ -1920,7 +1920,7 @@
       "homeName": "Anaheim Ducks",
       "homeScore": "0",
       "homeRecord": "17-18-3",
-      "oddsDetails": "VGK -122",
+      "oddsDetails": "VGK -118",
       "overUnder": 6.5
     },
     {
@@ -3262,8 +3262,8 @@
     "401892988_TOR": {
       "name": "A. Stolarz",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892988_DET": {
       "name": "M. Postava",
@@ -3374,10 +3374,10 @@
         "outDefense": 0
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 0,
         "outDefense": 0
       }
     },
