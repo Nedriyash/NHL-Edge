@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-22T21:29:18.993Z",
+  "updatedAt": "2026-12-23T02:25:08.695Z",
   "feedSource": "ESPN",
   "gameCount": 102,
-  "verifiedStarterCount": 200,
+  "verifiedStarterCount": 203,
   "games": [
     {
       "id": "401892894",
@@ -1739,18 +1739,18 @@
       "etDate": "2026-12-22",
       "phtDate": "2026-12-23",
       "phtTime": "08:00 AM",
-      "state": "pre",
-      "statusText": "12/22 - 7:00 PM EST",
+      "state": "in",
+      "statusText": "10:17 - 3rd",
       "awayAbbr": "STL",
       "awayName": "St. Louis Blues",
-      "awayScore": "0",
+      "awayScore": "1",
       "awayRecord": "20-14-4",
       "homeAbbr": "TBL",
       "homeName": "Tampa Bay Lightning",
       "homeScore": "0",
       "homeRecord": "20-12-4",
-      "oddsDetails": "TB -238",
-      "overUnder": 5.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892984",
@@ -1758,18 +1758,18 @@
       "etDate": "2026-12-22",
       "phtDate": "2026-12-23",
       "phtTime": "08:00 AM",
-      "state": "pre",
-      "statusText": "12/22 - 7:00 PM EST",
+      "state": "in",
+      "statusText": "10:18 - 3rd",
       "awayAbbr": "BOS",
       "awayName": "Boston Bruins",
-      "awayScore": "0",
+      "awayScore": "2",
       "awayRecord": "19-16-1",
       "homeAbbr": "NYI",
       "homeName": "New York Islanders",
-      "homeScore": "0",
+      "homeScore": "4",
       "homeRecord": "17-12-7",
-      "oddsDetails": "BOS -115",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892985",
@@ -1777,18 +1777,18 @@
       "etDate": "2026-12-22",
       "phtDate": "2026-12-23",
       "phtTime": "08:00 AM",
-      "state": "pre",
-      "statusText": "12/22 - 7:00 PM EST",
+      "state": "in",
+      "statusText": "7:56 - 3rd",
       "awayAbbr": "NJD",
       "awayName": "New Jersey Devils",
-      "awayScore": "0",
+      "awayScore": "2",
       "awayRecord": "27-10-0",
       "homeAbbr": "NYR",
       "homeName": "New York Rangers",
-      "homeScore": "0",
+      "homeScore": "3",
       "homeRecord": "18-16-3",
-      "oddsDetails": "NJ -162",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892986",
@@ -1796,18 +1796,18 @@
       "etDate": "2026-12-22",
       "phtDate": "2026-12-23",
       "phtTime": "08:00 AM",
-      "state": "pre",
-      "statusText": "12/22 - 7:00 PM EST",
+      "state": "in",
+      "statusText": "6:08 - 3rd",
       "awayAbbr": "BUF",
       "awayName": "Buffalo Sabres",
-      "awayScore": "0",
+      "awayScore": "4",
       "awayRecord": "18-13-5",
       "homeAbbr": "PIT",
       "homeName": "Pittsburgh Penguins",
-      "homeScore": "0",
+      "homeScore": "3",
       "homeRecord": "15-18-3",
-      "oddsDetails": "BUF -118",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892987",
@@ -1815,18 +1815,18 @@
       "etDate": "2026-12-22",
       "phtDate": "2026-12-23",
       "phtTime": "08:00 AM",
-      "state": "pre",
-      "statusText": "12/22 - 7:00 PM EST",
+      "state": "in",
+      "statusText": "3:04 - 3rd",
       "awayAbbr": "MTL",
       "awayName": "Montreal Canadiens",
-      "awayScore": "0",
+      "awayScore": "3",
       "awayRecord": "18-12-7",
       "homeAbbr": "CBJ",
       "homeName": "Columbus Blue Jackets",
-      "homeScore": "0",
+      "homeScore": "3",
       "homeRecord": "17-17-1",
-      "oddsDetails": "MTL -162",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892988",
@@ -1834,18 +1834,18 @@
       "etDate": "2026-12-22",
       "phtDate": "2026-12-23",
       "phtTime": "08:00 AM",
-      "state": "pre",
-      "statusText": "12/22 - 7:00 PM EST",
+      "state": "in",
+      "statusText": "3:20 - 3rd",
       "awayAbbr": "TOR",
       "awayName": "Toronto Maple Leafs",
-      "awayScore": "0",
+      "awayScore": "2",
       "awayRecord": "12-20-6",
       "homeAbbr": "DET",
       "homeName": "Detroit Red Wings",
-      "homeScore": "0",
+      "homeScore": "4",
       "homeRecord": "13-18-5",
-      "oddsDetails": "DET -155",
-      "overUnder": 5.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892989",
@@ -1853,18 +1853,18 @@
       "etDate": "2026-12-22",
       "phtDate": "2026-12-23",
       "phtTime": "09:00 AM",
-      "state": "pre",
-      "statusText": "12/22 - 8:00 PM EST",
+      "state": "in",
+      "statusText": "9:25 - 2nd",
       "awayAbbr": "WPG",
       "awayName": "Winnipeg Jets",
-      "awayScore": "0",
+      "awayScore": "1",
       "awayRecord": "18-15-5",
       "homeAbbr": "NSH",
       "homeName": "Nashville Predators",
       "homeScore": "0",
       "homeRecord": "19-10-7",
-      "oddsDetails": "NSH -166",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892990",
@@ -1872,18 +1872,18 @@
       "etDate": "2026-12-22",
       "phtDate": "2026-12-23",
       "phtTime": "09:00 AM",
-      "state": "pre",
-      "statusText": "12/22 - 8:00 PM EST",
+      "state": "in",
+      "statusText": "10:09 - 2nd",
       "awayAbbr": "CGY",
       "awayName": "Calgary Flames",
       "awayScore": "0",
       "awayRecord": "14-19-4",
       "homeAbbr": "DAL",
       "homeName": "Dallas Stars",
-      "homeScore": "0",
+      "homeScore": "3",
       "homeRecord": "21-12-2",
-      "oddsDetails": "DAL -230",
-      "overUnder": 5.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892991",
@@ -1891,18 +1891,18 @@
       "etDate": "2026-12-22",
       "phtDate": "2026-12-23",
       "phtTime": "09:00 AM",
-      "state": "pre",
-      "statusText": "12/22 - 8:00 PM EST",
+      "state": "in",
+      "statusText": "15:11 - 2nd",
       "awayAbbr": "LAK",
       "awayName": "Los Angeles Kings",
-      "awayScore": "0",
+      "awayScore": "5",
       "awayRecord": "14-17-3",
       "homeAbbr": "MIN",
       "homeName": "Minnesota Wild",
-      "homeScore": "0",
+      "homeScore": "3",
       "homeRecord": "24-7-7",
-      "oddsDetails": "MIN -205",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401892993",
@@ -1920,7 +1920,7 @@
       "homeName": "Anaheim Ducks",
       "homeScore": "0",
       "homeRecord": "17-18-3",
-      "oddsDetails": "VGK -118",
+      "oddsDetails": "VGK -115",
       "overUnder": 6.5
     },
     {
@@ -3214,8 +3214,8 @@
     "401892984_BOS": {
       "name": "J. Swayman",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892984_NYI": {
       "name": "S. Varlamov",
@@ -3256,11 +3256,11 @@
     "401892987_CBJ": {
       "name": "J. Greaves",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892988_TOR": {
-      "name": "A. Stolarz",
+      "name": "S. Bobrovsky",
       "sv": null,
       "confirmed": true,
       "source": "ESPN-STRICT"
@@ -3274,8 +3274,8 @@
     "401892989_WPG": {
       "name": "S. Skinner",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401892989_NSH": {
       "name": "J. Saros",
