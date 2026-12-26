@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T05:57:02.745Z",
+  "updatedAt": "2026-12-26T13:10:10.640Z",
   "feedSource": "ESPN",
   "gameCount": 95,
   "verifiedStarterCount": 140,
@@ -1369,7 +1369,7 @@
       "homeName": "Boston Bruins",
       "homeScore": "0",
       "homeRecord": "19-17-1",
-      "oddsDetails": "BOS -125",
+      "oddsDetails": "BOS -130",
       "overUnder": 6.5
     },
     {
@@ -1407,7 +1407,7 @@
       "homeName": "Montreal Canadiens",
       "homeScore": "0",
       "homeRecord": "18-12-8",
-      "oddsDetails": "MTL -192",
+      "oddsDetails": "MTL -185",
       "overUnder": 6.5
     },
     {
@@ -1445,7 +1445,7 @@
       "homeName": "Nashville Predators",
       "homeScore": "0",
       "homeRecord": "19-10-8",
-      "oddsDetails": "NSH -148",
+      "oddsDetails": "NSH -142",
       "overUnder": 5.5
     },
     {
@@ -1464,7 +1464,7 @@
       "homeName": "Minnesota Wild",
       "homeScore": "0",
       "homeRecord": "24-8-7",
-      "oddsDetails": "MIN -198",
+      "oddsDetails": "MIN -205",
       "overUnder": 6.5
     },
     {
@@ -3126,7 +3126,7 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       }
     },
@@ -3164,11 +3164,11 @@
     },
     "401892997": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 2
+        "outForwards": 0,
+        "outDefense": 3
       },
       "home": {
         "missingTop6": false,
@@ -3228,10 +3228,10 @@
     },
     "401893001": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 1
       },
       "home": {
@@ -3292,10 +3292,10 @@
     },
     "401893005": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 0
       },
       "home": {
@@ -3327,7 +3327,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 1
       },
       "home": {
@@ -3335,7 +3335,7 @@
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 1
+        "outDefense": 0
       }
     },
     "401893008": {
@@ -3446,7 +3446,7 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       }
     },
@@ -3491,10 +3491,10 @@
         "outDefense": 0
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 1
       }
     },
