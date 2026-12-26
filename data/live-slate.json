@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T19:51:42.937Z",
+  "updatedAt": "2026-12-26T00:02:05.176Z",
   "feedSource": "ESPN",
   "gameCount": 92,
   "verifiedStarterCount": 148,
@@ -3136,11 +3136,11 @@
     },
     "401893001": {
       "away": {
-        "missingTop6": false,
-        "missingTopD": true,
+        "missingTop6": true,
+        "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 2
+        "outForwards": 2,
+        "outDefense": 1
       },
       "home": {
         "missingTop6": false,
