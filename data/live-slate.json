@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T05:50:09.901Z",
+  "updatedAt": "2026-12-27T13:23:08.137Z",
   "feedSource": "ESPN",
   "gameCount": 101,
   "verifiedStarterCount": 152,
@@ -1464,7 +1464,7 @@
       "homeName": "Chicago Blackhawks",
       "homeScore": "0",
       "homeRecord": "13-21-2",
-      "oddsDetails": "PHI -155",
+      "oddsDetails": "PHI -135",
       "overUnder": 5.5
     },
     {
@@ -3312,10 +3312,10 @@
         "outDefense": 1
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 0
       }
     },
@@ -3353,10 +3353,10 @@
     },
     "401892997": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 0,
         "outDefense": 2
       },
       "home": {
@@ -3420,7 +3420,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 1
       },
       "home": {
@@ -3481,10 +3481,10 @@
     },
     "401893005": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 0
       },
       "home": {
@@ -3516,7 +3516,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 1
       },
       "home": {
@@ -3524,7 +3524,7 @@
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 1
+        "outDefense": 0
       }
     },
     "401893008": {
@@ -3632,10 +3632,10 @@
         "outDefense": 0
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 0
       }
     },
@@ -3683,7 +3683,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 1
       }
     },
@@ -3763,7 +3763,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 1
       }
     },
@@ -3821,7 +3821,7 @@
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 1
+        "outDefense": 0
       },
       "home": {
         "missingTop6": false,
@@ -3849,10 +3849,10 @@
     },
     "401893028": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 0
       },
       "home": {
@@ -3865,10 +3865,10 @@
     },
     "401893029": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 0,
         "outDefense": 2
       },
       "home": {
