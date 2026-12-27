@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-27T13:23:08.137Z",
+  "updatedAt": "2026-12-27T18:53:33.913Z",
   "feedSource": "ESPN",
   "gameCount": 101,
-  "verifiedStarterCount": 152,
+  "verifiedStarterCount": 156,
   "games": [
     {
       "id": "401892931",
@@ -1464,7 +1464,7 @@
       "homeName": "Chicago Blackhawks",
       "homeScore": "0",
       "homeRecord": "13-21-2",
-      "oddsDetails": "PHI -135",
+      "oddsDetails": "PHI -142",
       "overUnder": 5.5
     },
     {
@@ -1483,7 +1483,7 @@
       "homeName": "St. Louis Blues",
       "homeScore": "0",
       "homeRecord": "21-14-4",
-      "oddsDetails": "STL -130",
+      "oddsDetails": "STL -135",
       "overUnder": 6.5
     },
     {
@@ -1502,7 +1502,7 @@
       "homeName": "Columbus Blue Jackets",
       "homeScore": "0",
       "homeRecord": "18-18-1",
-      "oddsDetails": "EDM -175",
+      "oddsDetails": "EDM -180",
       "overUnder": 6.5
     },
     {
@@ -1521,7 +1521,7 @@
       "homeName": "Montreal Canadiens",
       "homeScore": "0",
       "homeRecord": "19-12-8",
-      "oddsDetails": "DAL -115",
+      "oddsDetails": "DAL -118",
       "overUnder": 5.5
     },
     {
@@ -1540,7 +1540,7 @@
       "homeName": "New Jersey Devils",
       "homeScore": "0",
       "homeRecord": "27-12-0",
-      "oddsDetails": "NJ -205",
+      "oddsDetails": "NJ -198",
       "overUnder": 6.5
     },
     {
@@ -1597,8 +1597,8 @@
       "homeName": "Minnesota Wild",
       "homeScore": "0",
       "homeRecord": "24-9-7",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "MIN -142",
+      "overUnder": 6.5
     },
     {
       "id": "401893013",
@@ -1616,8 +1616,8 @@
       "homeName": "Buffalo Sabres",
       "homeScore": "0",
       "homeRecord": "20-13-5",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "BUF -148",
+      "overUnder": 6.5
     },
     {
       "id": "401893014",
@@ -1635,8 +1635,8 @@
       "homeName": "Florida Panthers",
       "homeScore": "0",
       "homeRecord": "22-11-5",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "FLA -175",
+      "overUnder": 6.5
     },
     {
       "id": "401893015",
@@ -1654,8 +1654,8 @@
       "homeName": "Washington Capitals",
       "homeScore": "0",
       "homeRecord": "20-15-0",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "WSH -155",
+      "overUnder": 6.5
     },
     {
       "id": "401893016",
@@ -1673,8 +1673,8 @@
       "homeName": "Carolina Hurricanes",
       "homeScore": "0",
       "homeRecord": "28-6-3",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "CAR -185",
+      "overUnder": 6.5
     },
     {
       "id": "401893017",
@@ -1692,8 +1692,8 @@
       "homeName": "Winnipeg Jets",
       "homeScore": "0",
       "homeRecord": "20-15-5",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "WPG -142",
+      "overUnder": 6.5
     },
     {
       "id": "401893018",
@@ -1711,8 +1711,8 @@
       "homeName": "Vancouver Canucks",
       "homeScore": "0",
       "homeRecord": "8-30-2",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "LA -230",
+      "overUnder": 6.5
     },
     {
       "id": "401893019",
@@ -3004,8 +3004,8 @@
     "401893005_PHI": {
       "name": "J. Woll",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401893005_CHI": {
       "name": "S. Knight",
@@ -3028,8 +3028,8 @@
     "401893006_EDM": {
       "name": "D. Levi",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401893006_CBJ": {
       "name": "C. Talbot",
@@ -3040,8 +3040,8 @@
     "401893008_DAL": {
       "name": "J. Oettinger",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401893008_MTL": {
       "name": "J. Fowler",
@@ -3050,7 +3050,7 @@
       "source": "UNVERIFIED-PROB"
     },
     "401893009_BOS": {
-      "name": "J. Swayman",
+      "name": "M. DiPietro",
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
@@ -3064,11 +3064,11 @@
     "401893010_OTT": {
       "name": "L. Ullmark",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401893010_NYI": {
-      "name": "I. Sorokin",
+      "name": "S. Varlamov",
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
@@ -3278,7 +3278,7 @@
       "source": "UNVERIFIED-PROB"
     },
     "401893028_PHI": {
-      "name": "J. Woll",
+      "name": "D. Vladar",
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
@@ -3303,182 +3303,6 @@
     }
   },
   "autoInjuries": {
-    "401892994": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 1
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 0
-      }
-    },
-    "401892995": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": true,
-        "outForwards": 3,
-        "outDefense": 1
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": true,
-        "missingG1": true,
-        "outForwards": 1,
-        "outDefense": 3
-      }
-    },
-    "401892996": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": true,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 2
-      },
-      "home": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": true,
-        "outForwards": 2,
-        "outDefense": 1
-      }
-    },
-    "401892997": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": true,
-        "missingG1": false,
-        "outForwards": 0,
-        "outDefense": 2
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 1
-      }
-    },
-    "401892998": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 0
-      },
-      "home": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 1
-      }
-    },
-    "401892999": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": true,
-        "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 2
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 0,
-        "outDefense": 0
-      }
-    },
-    "401893000": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 0
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 0,
-        "outDefense": 0
-      }
-    },
-    "401893001": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 1
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 0
-      }
-    },
-    "401893002": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 1
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": true,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 2
-      }
-    },
-    "401893003": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 1
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": true,
-        "outForwards": 0,
-        "outDefense": 0
-      }
-    },
-    "401893004": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 1
-      },
-      "home": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": true,
-        "outForwards": 3,
-        "outDefense": 0
-      }
-    },
     "401893005": {
       "away": {
         "missingTop6": false,
@@ -3504,10 +3328,10 @@
         "outDefense": 0
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 0
       }
     },
@@ -3532,14 +3356,14 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 5,
+        "outForwards": 4,
         "outDefense": 0
       },
       "home": {
-        "missingTop6": false,
+        "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 3,
         "outDefense": 1
       }
     },
@@ -3570,7 +3394,7 @@
       "home": {
         "missingTop6": true,
         "missingTopD": false,
-        "missingG1": true,
+        "missingG1": false,
         "outForwards": 3,
         "outDefense": 1
       }
@@ -3593,11 +3417,11 @@
     },
     "401893012": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 1
+        "outForwards": 1,
+        "outDefense": 0
       },
       "home": {
         "missingTop6": false,
@@ -3609,16 +3433,16 @@
     },
     "401893013": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 0
       },
       "home": {
         "missingTop6": true,
         "missingTopD": false,
-        "missingG1": true,
+        "missingG1": false,
         "outForwards": 2,
         "outDefense": 1
       }
@@ -3635,7 +3459,7 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       }
     },
@@ -3648,10 +3472,10 @@
         "outDefense": 0
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 1
       }
     },
@@ -3676,14 +3500,14 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": true,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 0
       },
       "home": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 1
       }
     },
@@ -3705,17 +3529,17 @@
     },
     "401893019": {
       "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 0
-      },
-      "home": {
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
+        "outDefense": 0
+      },
+      "home": {
+        "missingTop6": true,
+        "missingTopD": false,
+        "missingG1": false,
+        "outForwards": 3,
         "outDefense": 1
       }
     },
@@ -3724,7 +3548,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 5,
+        "outForwards": 4,
         "outDefense": 0
       },
       "home": {
@@ -3753,10 +3577,10 @@
     },
     "401893022": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 0
       },
       "home": {
@@ -3777,19 +3601,19 @@
       },
       "home": {
         "missingTop6": true,
-        "missingTopD": true,
-        "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 2
-      }
-    },
-    "401893024": {
-      "away": {
-        "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
         "outDefense": 1
+      }
+    },
+    "401893024": {
+      "away": {
+        "missingTop6": false,
+        "missingTopD": false,
+        "missingG1": false,
+        "outForwards": 1,
+        "outDefense": 0
       },
       "home": {
         "missingTop6": false,
@@ -3804,15 +3628,15 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": true,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 0
       },
       "home": {
         "missingTop6": false,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 2
+        "outDefense": 1
       }
     },
     "401893026": {
