@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-30T23:41:46.012Z",
+  "updatedAt": "2026-12-31T01:04:53.561Z",
   "feedSource": "ESPN",
   "gameCount": 96,
-  "verifiedStarterCount": 166,
+  "verifiedStarterCount": 167,
   "games": [
     {
       "id": "401891810",
@@ -1511,18 +1511,18 @@
       "etDate": "2026-12-30",
       "phtDate": "2026-12-31",
       "phtTime": "08:00 AM",
-      "state": "pre",
-      "statusText": "12/30 - 7:00 PM EST",
+      "state": "in",
+      "statusText": "End of 1st",
       "awayAbbr": "BUF",
       "awayName": "Buffalo Sabres",
-      "awayScore": "0",
+      "awayScore": "3",
       "awayRecord": "20-14-5",
       "homeAbbr": "FLA",
       "homeName": "Florida Panthers",
-      "homeScore": "0",
+      "homeScore": "1",
       "homeRecord": "23-11-5",
-      "oddsDetails": "FLA -198",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401893032",
@@ -1530,18 +1530,18 @@
       "etDate": "2026-12-30",
       "phtDate": "2026-12-31",
       "phtTime": "08:30 AM",
-      "state": "pre",
-      "statusText": "12/30 - 7:30 PM EST",
+      "state": "in",
+      "statusText": "10:35 - 1st",
       "awayAbbr": "EDM",
       "awayName": "Edmonton Oilers",
-      "awayScore": "0",
+      "awayScore": "2",
       "awayRecord": "28-9-4",
       "homeAbbr": "BOS",
       "homeName": "Boston Bruins",
-      "homeScore": "0",
+      "homeScore": "1",
       "homeRecord": "21-17-1",
-      "oddsDetails": "EDM -135",
-      "overUnder": 6.5
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401893033",
@@ -2981,8 +2981,8 @@
     "401893034_TOR": {
       "name": "S. Bobrovsky",
       "sv": null,
-      "confirmed": false,
-      "source": "UNVERIFIED-PROB"
+      "confirmed": true,
+      "source": "ESPN-STRICT"
     },
     "401893034_LAK": {
       "name": "A. Forsberg",
@@ -3177,22 +3177,22 @@
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 2,
-        "outDefense": 0
+        "outDefense": 1
       }
     },
     "401893031": {
       "away": {
         "missingTop6": true,
-        "missingTopD": true,
+        "missingTopD": false,
         "missingG1": false,
         "outForwards": 3,
-        "outDefense": 2
+        "outDefense": 1
       },
       "home": {
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       }
     },
@@ -3230,10 +3230,10 @@
     },
     "401893034": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": true,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 0,
         "outDefense": 2
       },
       "home": {
@@ -3314,7 +3314,7 @@
         "missingTopD": false,
         "missingG1": false,
         "outForwards": 1,
-        "outDefense": 1
+        "outDefense": 0
       },
       "home": {
         "missingTop6": false,
@@ -3326,10 +3326,10 @@
     },
     "401893040": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 0
       },
       "home": {
@@ -3345,7 +3345,7 @@
         "missingTop6": true,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 3,
+        "outForwards": 2,
         "outDefense": 1
       },
       "home": {
@@ -3361,7 +3361,7 @@
         "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 1,
+        "outForwards": 0,
         "outDefense": 0
       },
       "home": {
@@ -3406,10 +3406,10 @@
     },
     "401893045": {
       "away": {
-        "missingTop6": true,
+        "missingTop6": false,
         "missingTopD": false,
         "missingG1": false,
-        "outForwards": 2,
+        "outForwards": 1,
         "outDefense": 0
       },
       "home": {
