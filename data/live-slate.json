@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T06:58:40.245Z",
+  "updatedAt": "2027-01-01T16:43:37.995Z",
   "feedSource": "ESPN",
   "gameCount": 98,
   "verifiedStarterCount": 151,
@@ -1426,7 +1426,7 @@
       "homeName": "Nashville Predators",
       "homeScore": "0",
       "homeRecord": "21-10-9",
-      "oddsDetails": "FLA -125",
+      "oddsDetails": "FLA -142",
       "overUnder": 6.5
     },
     {
@@ -1445,7 +1445,7 @@
       "homeName": "Chicago Blackhawks",
       "homeScore": "0",
       "homeRecord": "14-22-2",
-      "oddsDetails": "BOS -155",
+      "oddsDetails": "BOS -142",
       "overUnder": 6.5
     },
     {
@@ -1483,7 +1483,7 @@
       "homeName": "San Jose Sharks",
       "homeScore": "0",
       "homeRecord": "21-19-3",
-      "oddsDetails": "PHI -112",
+      "oddsDetails": "SJ -118",
       "overUnder": 6.5
     },
     {
@@ -1502,7 +1502,7 @@
       "homeName": "Pittsburgh Penguins",
       "homeScore": "0",
       "homeRecord": "15-22-3",
-      "oddsDetails": "MIN -192",
+      "oddsDetails": "MIN -218",
       "overUnder": 6.5
     },
     {
@@ -1521,8 +1521,8 @@
       "homeName": "Florida Panthers",
       "homeScore": "0",
       "homeRecord": "24-11-5",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "FLA -122",
+      "overUnder": 6.5
     },
     {
       "id": "401893047",
@@ -1540,8 +1540,8 @@
       "homeName": "Detroit Red Wings",
       "homeScore": "0",
       "homeRecord": "15-21-5",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "EDM -142",
+      "overUnder": 6.5
     },
     {
       "id": "401893049",
@@ -1559,8 +1559,8 @@
       "homeName": "Tampa Bay Lightning",
       "homeScore": "0",
       "homeRecord": "20-15-6",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "TB -122",
+      "overUnder": 6.5
     },
     {
       "id": "401893050",
@@ -1578,8 +1578,8 @@
       "homeName": "Washington Capitals",
       "homeScore": "0",
       "homeRecord": "23-15-0",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "WSH -135",
+      "overUnder": 6.5
     },
     {
       "id": "401893051",
@@ -1597,8 +1597,8 @@
       "homeName": "Carolina Hurricanes",
       "homeScore": "0",
       "homeRecord": "31-6-3",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "CAR -325",
+      "overUnder": 6.5
     },
     {
       "id": "401893052",
@@ -1616,8 +1616,8 @@
       "homeName": "Columbus Blue Jackets",
       "homeScore": "0",
       "homeRecord": "19-19-2",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "CBJ -142",
+      "overUnder": 6.5
     },
     {
       "id": "401893053",
@@ -1635,8 +1635,8 @@
       "homeName": "Minnesota Wild",
       "homeScore": "0",
       "homeRecord": "25-9-7",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "MIN -155",
+      "overUnder": 6.5
     },
     {
       "id": "401893054",
@@ -1654,8 +1654,8 @@
       "homeName": "Winnipeg Jets",
       "homeScore": "0",
       "homeRecord": "20-17-5",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "WPG -180",
+      "overUnder": 6.5
     },
     {
       "id": "401893055",
@@ -1673,8 +1673,8 @@
       "homeName": "San Jose Sharks",
       "homeScore": "0",
       "homeRecord": "21-19-3",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "TOR -135",
+      "overUnder": 6.5
     },
     {
       "id": "401893056",
@@ -1692,8 +1692,8 @@
       "homeName": "Dallas Stars",
       "homeScore": "0",
       "homeRecord": "22-14-3",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "DAL -340",
+      "overUnder": 5.5
     },
     {
       "id": "401893057",
@@ -1711,8 +1711,8 @@
       "homeName": "Los Angeles Kings",
       "homeScore": "0",
       "homeRecord": "18-17-3",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "LA -120",
+      "overUnder": 6.5
     },
     {
       "id": "401893058",
@@ -1730,8 +1730,8 @@
       "homeName": "Utah Mammoth",
       "homeScore": "0",
       "homeRecord": "22-15-5",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "UTAH -340",
+      "overUnder": 6.5
     },
     {
       "id": "401893059",
@@ -1749,8 +1749,8 @@
       "homeName": "Vegas Golden Knights",
       "homeScore": "0",
       "homeRecord": "21-10-11",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "COL -135",
+      "overUnder": 6.5
     },
     {
       "id": "401893060",
@@ -1768,8 +1768,8 @@
       "homeName": "Seattle Kraken",
       "homeScore": "0",
       "homeRecord": "16-15-7",
-      "oddsDetails": "",
-      "overUnder": null
+      "oddsDetails": "NYI -125",
+      "overUnder": 6.5
     },
     {
       "id": "401893061",
@@ -3210,134 +3210,6 @@
     }
   },
   "autoInjuries": {
-    "401891812": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 0,
-        "outDefense": 0
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 1
-      }
-    },
-    "401893035": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 1
-      },
-      "home": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 0
-      }
-    },
-    "401893036": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 0,
-        "outDefense": 0
-      },
-      "home": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 0
-      }
-    },
-    "401893037": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 1
-      },
-      "home": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 3,
-        "outDefense": 1
-      }
-    },
-    "401893038": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 0
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 0
-      }
-    },
-    "401893039": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 0
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 1
-      }
-    },
-    "401893040": {
-      "away": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 1,
-        "outDefense": 0
-      },
-      "home": {
-        "missingTop6": false,
-        "missingTopD": false,
-        "missingG1": true,
-        "outForwards": 0,
-        "outDefense": 1
-      }
-    },
-    "401893041": {
-      "away": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 2,
-        "outDefense": 1
-      },
-      "home": {
-        "missingTop6": true,
-        "missingTopD": false,
-        "missingG1": false,
-        "outForwards": 4,
-        "outDefense": 0
-      }
-    },
     "401893042": {
       "away": {
         "missingTop6": false,
