@@ -1,180 +1,9 @@
 {
-  "updatedAt": "2026-12-31T23:38:47.218Z",
+  "updatedAt": "2027-01-01T06:58:40.245Z",
   "feedSource": "ESPN",
-  "gameCount": 102,
-  "verifiedStarterCount": 169,
+  "gameCount": 98,
+  "verifiedStarterCount": 151,
   "games": [
-    {
-      "id": "401892961",
-      "utcDate": "2026-12-19T17:00Z",
-      "etDate": "2026-12-19",
-      "phtDate": "2026-12-20",
-      "phtTime": "01:00 AM",
-      "state": "post",
-      "statusText": "Final",
-      "awayAbbr": "BOS",
-      "awayName": "Boston Bruins",
-      "awayScore": "2",
-      "awayRecord": "19-15-1",
-      "homeAbbr": "NJD",
-      "homeName": "New Jersey Devils",
-      "homeScore": "5",
-      "homeRecord": "27-9-0",
-      "oddsDetails": "",
-      "overUnder": null
-    },
-    {
-      "id": "401892962",
-      "utcDate": "2026-12-19T18:00Z",
-      "etDate": "2026-12-19",
-      "phtDate": "2026-12-20",
-      "phtTime": "02:00 AM",
-      "state": "post",
-      "statusText": "Final",
-      "awayAbbr": "CGY",
-      "awayName": "Calgary Flames",
-      "awayScore": "1",
-      "awayRecord": "14-19-4",
-      "homeAbbr": "FLA",
-      "homeName": "Florida Panthers",
-      "homeScore": "4",
-      "homeRecord": "21-10-5",
-      "oddsDetails": "",
-      "overUnder": null
-    },
-    {
-      "id": "401892963",
-      "utcDate": "2026-12-19T20:30Z",
-      "etDate": "2026-12-19",
-      "phtDate": "2026-12-20",
-      "phtTime": "04:30 AM",
-      "state": "post",
-      "statusText": "Final/OT",
-      "awayAbbr": "UTA",
-      "awayName": "Utah Mammoth",
-      "awayScore": "2",
-      "awayRecord": "20-13-5",
-      "homeAbbr": "EDM",
-      "homeName": "Edmonton Oilers",
-      "homeScore": "3",
-      "homeRecord": "26-8-4",
-      "oddsDetails": "",
-      "overUnder": null
-    },
-    {
-      "id": "401892964",
-      "utcDate": "2026-12-20T00:00Z",
-      "etDate": "2026-12-19",
-      "phtDate": "2026-12-20",
-      "phtTime": "08:00 AM",
-      "state": "post",
-      "statusText": "Final",
-      "awayAbbr": "TBL",
-      "awayName": "Tampa Bay Lightning",
-      "awayScore": "5",
-      "awayRecord": "20-11-4",
-      "homeAbbr": "TOR",
-      "homeName": "Toronto Maple Leafs",
-      "homeScore": "1",
-      "homeRecord": "12-19-6",
-      "oddsDetails": "",
-      "overUnder": null
-    },
-    {
-      "id": "401892965",
-      "utcDate": "2026-12-20T00:00Z",
-      "etDate": "2026-12-19",
-      "phtDate": "2026-12-20",
-      "phtTime": "08:00 AM",
-      "state": "post",
-      "statusText": "Final",
-      "awayAbbr": "STL",
-      "awayName": "St. Louis Blues",
-      "awayScore": "5",
-      "awayRecord": "19-14-4",
-      "homeAbbr": "WSH",
-      "homeName": "Washington Capitals",
-      "homeScore": "2",
-      "homeRecord": "18-15-0",
-      "oddsDetails": "",
-      "overUnder": null
-    },
-    {
-      "id": "401892966",
-      "utcDate": "2026-12-20T00:00Z",
-      "etDate": "2026-12-19",
-      "phtDate": "2026-12-20",
-      "phtTime": "08:00 AM",
-      "state": "post",
-      "statusText": "Final/SO",
-      "awayAbbr": "LAK",
-      "awayName": "Los Angeles Kings",
-      "awayScore": "5",
-      "awayRecord": "14-16-3",
-      "homeAbbr": "CBJ",
-      "homeName": "Columbus Blue Jackets",
-      "homeScore": "6",
-      "homeRecord": "16-17-1",
-      "oddsDetails": "",
-      "overUnder": null
-    },
-    {
-      "id": "401892967",
-      "utcDate": "2026-12-20T00:00Z",
-      "etDate": "2026-12-19",
-      "phtDate": "2026-12-20",
-      "phtTime": "08:00 AM",
-      "state": "post",
-      "statusText": "Final/OT",
-      "awayAbbr": "MTL",
-      "awayName": "Montreal Canadiens",
-      "awayScore": "4",
-      "awayRecord": "18-12-7",
-      "homeAbbr": "MIN",
-      "homeName": "Minnesota Wild",
-      "homeScore": "3",
-      "homeRecord": "24-7-7",
-      "oddsDetails": "",
-      "overUnder": null
-    },
-    {
-      "id": "401892968",
-      "utcDate": "2026-12-20T00:00Z",
-      "etDate": "2026-12-19",
-      "phtDate": "2026-12-20",
-      "phtTime": "08:00 AM",
-      "state": "post",
-      "statusText": "Final",
-      "awayAbbr": "DAL",
-      "awayName": "Dallas Stars",
-      "awayScore": "2",
-      "awayRecord": "20-12-2",
-      "homeAbbr": "WPG",
-      "homeName": "Winnipeg Jets",
-      "homeScore": "4",
-      "homeRecord": "18-14-5",
-      "oddsDetails": "",
-      "overUnder": null
-    },
-    {
-      "id": "401892969",
-      "utcDate": "2026-12-20T03:00Z",
-      "etDate": "2026-12-19",
-      "phtDate": "2026-12-20",
-      "phtTime": "11:00 AM",
-      "state": "post",
-      "statusText": "Final",
-      "awayAbbr": "SJS",
-      "awayName": "San Jose Sharks",
-      "awayScore": "2",
-      "awayRecord": "18-18-3",
-      "homeAbbr": "VAN",
-      "homeName": "Vancouver Canucks",
-      "homeScore": "1",
-      "homeRecord": "7-29-2",
-      "oddsDetails": "",
-      "overUnder": null
-    },
     {
       "id": "401891811",
       "utcDate": "2026-12-20T13:00Z",
@@ -1530,16 +1359,16 @@
       "etDate": "2026-12-31",
       "phtDate": "2027-01-01",
       "phtTime": "07:00 AM",
-      "state": "in",
-      "statusText": "11:43 - 1st",
+      "state": "post",
+      "statusText": "Final",
       "awayAbbr": "COL",
       "awayName": "Colorado Avalanche",
-      "awayScore": "0",
-      "awayRecord": "23-10-5",
+      "awayScore": "1",
+      "awayRecord": "23-11-5",
       "homeAbbr": "UTA",
       "homeName": "Utah Mammoth",
-      "homeScore": "0",
-      "homeRecord": "21-15-5",
+      "homeScore": "2",
+      "homeRecord": "22-15-5",
       "oddsDetails": "",
       "overUnder": null
     },
@@ -1549,18 +1378,18 @@
       "etDate": "2026-12-31",
       "phtDate": "2027-01-01",
       "phtTime": "09:00 AM",
-      "state": "pre",
-      "statusText": "12/31 - 8:00 PM EST",
+      "state": "post",
+      "statusText": "Final",
       "awayAbbr": "WPG",
       "awayName": "Winnipeg Jets",
-      "awayScore": "0",
-      "awayRecord": "20-16-5",
+      "awayScore": "2",
+      "awayRecord": "20-17-5",
       "homeAbbr": "CGY",
       "homeName": "Calgary Flames",
-      "homeScore": "0",
-      "homeRecord": "16-20-4",
-      "oddsDetails": "WPG -135",
-      "overUnder": 6.5
+      "homeScore": "5",
+      "homeRecord": "17-20-4",
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401893041",
@@ -1568,18 +1397,18 @@
       "etDate": "2026-12-31",
       "phtDate": "2027-01-01",
       "phtTime": "10:00 AM",
-      "state": "pre",
-      "statusText": "12/31 - 9:00 PM EST",
+      "state": "post",
+      "statusText": "Final",
       "awayAbbr": "NYR",
       "awayName": "New York Rangers",
-      "awayScore": "0",
-      "awayRecord": "21-16-3",
+      "awayScore": "5",
+      "awayRecord": "22-16-3",
       "homeAbbr": "DAL",
       "homeName": "Dallas Stars",
-      "homeScore": "0",
-      "homeRecord": "22-13-3",
-      "oddsDetails": "DAL -135",
-      "overUnder": 6.5
+      "homeScore": "4",
+      "homeRecord": "22-14-3",
+      "oddsDetails": "",
+      "overUnder": null
     },
     {
       "id": "401893042",
@@ -1654,7 +1483,7 @@
       "homeName": "San Jose Sharks",
       "homeScore": "0",
       "homeRecord": "21-19-3",
-      "oddsDetails": "SJ -108",
+      "oddsDetails": "PHI -112",
       "overUnder": 6.5
     },
     {
@@ -1820,11 +1649,11 @@
       "awayAbbr": "CGY",
       "awayName": "Calgary Flames",
       "awayScore": "0",
-      "awayRecord": "16-20-4",
+      "awayRecord": "17-20-4",
       "homeAbbr": "WPG",
       "homeName": "Winnipeg Jets",
       "homeScore": "0",
-      "homeRecord": "20-16-5",
+      "homeRecord": "20-17-5",
       "oddsDetails": "",
       "overUnder": null
     },
@@ -1862,7 +1691,7 @@
       "homeAbbr": "DAL",
       "homeName": "Dallas Stars",
       "homeScore": "0",
-      "homeRecord": "22-13-3",
+      "homeRecord": "22-14-3",
       "oddsDetails": "",
       "overUnder": null
     },
@@ -1900,7 +1729,7 @@
       "homeAbbr": "UTA",
       "homeName": "Utah Mammoth",
       "homeScore": "0",
-      "homeRecord": "21-15-5",
+      "homeRecord": "22-15-5",
       "oddsDetails": "",
       "overUnder": null
     },
@@ -1915,7 +1744,7 @@
       "awayAbbr": "COL",
       "awayName": "Colorado Avalanche",
       "awayScore": "0",
-      "awayRecord": "23-10-5",
+      "awayRecord": "23-11-5",
       "homeAbbr": "VGK",
       "homeName": "Vegas Golden Knights",
       "homeScore": "0",
@@ -1935,6 +1764,101 @@
       "awayName": "New York Islanders",
       "awayScore": "0",
       "awayRecord": "19-14-7",
+      "homeAbbr": "SEA",
+      "homeName": "Seattle Kraken",
+      "homeScore": "0",
+      "homeRecord": "16-15-7",
+      "oddsDetails": "",
+      "overUnder": null
+    },
+    {
+      "id": "401893061",
+      "utcDate": "2027-01-03T20:00Z",
+      "etDate": "2027-01-03",
+      "phtDate": "2027-01-04",
+      "phtTime": "04:00 AM",
+      "state": "pre",
+      "statusText": "1/3 - 3:00 PM EST",
+      "awayAbbr": "EDM",
+      "awayName": "Edmonton Oilers",
+      "awayScore": "0",
+      "awayRecord": "29-9-4",
+      "homeAbbr": "PIT",
+      "homeName": "Pittsburgh Penguins",
+      "homeScore": "0",
+      "homeRecord": "15-22-3",
+      "oddsDetails": "",
+      "overUnder": null
+    },
+    {
+      "id": "401893062",
+      "utcDate": "2027-01-03T23:00Z",
+      "etDate": "2027-01-03",
+      "phtDate": "2027-01-04",
+      "phtTime": "07:00 AM",
+      "state": "pre",
+      "statusText": "1/3 - 6:00 PM EST",
+      "awayAbbr": "CBJ",
+      "awayName": "Columbus Blue Jackets",
+      "awayScore": "0",
+      "awayRecord": "19-19-2",
+      "homeAbbr": "NYR",
+      "homeName": "New York Rangers",
+      "homeScore": "0",
+      "homeRecord": "22-16-3",
+      "oddsDetails": "",
+      "overUnder": null
+    },
+    {
+      "id": "401893063",
+      "utcDate": "2027-01-04T00:00Z",
+      "etDate": "2027-01-03",
+      "phtDate": "2027-01-04",
+      "phtTime": "08:00 AM",
+      "state": "pre",
+      "statusText": "1/3 - 7:00 PM EST",
+      "awayAbbr": "CGY",
+      "awayName": "Calgary Flames",
+      "awayScore": "0",
+      "awayRecord": "17-20-4",
+      "homeAbbr": "STL",
+      "homeName": "St. Louis Blues",
+      "homeScore": "0",
+      "homeRecord": "22-16-4",
+      "oddsDetails": "",
+      "overUnder": null
+    },
+    {
+      "id": "401893064",
+      "utcDate": "2027-01-04T01:00Z",
+      "etDate": "2027-01-03",
+      "phtDate": "2027-01-04",
+      "phtTime": "09:00 AM",
+      "state": "pre",
+      "statusText": "1/3 - 8:00 PM EST",
+      "awayAbbr": "PHI",
+      "awayName": "Philadelphia Flyers",
+      "awayScore": "0",
+      "awayRecord": "15-19-7",
+      "homeAbbr": "ANA",
+      "homeName": "Anaheim Ducks",
+      "homeScore": "0",
+      "homeRecord": "19-19-3",
+      "oddsDetails": "",
+      "overUnder": null
+    },
+    {
+      "id": "401893065",
+      "utcDate": "2027-01-04T01:00Z",
+      "etDate": "2027-01-03",
+      "phtDate": "2027-01-04",
+      "phtTime": "09:00 AM",
+      "state": "pre",
+      "statusText": "1/3 - 8:00 PM EST",
+      "awayAbbr": "VAN",
+      "awayName": "Vancouver Canucks",
+      "awayScore": "0",
+      "awayRecord": "9-31-2",
       "homeAbbr": "SEA",
       "homeName": "Seattle Kraken",
       "homeScore": "0",
@@ -1984,13 +1908,13 @@
       "gfg": "3.80",
       "gag": "2.93"
     },
+    "NYR": {
+      "gfg": "2.93",
+      "gag": "3.15"
+    },
     "WSH": {
       "gfg": "3.76",
       "gag": "3.24"
-    },
-    "NYR": {
-      "gfg": "2.88",
-      "gag": "3.13"
     },
     "NYI": {
       "gfg": "2.90",
@@ -2013,28 +1937,28 @@
       "gag": "2.76"
     },
     "COL": {
-      "gfg": "3.87",
-      "gag": "2.87"
+      "gfg": "3.79",
+      "gag": "2.85"
     },
     "NSH": {
       "gfg": "3.25",
       "gag": "2.98"
+    },
+    "UTA": {
+      "gfg": "3.12",
+      "gag": "3.26"
     },
     "STL": {
       "gfg": "3.36",
       "gag": "3.29"
     },
     "DAL": {
-      "gfg": "3.08",
-      "gag": "2.76"
-    },
-    "UTA": {
-      "gfg": "3.15",
-      "gag": "3.32"
+      "gfg": "3.10",
+      "gag": "2.82"
     },
     "WPG": {
-      "gfg": "3.02",
-      "gag": "3.17"
+      "gfg": "3.00",
+      "gag": "3.21"
     },
     "CHI": {
       "gfg": "2.50",
@@ -2065,8 +1989,8 @@
       "gag": "3.61"
     },
     "CGY": {
-      "gfg": "2.52",
-      "gag": "3.50"
+      "gfg": "2.59",
+      "gag": "3.46"
     },
     "VAN": {
       "gfg": "2.57",
@@ -2074,32 +1998,32 @@
     }
   },
   "homeLossStreaks": {
-    "NJD": 2,
-    "FLA": 0,
-    "EDM": 0,
-    "TOR": 2,
-    "WSH": 0,
-    "CBJ": 2,
-    "MIN": 0,
-    "WPG": 2,
-    "VAN": 0,
     "CHI": 1,
     "BOS": 1,
     "DET": 1,
+    "WPG": 2,
     "BUF": 1,
+    "NJD": 2,
     "NYI": 1,
+    "EDM": 0,
     "COL": 0,
+    "TOR": 1,
+    "FLA": 0,
     "PHI": 1,
+    "VAN": 0,
     "VGK": 1,
     "TBL": 3,
     "NYR": 0,
     "PIT": 2,
+    "CBJ": 2,
     "NSH": 0,
-    "DAL": 0,
+    "DAL": 1,
+    "MIN": 0,
     "ANA": 1,
     "SEA": 0,
     "MTL": 1,
     "CAR": 0,
+    "WSH": 0,
     "CGY": 0,
     "LAK": 0,
     "SJS": 0,
@@ -2108,114 +2032,6 @@
     "UTA": 0
   },
   "detectedGoalies": {
-    "401892961_BOS": {
-      "name": "M. DiPietro",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892961_NJD": {
-      "name": "J. Allen",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892962_CGY": {
-      "name": "D. Cooley",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892962_FLA": {
-      "name": "J. Markstrom",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892963_UTA": {
-      "name": "K. Vejmelka",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892963_EDM": {
-      "name": "T. Jarry",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892964_TBL": {
-      "name": "D. Hildeby",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892964_TOR": {
-      "name": "A. Stolarz",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892965_STL": {
-      "name": "J. Hofer",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892965_WSH": {
-      "name": "L. Thompson",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892966_LAK": {
-      "name": "A. Forsberg",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892966_CBJ": {
-      "name": "J. Greaves",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892967_MTL": {
-      "name": "J. Fowler",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892967_MIN": {
-      "name": "J. Wallstedt",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892968_DAL": {
-      "name": "J. Oettinger",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892968_WPG": {
-      "name": "S. Skinner",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892969_SJS": {
-      "name": "Y. Askarov",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
-    "401892969_VAN": {
-      "name": "L. Merilainen",
-      "sv": null,
-      "confirmed": true,
-      "source": "ESPN-STRICT"
-    },
     "401891811_OTT": {
       "name": "L. Ullmark",
       "sv": null,
@@ -3331,6 +3147,66 @@
       "sv": null,
       "confirmed": false,
       "source": "UNVERIFIED-PROB"
+    },
+    "401893061_EDM": {
+      "name": "T. Jarry",
+      "sv": null,
+      "confirmed": false,
+      "source": "UNVERIFIED-PROB"
+    },
+    "401893061_PIT": {
+      "name": "A. Silovs",
+      "sv": null,
+      "confirmed": false,
+      "source": "UNVERIFIED-PROB"
+    },
+    "401893062_CBJ": {
+      "name": "C. Talbot",
+      "sv": null,
+      "confirmed": false,
+      "source": "UNVERIFIED-PROB"
+    },
+    "401893062_NYR": {
+      "name": "J. Korpisalo",
+      "sv": null,
+      "confirmed": false,
+      "source": "UNVERIFIED-PROB"
+    },
+    "401893063_CGY": {
+      "name": "D. Cooley",
+      "sv": null,
+      "confirmed": false,
+      "source": "UNVERIFIED-PROB"
+    },
+    "401893063_STL": {
+      "name": "J. Hofer",
+      "sv": null,
+      "confirmed": false,
+      "source": "UNVERIFIED-PROB"
+    },
+    "401893064_PHI": {
+      "name": "D. Vladar",
+      "sv": null,
+      "confirmed": false,
+      "source": "UNVERIFIED-PROB"
+    },
+    "401893064_ANA": {
+      "name": "L. Brossoit",
+      "sv": null,
+      "confirmed": false,
+      "source": "UNVERIFIED-PROB"
+    },
+    "401893065_VAN": {
+      "name": "K. Lankinen",
+      "sv": null,
+      "confirmed": false,
+      "source": "UNVERIFIED-PROB"
+    },
+    "401893065_SEA": {
+      "name": "J. Daccord",
+      "sv": null,
+      "confirmed": false,
+      "source": "UNVERIFIED-PROB"
     }
   },
   "autoInjuries": {
@@ -3757,6 +3633,86 @@
         "missingG1": false,
         "outForwards": 2,
         "outDefense": 2
+      },
+      "home": {
+        "missingTop6": false,
+        "missingTopD": false,
+        "missingG1": false,
+        "outForwards": 1,
+        "outDefense": 1
+      }
+    },
+    "401893061": {
+      "away": {
+        "missingTop6": true,
+        "missingTopD": false,
+        "missingG1": false,
+        "outForwards": 3,
+        "outDefense": 1
+      },
+      "home": {
+        "missingTop6": true,
+        "missingTopD": false,
+        "missingG1": false,
+        "outForwards": 3,
+        "outDefense": 1
+      }
+    },
+    "401893062": {
+      "away": {
+        "missingTop6": false,
+        "missingTopD": false,
+        "missingG1": false,
+        "outForwards": 1,
+        "outDefense": 0
+      },
+      "home": {
+        "missingTop6": true,
+        "missingTopD": false,
+        "missingG1": false,
+        "outForwards": 2,
+        "outDefense": 1
+      }
+    },
+    "401893063": {
+      "away": {
+        "missingTop6": false,
+        "missingTopD": false,
+        "missingG1": true,
+        "outForwards": 0,
+        "outDefense": 1
+      },
+      "home": {
+        "missingTop6": false,
+        "missingTopD": false,
+        "missingG1": false,
+        "outForwards": 1,
+        "outDefense": 0
+      }
+    },
+    "401893064": {
+      "away": {
+        "missingTop6": false,
+        "missingTopD": false,
+        "missingG1": false,
+        "outForwards": 1,
+        "outDefense": 0
+      },
+      "home": {
+        "missingTop6": true,
+        "missingTopD": false,
+        "missingG1": false,
+        "outForwards": 3,
+        "outDefense": 0
+      }
+    },
+    "401893065": {
+      "away": {
+        "missingTop6": true,
+        "missingTopD": false,
+        "missingG1": false,
+        "outForwards": 3,
+        "outDefense": 0
       },
       "home": {
         "missingTop6": false,
